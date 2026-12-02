@@ -7,8 +7,13 @@
      Logo + tagline are ~0.46× as tall as they are wide; the cap keeps them
      inside the space below the header on short, wide screens.
      Sits slightly below the screen's centre. */
-  --hero-w: min(70vw, (100vh - 200px) * 2);
+  --hero-max-by-height: calc((100vh - 200px) * 2);
+  --hero-w: min(70vw, var(--hero-max-by-height));
   --hero-shift: 4vh;
+}
+/* Phones: measure against the visible screen height (excludes the browser bars) */
+@supports (height: 100dvh) {
+  :root { --hero-max-by-height: calc((100dvh - 200px) * 2); }
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -68,7 +73,6 @@ html, body {
   max-width: none;
 }
 
-
 /* ---------- Hero (centred in the screen, nudged down by --hero-shift) ---------- */
 .hero {
   position: absolute;
@@ -111,7 +115,7 @@ html, body {
   white-space: nowrap;
 }
 
-/* Small screens */
+/* Small screens: wider logo, same height cap as desktop */
 @media (max-width: 900px) {
-  :root { --hero-w: min(92vw, 88vh); }
+  :root { --hero-w: min(92vw, var(--hero-max-by-height)); }
 }
