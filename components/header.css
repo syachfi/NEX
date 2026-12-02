@@ -1,0 +1,177 @@
+/* ==========================================================================
+   <nex-header> — default NEX top bar (see components/header.js)
+   Logo left · menu centred on the screen (as in Figma) · avatar right.
+   Spacing and sizes follow the agreed reference top bar.
+   ========================================================================== */
+:root {
+  --nex-blue: #006298;
+
+  --hdr-pad-x: clamp(20px, 5.6vw, 96px);   /* left/right edge, ~76px at 1366px */
+  --hdr-pad-top: 20px;                     /* row centred 40px from the top */
+  --hdr-bar-h: 40px;                       /* height of logo/avatar row */
+  --hdr-nav-size: clamp(15px, 1.25vw, 17px);
+  --hdr-nav-gap: clamp(14px, 1.5vw, 22px);
+  --hdr-logo-w: 104px;                     /* 104×41, Figma ratio 119:47 */
+  --hdr-avatar: 40px;
+  --hdr-h: calc(var(--hdr-pad-top) * 2 + var(--hdr-bar-h)); /* total: 80px */
+}
+
+nex-header {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+}
+
+.header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--hdr-h);
+  padding: var(--hdr-pad-top) var(--hdr-pad-x);
+}
+
+/* Logo — Figma "image 96", cropped image fill */
+.header-logo {
+  position: relative;
+  display: block;
+  flex: none;
+  width: var(--hdr-logo-w);
+  aspect-ratio: 119 / 47;
+  overflow: hidden;
+}
+.header-logo img {
+  position: absolute;
+  left: -13.64%;
+  top: -35.71%;
+  width: 126.57%;
+  height: 228.52%;
+  max-width: none;
+}
+
+/* Menu — centred on the screen */
+.main-nav {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  gap: var(--hdr-nav-gap);
+}
+.nav-link {
+  position: relative;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: var(--hdr-nav-size);
+  font-weight: 500;
+  line-height: normal;
+  color: var(--nex-blue);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--nex-blue);
+  transform: scaleX(0);
+  transition: transform .2s ease;
+}
+.nav-link:hover::after,
+.nav-link:focus-visible::after,
+.nav-link[aria-current="page"]::after { transform: scaleX(1); }
+.nav-link:focus-visible { outline: none; }
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Avatar — Figma "Mask group": circle, photo offset (-1,-5) of 56 inside it */
+.avatar {
+  position: relative;
+  flex: none;
+  width: var(--hdr-avatar);
+  height: var(--hdr-avatar);
+  border: 0;
+  padding: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  background: none;
+  cursor: pointer;
+  transition: filter .2s ease;
+}
+.avatar img {
+  position: absolute;
+  left: -1.79%;
+  top: -8.93%;
+  width: 105.36%;
+  height: 130.36%;
+  object-fit: cover;
+  display: block;
+  max-width: none;
+}
+.avatar:hover,
+.avatar:focus-visible { filter: brightness(1.08); outline: none; }
+
+.menu-toggle { display: none; }
+
+/* Small screens (not in Figma): menu collapses behind a ☰ button.
+   1000px is the narrowest width where the centred menu still clears the logo. */
+@media (max-width: 1000px) {
+  .menu-toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 40px;
+    height: 40px;
+    padding: 0 9px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    cursor: pointer;
+  }
+  .menu-toggle span {
+    display: block;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--nex-blue);
+    transition: transform .2s ease, opacity .2s ease;
+  }
+  .menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .main-nav {
+    left: var(--hdr-pad-x);
+    right: var(--hdr-pad-x);
+    top: calc(var(--hdr-h) - 8px);
+    transform: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding: 8px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, .96);
+    box-shadow: 0 8px 24px rgba(0, 98, 152, .15);
+    visibility: hidden;
+    opacity: 0;
+    translate: 0 -8px;
+    transition: opacity .2s ease, translate .2s ease, visibility .2s;
+  }
+  .main-nav.open { visibility: visible; opacity: 1; translate: 0 0; }
+  .nav-link { font-size: 16px; padding: 12px; border-radius: 8px; }
+  .nav-link::after { display: none; }
+  .nav-link:hover,
+  .nav-link:focus-visible,
+  .nav-link[aria-current="page"] { background: rgba(0, 98, 152, .08); }
+}

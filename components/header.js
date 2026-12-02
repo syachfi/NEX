@@ -1,0 +1,71 @@
+/*
+ * <nex-header> — the default NEX top bar, shared by every page.
+ *
+ * Usage (inside a positioned container, e.g. .page):
+ *   <link rel="stylesheet" href="components/header.css" />
+ *   <nex-header active="learning"></nex-header>
+ *   <script src="components/header.js"></script>
+ *
+ * `active` (optional) highlights the current menu item: one of the `key`s below.
+ * To add a page, set its `href` here once and every page's header updates.
+ */
+(function () {
+  const MENU = [
+    { key: "learning",  label: "NEX Learning",  href: "#" },
+    { key: "library",   label: "NEX Library",   href: "#" },
+    { key: "talks",     label: "NEX Talks",     href: "#" },
+    { key: "community", label: "NEX Community", href: "#" },
+    { key: "miles",     label: "NEX Miles",     href: "#" },
+    { key: "about",     label: "About NEX",     href: "#" },
+  ];
+  const HOME_HREF = "index.html";
+
+  class NexHeader extends HTMLElement {
+    connectedCallback() {
+      if (this.rendered) return;
+      this.rendered = true;
+
+      const active = this.getAttribute("active");
+      const links = MENU.map((m) => {
+        const current = m.key === active ? ' aria-current="page"' : "";
+        return `<a href="${m.href}" class="nav-link" data-key="${m.key}"${current}>${m.label}</a>`;
+      }).join("");
+
+      this.innerHTML = `
+        <header class="header">
+          <a class="header-logo" href="${HOME_HREF}" aria-label="NEX Homepage">
+            <img src="assets/nex-logo-header.png" alt="NEX" />
+          </a>
+          <nav class="main-nav" id="main-nav" aria-label="Menu utama">${links}</nav>
+          <div class="header-right">
+            <button class="avatar" type="button" aria-label="Profil pengguna">
+              <img src="assets/avatar.png" alt="" />
+            </button>
+            <button class="menu-toggle" type="button" aria-label="Buka menu" aria-controls="main-nav" aria-expanded="false">
+              <span></span><span></span><span></span>
+            </button>
+          </div>
+        </header>`;
+
+      this.setupMobileMenu();
+    }
+
+    // Small screens only: the nav collapses behind the ☰ button.
+    setupMobileMenu() {
+      const toggle = this.querySelector(".menu-toggle");
+      const nav = this.querySelector(".main-nav");
+      const setOpen = (open) => {
+        nav.classList.toggle("open", open);
+        toggle.setAttribute("aria-expanded", String(open));
+        toggle.setAttribute("aria-label", open ? "Tutup menu" : "Buka menu");
+      };
+      toggle.addEventListener("click", () => setOpen(!nav.classList.contains("open")));
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(false); });
+      document.addEventListener("click", (e) => {
+        if (!nav.contains(e.target) && !toggle.contains(e.target)) setOpen(false);
+      });
+    }
+  }
+
+  customElements.define("nex-header", NexHeader);
+})();

@@ -3,18 +3,6 @@
   --nex-blue: #006298;
   --font: "Plus Jakarta Sans", system-ui, sans-serif;
 
-  /* Header: spacing and sizes follow the reference site's top bar
-     (measured at 1366px: logo ~76px from the left, row centred ~40px from the top,
-     40px-tall items, nav text ~17px, ~20px between items, ~24px from nav to the button) */
-  --pad-x: clamp(20px, 5.6vw, 96px);
-  --pad-top: 20px;
-  --bar-h: 40px;
-  --nav-size: clamp(15px, 1.25vw, 17px);
-  --nav-gap: clamp(14px, 1.5vw, 22px);
-  --nav-to-btn: 24px;
-  --logo-w: 104px;                           /* 104×41, same 119:47 ratio as Figma */
-  --avatar: 40px;
-
   /* Hero: 800px wide at 1440×1024 (Figma 875px), always fits the screen,
      and sits slightly below the screen's centre */
   --hero-w: min(55.6vw, 78vh);
@@ -78,104 +66,6 @@ html, body {
   max-width: none;
 }
 
-/* ---------- Header ---------- */
-.header {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  height: calc(var(--pad-top) * 2 + var(--bar-h));
-  padding: var(--pad-top) var(--pad-x);
-}
-
-/* "image 96": cropped image fill */
-.header-logo {
-  position: relative;
-  display: block;
-  flex: none;
-  width: var(--logo-w);
-  aspect-ratio: 119 / 47;
-  overflow: hidden;
-}
-.header-logo img {
-  position: absolute;
-  left: -13.64%;
-  top: -35.71%;
-  width: 126.57%;
-  height: 228.52%;
-  max-width: none;
-}
-
-/* Nav: right-aligned next to the avatar, like the reference site's top bar */
-.main-nav {
-  display: flex;
-  align-items: center;
-  gap: var(--nav-gap);
-  margin-left: auto;
-  margin-right: var(--nav-to-btn);
-}
-.nav-link {
-  position: relative;
-  font-size: var(--nav-size);
-  font-weight: 500;
-  line-height: normal;
-  color: var(--nex-blue);
-  text-decoration: none;
-  white-space: nowrap;
-}
-.nav-link::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -6px;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--nex-blue);
-  transform: scaleX(0);
-  transition: transform .2s ease;
-}
-.nav-link:hover::after,
-.nav-link:focus-visible::after { transform: scaleX(1); }
-.nav-link:focus-visible { outline: none; }
-
-.header-right {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-/* "Mask group": 56×56 circle; photo 59×73 offset (-1,-5) inside it */
-.avatar {
-  position: relative;
-  flex: none;
-  width: var(--avatar);
-  height: var(--avatar);
-  border: 0;
-  padding: 0;
-  border-radius: 50%;
-  overflow: hidden;
-  background: none;
-  cursor: pointer;
-  transition: filter .2s ease;
-}
-.avatar img {
-  position: absolute;
-  left: -1.79%;
-  top: -8.93%;
-  width: 105.36%;
-  height: 130.36%;
-  object-fit: cover;
-  display: block;
-  max-width: none;
-}
-.avatar:hover,
-.avatar:focus-visible { filter: brightness(1.08); outline: none; }
-
-.menu-toggle { display: none; }
 
 /* ---------- Hero (centred in the screen, nudged down by --hero-shift) ---------- */
 .hero {
@@ -219,56 +109,7 @@ html, body {
   white-space: nowrap;
 }
 
-/* ---------- Small screens (not in Figma): nav collapses into a menu ---------- */
+/* Small screens */
 @media (max-width: 900px) {
   :root { --hero-w: min(88vw, 78vh); }
-
-  .header-right { margin-left: auto; }
-
-  .menu-toggle {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 5px;
-    width: 40px;
-    height: 40px;
-    padding: 0 9px;
-    border: 0;
-    border-radius: 8px;
-    background: transparent;
-    cursor: pointer;
-  }
-  .menu-toggle span {
-    display: block;
-    height: 2px;
-    border-radius: 2px;
-    background: var(--nex-blue);
-    transition: transform .2s ease, opacity .2s ease;
-  }
-  .menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-  .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
-  .menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-
-  .main-nav {
-    position: absolute;
-    margin: 0;
-    left: var(--pad-x);
-    right: var(--pad-x);
-    top: calc(var(--pad-top) + var(--bar-h) + 12px);
-    transform: none;
-    flex-direction: column;
-    gap: 4px;
-    padding: 8px;
-    border-radius: 12px;
-    background: rgba(255, 255, 255, .96);
-    box-shadow: 0 8px 24px rgba(0, 98, 152, .15);
-    visibility: hidden;
-    opacity: 0;
-    translate: 0 -8px;
-    transition: opacity .2s ease, translate .2s ease, visibility .2s;
-  }
-  .main-nav.open { visibility: visible; opacity: 1; translate: 0 0; }
-  .nav-link { font-size: 16px; padding: 12px; border-radius: 8px; }
-  .nav-link::after { display: none; }
-  .nav-link:hover, .nav-link:focus-visible { background: rgba(0, 98, 152, .08); }
 }

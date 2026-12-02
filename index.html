@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="components/header.css" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -30,30 +31,8 @@
       </div>
     </div>
 
-    <header class="header">
-      <a class="header-logo" href="#homepage" aria-label="NEX Homepage" data-node-id="2382:118">
-        <img src="assets/nex-logo-header.png" alt="NEX" />
-      </a>
-
-      <nav class="main-nav" id="main-nav" aria-label="Menu utama">
-        <a href="#" class="nav-link" data-node-id="2382:109">NEX Learning</a>
-        <a href="#" class="nav-link" data-node-id="2382:110">NEX Library</a>
-        <a href="#" class="nav-link" data-node-id="2382:111">NEX Talks</a>
-        <a href="#" class="nav-link" data-node-id="2382:112">NEX Community</a>
-        <a href="#" class="nav-link" data-node-id="2382:113">NEX Miles</a>
-        <a href="#" class="nav-link" data-node-id="2382:114">About NEX</a>
-      </nav>
-
-      <div class="header-right">
-        <button class="avatar" type="button" aria-label="Profil pengguna" data-node-id="2382:119">
-          <img src="assets/avatar.png" alt="" />
-        </button>
-        <!-- Mobile only (not in Figma): collapses the nav on small screens -->
-        <button class="menu-toggle" type="button" aria-label="Buka menu" aria-controls="main-nav" aria-expanded="false">
-          <span></span><span></span><span></span>
-        </button>
-      </div>
-    </header>
+    <!-- Default header, shared by every page: components/header.js + header.css -->
+    <nex-header></nex-header>
 
     <section class="hero">
       <div class="hero-logo" data-node-id="2382:116">
@@ -86,6 +65,7 @@
     </filter>
   </svg>
 
+  <script src="components/header.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
