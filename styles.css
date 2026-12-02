@@ -121,7 +121,7 @@ html, body {
   white-space: nowrap;
 }
 
-/* Small screens: wider logo, same height cap as desktop */
+/* Small screens: logo at 85% of the screen width, same height caps as desktop */
 @media (max-width: 900px) {
-  :root { --hero-w: min(92vw, var(--hero-max-by-bottom), var(--hero-max-by-height)); }
+  :root { --hero-w: min(85vw, var(--hero-max-by-bottom), var(--hero-max-by-height)); }
 }
