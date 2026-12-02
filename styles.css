@@ -3,13 +3,12 @@
   --nex-blue: #006298;
   --font: "Plus Jakarta Sans", system-ui, sans-serif;
 
-  /* Hero: 68% of the screen width, but never wider than 88% of the screen
-     height (901px at 1440×1024, 676px at 1366×768, 950px at 1920×1080;
+  /* Hero: 68% of the screen width (979px at 1440×1024, 929px at 1366×768;
      Figma 875px). --hero-max-by-height keeps logo + tagline (~0.46× as tall
      as wide) inside the space below the header on very short screens.
      Sits slightly below the screen's centre. */
   --hero-max-by-height: calc((100vh - 200px) * 2);
-  --hero-w: min(68vw, 88vh, var(--hero-max-by-height));
+  --hero-w: min(68vw, var(--hero-max-by-height));
   --hero-shift: 4vh;
 }
 /* Phones: measure against the visible screen height (excludes the browser bars) */
