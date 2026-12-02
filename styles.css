@@ -3,10 +3,12 @@
   --nex-blue: #006298;
   --font: "Plus Jakarta Sans", system-ui, sans-serif;
 
-  /* Hero: 900px wide at 1440×1024 (Figma 875px), always fits the screen,
-     and sits slightly below the screen's centre */
-  --hero-w: min(62.5vw, 88vh);
-  --hero-shift: 4vh;
+  /* Hero brand (logo + tagline, one component): 900px wide at 1440×1024
+     (Figma 875px), never more than 90% of the screen height.
+     --hero-shift moves the whole block below the screen's centre;
+     raise it to shrink the space between the tagline and the bottom edge. */
+  --hero-w: min(62.5vw, 90vh);
+  --hero-shift: 9vh;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -67,7 +69,7 @@ html, body {
 }
 
 
-/* ---------- Hero (centred in the screen, nudged down by --hero-shift) ---------- */
+/* ---------- Hero: centres the brand block, nudged down by --hero-shift ---------- */
 .hero {
   position: absolute;
   inset: 0;
@@ -76,13 +78,21 @@ html, body {
   align-items: center;
   justify-content: center;
   pointer-events: none;
+}
+
+/* Brand block: logo + tagline as one unit, sized together by --hero-w */
+.hero-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: var(--hero-w);
   transform: translateY(var(--hero-shift));
 }
 
 /* "NEX logo 3": 875×355, cropped image fill + inner shadows */
 .hero-logo {
   position: relative;
-  width: var(--hero-w);
+  width: 100%;
   aspect-ratio: 875 / 355;
   overflow: hidden;
   filter: url(#nex-inner-shadow);
@@ -98,10 +108,7 @@ html, body {
 
 /* Tagline: Plus Jakarta Sans Medium, #006298; 48px for an 875px logo, 7px below it */
 .tagline {
-  position: absolute;
-  left: 50%;
-  top: calc(50% + var(--hero-w) * 355 / 875 / 2 + var(--hero-w) * 7 / 875);
-  transform: translateX(-50%);
+  margin-top: calc(var(--hero-w) * 7 / 875);
   font-size: calc(var(--hero-w) * 48 / 875);
   font-weight: 500;
   line-height: normal;
@@ -111,5 +118,5 @@ html, body {
 
 /* Small screens */
 @media (max-width: 900px) {
-  :root { --hero-w: min(92vw, 88vh); }
+  :root { --hero-w: min(92vw, 90vh); }
 }
