@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEX – Homepage</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Figma: NEW NEX KM › Home › "Homepage" (node 2382:106), frame 1440×1024 -->
+  <div class="viewport">
+    <main class="frame" id="homepage" data-node-id="2382:106">
+
+      <a class="header-logo" href="#homepage" aria-label="NEX Homepage" data-node-id="2382:118">
+        <img src="assets/nex-logo-header.png" alt="NEX" />
+      </a>
+
+      <nav class="main-nav" aria-label="Menu utama">
+        <a href="#" class="nav-link" style="left:318px" data-node-id="2382:109">NEX Learning</a>
+        <a href="#" class="nav-link" style="left:461px" data-node-id="2382:110">NEX Library</a>
+        <a href="#" class="nav-link" style="left:590px" data-node-id="2382:111">NEX Talks</a>
+        <a href="#" class="nav-link" style="left:704px" data-node-id="2382:112">NEX Community</a>
+        <a href="#" class="nav-link" style="left:870px" data-node-id="2382:113">NEX Miles</a>
+        <a href="#" class="nav-link" style="left:985px" data-node-id="2382:114">About NEX</a>
+      </nav>
+
+      <button class="avatar" type="button" aria-label="Profil pengguna" data-node-id="2382:119">
+        <img src="assets/avatar.png" alt="" />
+      </button>
+
+      <div class="hero-logo" data-node-id="2382:116">
+        <img src="assets/nex-logo-hero.png" alt="NEX" />
+      </div>
+
+      <h1 class="tagline" data-node-id="2382:117">GMF New Experience of Collaboration</h1>
+    </main>
+  </div>
+
+  <!-- Inner shadows of "NEX logo 3", applied to the logo's shape (not its bounding box) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="nex-inner-shadow" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+      <!-- inset 0 -4px 20px rgba(27,61,88,.6) -->
+      <feOffset in="SourceAlpha" dx="0" dy="-4" result="o1" />
+      <feGaussianBlur in="o1" stdDeviation="10" result="b1" />
+      <feComposite in="SourceAlpha" in2="b1" operator="out" result="c1" />
+      <feFlood flood-color="rgb(27,61,88)" flood-opacity="0.6" />
+      <feComposite in2="c1" operator="in" result="s1" />
+      <!-- inset 0 4px 30px rgba(0,0,0,.25) -->
+      <feOffset in="SourceAlpha" dx="0" dy="4" result="o2" />
+      <feGaussianBlur in="o2" stdDeviation="15" result="b2" />
+      <feComposite in="SourceAlpha" in2="b2" operator="out" result="c2" />
+      <feFlood flood-color="#000" flood-opacity="0.25" />
+      <feComposite in2="c2" operator="in" result="s2" />
+      <feMerge>
+        <feMergeNode in="SourceGraphic" />
+        <feMergeNode in="s1" />
+        <feMergeNode in="s2" />
+      </feMerge>
+    </filter>
+  </svg>
+
+  <script src="script.js"></script>
+</body>
+</html>
