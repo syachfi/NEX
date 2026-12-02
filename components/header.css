@@ -10,7 +10,7 @@
   --hdr-pad-top: 20px;                     /* row centred 40px from the top */
   --hdr-bar-h: 40px;                       /* height of logo/avatar row */
   --hdr-nav-size: clamp(15px, 1.25vw, 17px);
-  --hdr-nav-gap: clamp(14px, 1.5vw, 22px);
+  --hdr-nav-gap: clamp(24px, 2.99vw, 52px); /* Figma: 43px between items at 1440px */
   --hdr-logo-w: 104px;                     /* 104×41, Figma ratio 119:47 */
   --hdr-avatar: 40px;
   --hdr-h: calc(var(--hdr-pad-top) * 2 + var(--hdr-bar-h)); /* total: 80px */
@@ -125,31 +125,31 @@ nex-header {
 .menu-toggle { display: none; }
 
 /* Small screens (not in Figma): menu collapses behind a ☰ button.
-   1000px is the narrowest width where the centred menu still clears the logo. */
-@media (max-width: 1000px) {
+   At 1024px and below the centred menu would run too close to the logo. */
+@media (max-width: 1024px) {
+  /* Icon is an inline SVG (not CSS-drawn bars) so it renders the same on
+     iPhone Safari, Android browsers and desktop */
   .menu-toggle {
+    -webkit-appearance: none;
+    appearance: none;
     display: flex;
-    flex-direction: column;
+    align-items: center;
     justify-content: center;
-    gap: 5px;
+    flex: none;
     width: 40px;
     height: 40px;
-    padding: 0 9px;
+    padding: 0;
     border: 0;
     border-radius: 8px;
     background: transparent;
+    color: var(--nex-blue);
     cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
   }
-  .menu-toggle span {
-    display: block;
-    height: 2px;
-    border-radius: 2px;
-    background: var(--nex-blue);
-    transition: transform .2s ease, opacity .2s ease;
-  }
-  .menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-  .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
-  .menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .menu-toggle svg { display: block; width: 24px; height: 24px; }
+  .menu-toggle .icon-close { display: none; }
+  .menu-toggle[aria-expanded="true"] .icon-open { display: none; }
+  .menu-toggle[aria-expanded="true"] .icon-close { display: block; }
 
   .main-nav {
     left: var(--hdr-pad-x);

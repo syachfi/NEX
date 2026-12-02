@@ -3,9 +3,9 @@
   --nex-blue: #006298;
   --font: "Plus Jakarta Sans", system-ui, sans-serif;
 
-  /* Hero: 800px wide at 1440×1024 (Figma 875px), always fits the screen,
+  /* Hero: 900px wide at 1440×1024 (Figma 875px), always fits the screen,
      and sits slightly below the screen's centre */
-  --hero-w: min(55.6vw, 78vh);
+  --hero-w: min(62.5vw, 88vh);
   --hero-shift: 4vh;
 }
 
@@ -111,5 +111,5 @@ html, body {
 
 /* Small screens */
 @media (max-width: 900px) {
-  :root { --hero-w: min(88vw, 78vh); }
+  :root { --hero-w: min(92vw, 88vh); }
 }
