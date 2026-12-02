@@ -1,47 +1,99 @@
-/* Design tokens from Figma (NEW NEX KM) */
+/* Design tokens from Figma (NEW NEX KM), frame 1440×1024 */
 :root {
   --nex-blue: #006298;
-  --frame-w: 1440px;
-  --frame-h: 1024px;
   --font: "Plus Jakarta Sans", system-ui, sans-serif;
+
+  /* Header, scaled from the 1440px design to the screen width (with floors for small screens) */
+  --pad-x: clamp(20px, 4.03vw, 58px);        /* logo x = 58 */
+  --pad-top: clamp(16px, 3.68vw, 53px);      /* avatar y = 53 */
+  --nav-size: clamp(13px, 1.11vw, 16px);     /* 16px */
+  --nav-gap: clamp(18px, 2.99vw, 43px);      /* 43px between items */
+  --logo-w: clamp(84px, 8.26vw, 119px);      /* 119×47 */
+  --avatar: clamp(40px, 3.89vw, 56px);       /* 56×56 */
+
+  /* Hero: slightly smaller than Figma (875px wide → 720px at 1440×1024),
+     always fits the screen's width and height */
+  --hero-w: min(50vw, 70.3vh);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 html, body {
   height: 100%;
-  background: #e5e5e5;
   font-family: var(--font);
-  overflow-x: hidden;
+  background: #fff;
+  overflow: hidden;
 }
 
-/* The 1440×1024 frame is scaled to the window width by script.js,
-   so every position matches the Figma frame 1:1. */
-.viewport {
-  width: 100%;
+/* One full screen, no scrolling */
+.page {
   position: relative;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: #fff;
 }
 
-.frame {
+/* ---------- Background gradients ("ijo kiri atas", opacity/blur baked in the SVGs) ---------- */
+.bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.bg-stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1440px;
+  height: 1024px;
+  transform: translate(-50%, -50%) scale(var(--cover, 1));
+}
+.blob {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.blob-top-right   { left: 733px;  top: -393px; width: 1056.882px; height: 1035.103px; }
+.blob-bottom-left { left: -349px; top: 602px;  width: 983.906px;  height: 1028.505px; }
+.blob-rot { flex: none; }
+.blob-shape {
+  position: relative;
+  width: 799.175px;
+  height: 697.267px;
+}
+.blob-shape img {
+  position: absolute;
+  inset: -34.69% -30.27%;
+  width: calc(100% + 2 * 30.27%);
+  height: calc(100% + 2 * 34.69%);
+  display: block;
+  max-width: none;
+}
+
+/* ---------- Header ---------- */
+.header {
   position: absolute;
   top: 0;
   left: 0;
-  width: var(--frame-w);
-  height: var(--frame-h);
-  background: #fff;
-  overflow: hidden;
-  transform-origin: 0 0;
+  right: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--pad-top) var(--pad-x) 0;
 }
 
-/* Header logo — "image 96", 119×47 at (58,57), cropped image fill */
+/* "image 96": cropped image fill */
 .header-logo {
-  position: absolute;
-  left: 58px;
-  top: 57px;
-  width: 119px;
-  height: 47px;
-  overflow: hidden;
+  position: relative;
   display: block;
+  flex: none;
+  width: var(--logo-w);
+  aspect-ratio: 119 / 47;
+  overflow: hidden;
 }
 .header-logo img {
   position: absolute;
@@ -52,11 +104,18 @@ html, body {
   max-width: none;
 }
 
-/* Nav — Plus Jakarta Sans Regular 16, #006298, top 71 */
-.nav-link {
+/* Nav: Plus Jakarta Sans Regular 16, #006298 */
+.main-nav {
   position: absolute;
-  top: 71px;
-  font-size: 16px;
+  left: 50%;
+  top: calc(var(--pad-top) + var(--avatar) / 2);
+  transform: translate(-50%, -50%);
+  display: flex;
+  gap: var(--nav-gap);
+}
+.nav-link {
+  position: relative;
+  font-size: var(--nav-size);
   font-weight: 400;
   line-height: normal;
   color: var(--nex-blue);
@@ -79,38 +138,57 @@ html, body {
 .nav-link:focus-visible::after { transform: scaleX(1); }
 .nav-link:focus-visible { outline: none; }
 
-/* Avatar — "Mask group": 56×56 circle at (1323,53); image 59×73 at (1322,48) */
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* "Mask group": 56×56 circle; photo 59×73 offset (-1,-5) inside it */
 .avatar {
-  position: absolute;
-  left: 1322px;
-  top: 48px;
-  width: 59px;
-  height: 73px;
+  position: relative;
+  flex: none;
+  width: var(--avatar);
+  height: var(--avatar);
   border: 0;
   padding: 0;
+  border-radius: 50%;
+  overflow: hidden;
   background: none;
   cursor: pointer;
-  /* Same as Figma's 56×56 ellipse mask (assets/avatar-mask.svg) at offset 1px,5px.
-     clip-path is used instead of mask-image so it also works when opened via file:// */
-  clip-path: circle(28px at 29px 33px);
   transition: filter .2s ease;
 }
 .avatar img {
-  width: 100%;
-  height: 100%;
+  position: absolute;
+  left: -1.79%;
+  top: -8.93%;
+  width: 105.36%;
+  height: 130.36%;
   object-fit: cover;
   display: block;
+  max-width: none;
 }
 .avatar:hover,
 .avatar:focus-visible { filter: brightness(1.08); outline: none; }
 
-/* Hero logo — "NEX logo 3", 875×355 centred, cropped image fill + inner shadows */
-.hero-logo {
+.menu-toggle { display: none; }
+
+/* ---------- Hero (centred in the screen) ---------- */
+.hero {
   position: absolute;
-  left: 282px;
-  top: 335px;
-  width: 875px;
-  height: 355px;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+/* "NEX logo 3": 875×355, cropped image fill + inner shadows */
+.hero-logo {
+  position: relative;
+  width: var(--hero-w);
+  aspect-ratio: 875 / 355;
   overflow: hidden;
   filter: url(#nex-inner-shadow);
 }
@@ -123,14 +201,65 @@ html, body {
   max-width: none;
 }
 
-/* Tagline — Plus Jakarta Sans Medium 48, #006298, at (284,697) */
+/* Tagline: Plus Jakarta Sans Medium, #006298; 48px for an 875px logo, 7px below it */
 .tagline {
   position: absolute;
-  left: 284px;
-  top: 697px;
-  font-size: 48px;
+  left: 50%;
+  top: calc(50% + var(--hero-w) * 355 / 875 / 2 + var(--hero-w) * 7 / 875);
+  transform: translateX(-50%);
+  font-size: calc(var(--hero-w) * 48 / 875);
   font-weight: 500;
   line-height: normal;
   color: var(--nex-blue);
   white-space: nowrap;
+}
+
+/* ---------- Small screens (not in Figma): nav collapses into a menu ---------- */
+@media (max-width: 900px) {
+  :root { --hero-w: min(82vw, 70.3vh); }
+
+  .menu-toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 40px;
+    height: 40px;
+    padding: 0 9px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    cursor: pointer;
+  }
+  .menu-toggle span {
+    display: block;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--nex-blue);
+    transition: transform .2s ease, opacity .2s ease;
+  }
+  .menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .main-nav {
+    left: var(--pad-x);
+    right: var(--pad-x);
+    top: calc(var(--pad-top) + var(--avatar) + 12px);
+    transform: none;
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, .96);
+    box-shadow: 0 8px 24px rgba(0, 98, 152, .15);
+    visibility: hidden;
+    opacity: 0;
+    translate: 0 -8px;
+    transition: opacity .2s ease, translate .2s ease, visibility .2s;
+  }
+  .main-nav.open { visibility: visible; opacity: 1; translate: 0 0; }
+  .nav-link { font-size: 16px; padding: 12px; border-radius: 8px; }
+  .nav-link::after { display: none; }
+  .nav-link:hover, .nav-link:focus-visible { background: rgba(0, 98, 152, .08); }
 }

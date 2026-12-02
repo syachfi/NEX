@@ -1,0 +1,16 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1282.98" height="1181.07" viewBox="0 0 1282.98 1181.07" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="ijo kiri atas" opacity="0.7" filter="url(#filter0_f_0_6)">
+<path d="M634.367 267.481C680.14 275.397 725.489 283.255 768.065 299.45C809.564 315.234 843.376 340.773 881.646 361.537C925.275 385.209 982.401 395.566 1011.67 431.623C1040.66 467.346 1040.06 514.632 1041.01 557.871C1041.92 599.833 1033.89 641.554 1017.09 681.078C1000.73 719.599 978.584 757.308 944.026 786.107C910.53 814.022 862.154 823.472 821.723 843.893C781.738 864.089 747.827 891.453 704.935 906.867C657.572 923.888 608.125 939.381 556.615 939.165C502.786 938.939 445.736 931.451 401.56 905.595C357.447 879.776 338.221 833.836 310.507 795.121C284.6 758.931 247.333 725.318 242.419 683.283C237.497 641.172 268.838 602.733 283.28 562.198C295.712 527.303 302.492 491.324 322.343 458.945C342.079 426.755 376.614 403.609 399.364 372.856C428.937 332.88 428.096 271.354 477.508 249.198C524.482 228.135 582.219 258.462 634.367 267.481Z" fill-rule="evenodd" clip-rule="evenodd" fill="url(#paint0_linear_0_6)"/>
+</g>
+<defs>
+<filter id="filter0_f_0_6" x="1.18007e-09" y="-2.08204e-07" width="1282.98" height="1181.07" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="120.95" result="effect1_foregroundBlur_0_6"/>
+</filter>
+<linearGradient id="paint0_linear_0_6" x1="641.488" y1="241.9" x2="899.764" y2="1851.04" gradientUnits="userSpaceOnUse">
+<stop stop-color="#1666DD" stop-opacity="0.78"/>
+<stop offset="0.351273" stop-color="#70D81F" stop-opacity="0.63"/>
+</linearGradient>
+</defs>
+</svg>

@@ -10,34 +10,58 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Figma: NEW NEX KM › Home › "Homepage" (node 2382:106), frame 1440×1024 -->
-  <div class="viewport">
-    <main class="frame" id="homepage" data-node-id="2382:106">
+  <!-- Figma: NEW NEX KM › Home › "Homepage" (node 2382:106), designed at 1440×1024.
+       Fills exactly one screen on any device; the hero is centred in the viewport. -->
+  <main class="page" id="homepage" data-node-id="2382:106">
 
+    <!-- Background: the 1440×1024 frame's gradients, scaled to cover the screen (script.js) -->
+    <div class="bg" aria-hidden="true">
+      <div class="bg-stage">
+        <div class="blob blob-top-right" data-node-id="2382:107">
+          <div class="blob-rot" style="transform: rotate(36.31deg)">
+            <div class="blob-shape"><img src="assets/blob-top-right.svg" alt="" /></div>
+          </div>
+        </div>
+        <div class="blob blob-bottom-left" data-node-id="2382:108">
+          <div class="blob-rot" style="transform: rotate(116.97deg)">
+            <div class="blob-shape"><img src="assets/blob-bottom-left.svg" alt="" /></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <header class="header">
       <a class="header-logo" href="#homepage" aria-label="NEX Homepage" data-node-id="2382:118">
         <img src="assets/nex-logo-header.png" alt="NEX" />
       </a>
 
-      <nav class="main-nav" aria-label="Menu utama">
-        <a href="#" class="nav-link" style="left:318px" data-node-id="2382:109">NEX Learning</a>
-        <a href="#" class="nav-link" style="left:461px" data-node-id="2382:110">NEX Library</a>
-        <a href="#" class="nav-link" style="left:590px" data-node-id="2382:111">NEX Talks</a>
-        <a href="#" class="nav-link" style="left:704px" data-node-id="2382:112">NEX Community</a>
-        <a href="#" class="nav-link" style="left:870px" data-node-id="2382:113">NEX Miles</a>
-        <a href="#" class="nav-link" style="left:985px" data-node-id="2382:114">About NEX</a>
+      <nav class="main-nav" id="main-nav" aria-label="Menu utama">
+        <a href="#" class="nav-link" data-node-id="2382:109">NEX Learning</a>
+        <a href="#" class="nav-link" data-node-id="2382:110">NEX Library</a>
+        <a href="#" class="nav-link" data-node-id="2382:111">NEX Talks</a>
+        <a href="#" class="nav-link" data-node-id="2382:112">NEX Community</a>
+        <a href="#" class="nav-link" data-node-id="2382:113">NEX Miles</a>
+        <a href="#" class="nav-link" data-node-id="2382:114">About NEX</a>
       </nav>
 
-      <button class="avatar" type="button" aria-label="Profil pengguna" data-node-id="2382:119">
-        <img src="assets/avatar.png" alt="" />
-      </button>
+      <div class="header-right">
+        <button class="avatar" type="button" aria-label="Profil pengguna" data-node-id="2382:119">
+          <img src="assets/avatar.png" alt="" />
+        </button>
+        <!-- Mobile only (not in Figma): collapses the nav on small screens -->
+        <button class="menu-toggle" type="button" aria-label="Buka menu" aria-controls="main-nav" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </header>
 
+    <section class="hero">
       <div class="hero-logo" data-node-id="2382:116">
         <img src="assets/nex-logo-hero.png" alt="NEX" />
       </div>
-
       <h1 class="tagline" data-node-id="2382:117">GMF New Experience of Collaboration</h1>
-    </main>
-  </div>
+    </section>
+  </main>
 
   <!-- Inner shadows of "NEX logo 3", applied to the logo's shape (not its bounding box) -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">

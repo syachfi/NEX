@@ -1,16 +1,24 @@
-// Scale the 1440×1024 Figma frame to the window width, keeping exact proportions.
 (function () {
-  const FRAME_W = 1440;
-  const FRAME_H = 1024;
-  const viewport = document.querySelector(".viewport");
-  const frame = document.querySelector(".frame");
-
-  function fit() {
-    const scale = document.documentElement.clientWidth / FRAME_W;
-    frame.style.transform = `scale(${scale})`;
-    viewport.style.height = `${FRAME_H * scale}px`;
+  // Scale the 1440×1024 background (gradients) to cover the whole screen.
+  const root = document.documentElement;
+  function fitBackground() {
+    const cover = Math.max(window.innerWidth / 1440, window.innerHeight / 1024);
+    root.style.setProperty("--cover", cover);
   }
+  window.addEventListener("resize", fitBackground);
+  fitBackground();
 
-  window.addEventListener("resize", fit);
-  fit();
+  // Mobile menu toggle.
+  const toggle = document.querySelector(".menu-toggle");
+  const nav = document.getElementById("main-nav");
+  function setOpen(open) {
+    nav.classList.toggle("open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Tutup menu" : "Buka menu");
+  }
+  toggle.addEventListener("click", () => setOpen(!nav.classList.contains("open")));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(false); });
+  document.addEventListener("click", (e) => {
+    if (!nav.contains(e.target) && !toggle.contains(e.target)) setOpen(false);
+  });
 })();
