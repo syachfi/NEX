@@ -3,17 +3,22 @@
   --nex-blue: #006298;
   --font: "Plus Jakarta Sans", system-ui, sans-serif;
 
-  /* Header, scaled from the 1440px design to the screen width (with floors for small screens) */
-  --pad-x: clamp(20px, 4.03vw, 58px);        /* logo x = 58 */
-  --pad-top: clamp(16px, 3.68vw, 53px);      /* avatar y = 53 */
-  --nav-size: clamp(13px, 1.11vw, 16px);     /* 16px */
-  --nav-gap: clamp(18px, 2.99vw, 43px);      /* 43px between items */
-  --logo-w: clamp(84px, 8.26vw, 119px);      /* 119×47 */
-  --avatar: clamp(40px, 3.89vw, 56px);       /* 56×56 */
+  /* Header: spacing and sizes follow the reference site's top bar
+     (measured at 1366px: logo ~76px from the left, row centred ~40px from the top,
+     40px-tall items, nav text ~17px, ~20px between items, ~24px from nav to the button) */
+  --pad-x: clamp(20px, 5.6vw, 96px);
+  --pad-top: 20px;
+  --bar-h: 40px;
+  --nav-size: clamp(15px, 1.25vw, 17px);
+  --nav-gap: clamp(14px, 1.5vw, 22px);
+  --nav-to-btn: 24px;
+  --logo-w: 104px;                           /* 104×41, same 119:47 ratio as Figma */
+  --avatar: 40px;
 
-  /* Hero: slightly smaller than Figma (875px wide → 720px at 1440×1024),
-     always fits the screen's width and height */
-  --hero-w: min(50vw, 70.3vh);
+  /* Hero: 800px wide at 1440×1024 (Figma 875px), always fits the screen,
+     and sits slightly below the screen's centre */
+  --hero-w: min(55.6vw, 78vh);
+  --hero-shift: 4vh;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -82,8 +87,8 @@ html, body {
   z-index: 2;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: var(--pad-top) var(--pad-x) 0;
+  height: calc(var(--pad-top) * 2 + var(--bar-h));
+  padding: var(--pad-top) var(--pad-x);
 }
 
 /* "image 96": cropped image fill */
@@ -104,19 +109,18 @@ html, body {
   max-width: none;
 }
 
-/* Nav: Plus Jakarta Sans Regular 16, #006298 */
+/* Nav: right-aligned next to the avatar, like the reference site's top bar */
 .main-nav {
-  position: absolute;
-  left: 50%;
-  top: calc(var(--pad-top) + var(--avatar) / 2);
-  transform: translate(-50%, -50%);
   display: flex;
+  align-items: center;
   gap: var(--nav-gap);
+  margin-left: auto;
+  margin-right: var(--nav-to-btn);
 }
 .nav-link {
   position: relative;
   font-size: var(--nav-size);
-  font-weight: 400;
+  font-weight: 500;
   line-height: normal;
   color: var(--nex-blue);
   text-decoration: none;
@@ -173,7 +177,7 @@ html, body {
 
 .menu-toggle { display: none; }
 
-/* ---------- Hero (centred in the screen) ---------- */
+/* ---------- Hero (centred in the screen, nudged down by --hero-shift) ---------- */
 .hero {
   position: absolute;
   inset: 0;
@@ -182,6 +186,7 @@ html, body {
   align-items: center;
   justify-content: center;
   pointer-events: none;
+  transform: translateY(var(--hero-shift));
 }
 
 /* "NEX logo 3": 875×355, cropped image fill + inner shadows */
@@ -216,7 +221,9 @@ html, body {
 
 /* ---------- Small screens (not in Figma): nav collapses into a menu ---------- */
 @media (max-width: 900px) {
-  :root { --hero-w: min(82vw, 70.3vh); }
+  :root { --hero-w: min(88vw, 78vh); }
+
+  .header-right { margin-left: auto; }
 
   .menu-toggle {
     display: flex;
@@ -243,9 +250,11 @@ html, body {
   .menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
   .main-nav {
+    position: absolute;
+    margin: 0;
     left: var(--pad-x);
     right: var(--pad-x);
-    top: calc(var(--pad-top) + var(--avatar) + 12px);
+    top: calc(var(--pad-top) + var(--bar-h) + 12px);
     transform: none;
     flex-direction: column;
     gap: 4px;
