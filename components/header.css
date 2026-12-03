@@ -2,10 +2,9 @@
    <nex-header> — default NEX top bar (see components/header.js)
    Logo left · menu centred on the screen (as in Figma) · avatar right.
    Spacing and sizes follow the agreed reference top bar.
+   Uses --nex-blue and --font from styles.css.
    ========================================================================== */
 :root {
-  --nex-blue: #006298;
-
   --hdr-pad-x: clamp(20px, 5.6vw, 96px);   /* left/right edge, ~76px at 1366px */
   --hdr-pad-top: 20px;                     /* row centred 40px from the top */
   --hdr-bar-h: 40px;                       /* height of logo/avatar row */
@@ -64,7 +63,7 @@ nex-header {
 }
 .nav-link {
   position: relative;
-  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-family: var(--font);
   font-size: var(--hdr-nav-size);
   font-weight: 500;
   line-height: normal;

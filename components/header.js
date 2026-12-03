@@ -27,17 +27,6 @@
   window.NEX_MENU = MENU;
 
   class NexHeader extends HTMLElement {
-    static get observedAttributes() { return ["active"]; }
-
-    // `active` may also be set after the header has rendered.
-    attributeChangedCallback(name, _old, value) {
-      if (!this.rendered) return;
-      this.querySelectorAll(".nav-link").forEach((a) => {
-        if (a.dataset.key === value) a.setAttribute("aria-current", "page");
-        else a.removeAttribute("aria-current");
-      });
-    }
-
     connectedCallback() {
       if (this.rendered) return;
       this.rendered = true;
