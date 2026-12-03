@@ -125,3 +125,73 @@ html, body {
 @media (max-width: 900px) {
   :root { --hero-w: min(85vw, var(--hero-max-by-bottom), var(--hero-max-by-height)); }
 }
+
+/* ==========================================================================
+   Under Construction page (under-construction.html) — not in Figma;
+   uses the Homepage's background, header, colour and font.
+   ========================================================================== */
+.uc {
+  position: absolute;
+  inset: var(--hdr-h, 80px) 0 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 24px calc(24px + var(--hdr-h, 80px) / 2);
+}
+.uc-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 520px;
+  text-align: center;
+}
+.uc-icon {
+  width: clamp(72px, 9vw, 104px);
+  height: auto;
+  margin-bottom: clamp(16px, 2.5vh, 28px);
+}
+.uc-eyebrow {
+  font-size: clamp(14px, 1.2vw, 16px);
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--nex-blue);
+  opacity: .75;
+}
+.uc-title {
+  margin-top: 8px;
+  font-size: clamp(32px, 3.6vw, 52px);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--nex-blue);
+}
+.uc-text {
+  margin-top: 12px;
+  font-size: clamp(15px, 1.25vw, 18px);
+  line-height: 1.5;
+  color: #3d5a6c;
+}
+.uc-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: clamp(24px, 4vh, 36px);
+  padding: 12px 24px 12px 18px;
+  border-radius: 999px;
+  background: var(--nex-blue);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(0, 98, 152, .25);
+  transition: background .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+.uc-button:hover,
+.uc-button:focus-visible {
+  background: #004f7a;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(0, 98, 152, .3);
+  outline: none;
+}
+.uc-button:active { transform: translateY(0); }

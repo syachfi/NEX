@@ -8,19 +8,35 @@
  *
  * `active` (optional) highlights the current menu item: one of the `key`s below.
  * To add a page, set its `href` here once and every page's header updates.
+ * Pages without a design yet point to the Under Construction page.
  */
 (function () {
+  const soon = (key) => `under-construction.html?page=${key}`;
   const MENU = [
-    { key: "learning",  label: "NEX Learning",  href: "#" },
-    { key: "library",   label: "NEX Library",   href: "#" },
-    { key: "talks",     label: "NEX Talks",     href: "#" },
-    { key: "community", label: "NEX Community", href: "#" },
-    { key: "miles",     label: "NEX Miles",     href: "#" },
-    { key: "about",     label: "About NEX",     href: "#" },
+    { key: "learning",  label: "NEX Learning",  href: soon("learning") },
+    { key: "library",   label: "NEX Library",   href: soon("library") },
+    { key: "talks",     label: "NEX Talks",     href: soon("talks") },
+    { key: "community", label: "NEX Community", href: soon("community") },
+    { key: "miles",     label: "NEX Miles",     href: soon("miles") },
+    { key: "about",     label: "About NEX",     href: soon("about") },
   ];
   const HOME_HREF = "index.html";
 
+  // Shared with pages that need the menu labels (e.g. Under Construction).
+  window.NEX_MENU = MENU;
+
   class NexHeader extends HTMLElement {
+    static get observedAttributes() { return ["active"]; }
+
+    // `active` may also be set after the header has rendered.
+    attributeChangedCallback(name, _old, value) {
+      if (!this.rendered) return;
+      this.querySelectorAll(".nav-link").forEach((a) => {
+        if (a.dataset.key === value) a.setAttribute("aria-current", "page");
+        else a.removeAttribute("aria-current");
+      });
+    }
+
     connectedCallback() {
       if (this.rendered) return;
       this.rendered = true;
