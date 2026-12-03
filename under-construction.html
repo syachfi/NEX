@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="components/header.css" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -14,10 +15,8 @@
        Shown for every menu item that has no design yet: under-construction.html?page=<menu key>. -->
   <main class="page uc-page">
 
-    <!-- "image 96": same logo and crop as the header -->
-    <a class="uc-logo" href="index.html" aria-label="NEX Homepage">
-      <img src="assets/nex-logo-header.png" alt="NEX" />
-    </a>
+    <!-- Same header as every page, logo only (no menu, avatar or ☰ button) -->
+    <nex-header minimal></nex-header>
 
     <section class="uc">
       <!-- "image 106" -->
@@ -27,15 +26,13 @@
     </section>
   </main>
 
+  <script src="components/header.js"></script>
   <script>
     // Name the section that brought us here in the tab title.
     (function () {
-      const labels = {
-        learning: "NEX Learning", library: "NEX Library", talks: "NEX Talks",
-        community: "NEX Community", miles: "NEX Miles", about: "About NEX",
-      };
-      const label = labels[new URLSearchParams(location.search).get("page")];
-      if (label) document.title = `${label} – Under Construction`;
+      const key = new URLSearchParams(location.search).get("page");
+      const item = (window.NEX_MENU || []).find((m) => m.key === key);
+      if (item) document.title = `${item.label} – Under Construction`;
     })();
   </script>
 </body>

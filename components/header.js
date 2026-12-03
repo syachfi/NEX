@@ -6,6 +6,7 @@
  *   <nex-header active="learning"></nex-header>
  *   <script src="components/header.js"></script>
  *
+ * `minimal` (optional) shows the logo only: no menu, avatar or ☰ button.
  * `active` (optional) highlights the current menu item: one of the `key`s below.
  * To add a page, set its `href` here once and every page's header updates.
  * Pages without a design yet point to the Under Construction page.
@@ -41,6 +42,17 @@
       if (this.rendered) return;
       this.rendered = true;
 
+      const logo = `
+          <a class="header-logo" href="${HOME_HREF}" aria-label="NEX Homepage">
+            <img src="assets/nex-logo-header.png" alt="NEX" />
+          </a>`;
+
+      // `minimal`: logo only, no menu, avatar or ☰ button (e.g. Under Construction).
+      if (this.hasAttribute("minimal")) {
+        this.innerHTML = `<header class="header">${logo}</header>`;
+        return;
+      }
+
       const active = this.getAttribute("active");
       const links = MENU.map((m) => {
         const current = m.key === active ? ' aria-current="page"' : "";
@@ -48,10 +60,7 @@
       }).join("");
 
       this.innerHTML = `
-        <header class="header">
-          <a class="header-logo" href="${HOME_HREF}" aria-label="NEX Homepage">
-            <img src="assets/nex-logo-header.png" alt="NEX" />
-          </a>
+        <header class="header">${logo}
           <nav class="main-nav" id="main-nav" aria-label="Menu utama">${links}</nav>
           <div class="header-right">
             <button class="avatar" type="button" aria-label="Profil pengguna">

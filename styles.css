@@ -129,7 +129,7 @@ html, body {
 /* ==========================================================================
    Under Construction page (under-construction.html)
    Figma "Under Construction Page" (2476:76), frame 1440×1024: white page,
-   logo top-left, illustration + title + link centred.
+   shared header (logo only), illustration + title + link centred.
    Sizes are Figma px × --u, so the layout scales with the screen like the frame,
    with minimums so it stays readable on phones.
    ========================================================================== */
@@ -138,25 +138,6 @@ html, body {
 }
 @supports (height: 100dvh) {
   .uc-page { --u: min(100vw / 1440, 100dvh / 1024); }
-}
-
-/* "image 96": 119×47 at (58, 57), same crop as the header logo */
-.uc-logo {
-  position: absolute;
-  z-index: 1;
-  left: max(calc(58 * var(--u)), 20px);
-  top: max(calc(57 * var(--u)), 20px);
-  width: max(calc(119 * var(--u)), 88px);
-  aspect-ratio: 119 / 47;
-  overflow: hidden;
-}
-.uc-logo img {
-  position: absolute;
-  left: -13.64%;
-  top: -35.71%;
-  width: 126.57%;
-  height: 228.52%;
-  max-width: none;
 }
 
 /* Illustration (top 307), title (top 613), link (top 706), centred */
