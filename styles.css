@@ -3,12 +3,12 @@
   --nex-blue: #006298;
   --font: "Plus Jakarta Sans", system-ui, sans-serif;
 
-  /* Hero: 68% of the screen width, made smaller when needed so the space
-     under the tagline is at least --hero-bottom-min (14% of the screen height).
+  /* Hero logo width: 68% of the screen width, capped by the screen height.
      e.g. 878px at 1366×768, 979px at 1440×1024, 1235px at 1920×1080; Figma 875px.
-     The logo is centred --hero-shift below the screen's middle, and everything
-     below its centre (half the logo + gap + tagline) is 0.2798× its width, so:
-       50vh + shift + 0.2798·w ≤ 100vh − bottom-min.
+     The logo + tagline are centred between the header and the bottom of the
+     screen (see .hero); these caps only set their size:
+       --hero-max-by-bottom: 0.2798·w ≤ 100vh − 50vh − shift − bottom-min
+       (half the logo + gap + tagline is 0.2798× its width)
      --hero-max-by-height keeps logo + tagline inside the space below the
      header on very short screens. */
   --hero-shift: 4vh;
@@ -79,21 +79,23 @@ html, body {
   max-width: none;
 }
 
-/* ---------- Hero (centred in the screen, nudged down by --hero-shift) ---------- */
+/* ---------- Hero: logo + tagline centred between the header and the bottom of the screen,
+   so the space above (to the header) equals the space below ---------- */
 .hero {
   position: absolute;
-  inset: 0;
+  inset: var(--hdr-h) 0 0;
   z-index: 1;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   pointer-events: none;
-  transform: translateY(var(--hero-shift));
 }
 
 /* "NEX logo 3": 875×355, cropped image fill + inner shadows */
 .hero-logo {
   position: relative;
+  flex: none;
   width: var(--hero-w);
   aspect-ratio: 875 / 355;
   overflow: hidden;
@@ -110,10 +112,7 @@ html, body {
 
 /* Tagline: Plus Jakarta Sans Medium, #006298; 48px for an 875px logo, 7px below it */
 .tagline {
-  position: absolute;
-  left: 50%;
-  top: calc(50% + var(--hero-w) * 355 / 875 / 2 + var(--hero-w) * 7 / 875);
-  transform: translateX(-50%);
+  margin-top: calc(var(--hero-w) * 7 / 875);
   font-size: calc(var(--hero-w) * 48 / 875);
   font-weight: 500;
   line-height: 1.26; /* = "normal" for Plus Jakarta Sans; fixed so the hero maths holds */
