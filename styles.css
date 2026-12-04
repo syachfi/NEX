@@ -127,22 +127,23 @@ html, body {
 
 /* ==========================================================================
    Under Construction page (under-construction.html)
-   Figma "Under Construction Page" (2476:76), frame 1440×1024: white page,
-   shared header (logo only), illustration + title + link centred.
+   Figma "Under Construction Page" (2476:76), frame 1440×960: white page,
+   shared header (logo only); cat + title + link centred between the
+   header and the bottom of the screen (equal space above and below).
    Sizes are Figma px × --u, so the layout scales with the screen like the frame,
    with minimums so it stays readable on phones.
    ========================================================================== */
 .uc-page {
-  --u: min(100vw / 1440, 100vh / 1024);
+  --u: min(100vw / 1440, 100vh / 960);
 }
 @supports (height: 100dvh) {
-  .uc-page { --u: min(100vw / 1440, 100dvh / 1024); }
+  .uc-page { --u: min(100vw / 1440, 100dvh / 960); }
 }
 
-/* Illustration (top 307), title (top 613), link (top 706), centred */
+/* Cat 400×400 (top 263), title right below it (top 663), link 24px (top 756) */
 .uc {
   position: absolute;
-  inset: 0;
+  inset: var(--hdr-h) 0 0;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -152,12 +153,12 @@ html, body {
   color: var(--nex-blue);
 }
 .uc-illustration {
-  width: max(calc(291 * var(--u)), 160px);
+  width: max(calc(400 * var(--u)), 180px);
   height: auto;
   aspect-ratio: 1;
 }
 .uc-title {
-  margin-top: max(calc(15 * var(--u)), 10px);
+  margin-top: 0;
   font-size: max(calc(48 * var(--u)), 24px);
   font-weight: 500;
   line-height: 1.26;
@@ -165,7 +166,7 @@ html, body {
 }
 .uc-back {
   margin-top: max(calc(32 * var(--u)), 20px);
-  font-size: max(calc(16 * var(--u)), 14px);
+  font-size: max(calc(24 * var(--u)), 16px);
   font-weight: 400;
   color: inherit;
   text-decoration: none;
