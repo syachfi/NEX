@@ -8,7 +8,7 @@
   --hdr-pad-x: clamp(20px, 5.6vw, 96px);   /* left/right edge, ~76px at 1366px */
   --hdr-pad-top: 20px;                     /* row centred 40px from the top */
   --hdr-bar-h: 40px;                       /* height of logo/avatar row */
-  --hdr-nav-size: clamp(15px, 1.25vw, 17px);
+  --hdr-nav-size: clamp(13px, 1.04vw, 15px);
   --hdr-nav-gap: clamp(24px, 2.99vw, 52px); /* Figma: 43px between items at 1440px */
   --hdr-logo-w: 104px;                     /* 104×41, Figma ratio 119:47 */
   --hdr-avatar: 40px;
@@ -148,9 +148,9 @@ nex-header[sticky] {
 }
 .nav-sub-link {
   font-family: var(--font);
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 400;
-  line-height: 25px;
+  line-height: 23px;
   color: var(--nex-blue);
   text-decoration: none;
   white-space: nowrap;
