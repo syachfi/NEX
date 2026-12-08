@@ -96,12 +96,12 @@ html.scroll-page { scroll-behavior: smooth; }
   line-height: calc(81 * var(--s));
 }
 
-/* Posts: as large as the screen allows. A card is 1.21× as tall as it is
-   wide (picture 420:262 + date, title and 3-line summary), so the row is at
-   most as wide as three cards that fill the height left over. */
+/* Posts always span the header's side padding (logo to avatar). A card is
+   1.21× as tall as it is wide (picture 420:262 + date, title and 3-line
+   summary, 0.586× the width). On short, wide screens the picture gets a
+   little shorter instead, so the section still fits one screen. */
 .article-grid {
-  width: min(100% - 2 * var(--post-inset),
-             3 * (var(--hdr-room) - var(--section-chrome)) / 1.21 + 2 * var(--post-gap));
+  width: calc(100% - 2 * var(--post-inset));
   margin: calc(36 * var(--s)) auto 0;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -115,7 +115,9 @@ html.scroll-page { scroll-behavior: smooth; }
   --t: calc(100cqw / 420 * 1.25);
 }
 .article-thumb {
+  width: 100%;
   aspect-ratio: 420 / 262;
+  max-height: calc(var(--hdr-room) - var(--section-chrome) - 0.586 * 100cqw);
   border-radius: calc(20 * var(--c));
   background: #d9d9d9;
 }
@@ -174,4 +176,5 @@ html.scroll-page { scroll-behavior: smooth; }
   .lp-section { --s: 1px; --post-inset: 0px; padding: 48px var(--hdr-pad-x); }
   .article-grid { width: 100%; grid-template-columns: 1fr; gap: 40px; }
   .lp-section-title { font-size: 40px; line-height: 1.26; }
+  .article-thumb { max-height: none; }
 }
