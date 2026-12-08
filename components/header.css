@@ -84,7 +84,7 @@ nex-header[sticky] {
   bottom: -6px;
   height: 2px;
   border-radius: 2px;
-  background: var(--nex-blue);
+  background: #84bd00;
   transform: scaleX(0);
   transition: transform .2s ease;
 }
@@ -181,7 +181,7 @@ nex-header[sticky] {
   bottom: 0;
   height: 2px;
   border-radius: 2px;
-  background: var(--nex-blue);
+  background: #84bd00;
   transform: scaleX(0);
   transition: transform .2s ease;
 }
