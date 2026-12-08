@@ -93,10 +93,11 @@ nex-header[sticky] {
 .nav-link[aria-current="page"]::after { transform: scaleX(1); }
 .nav-link:focus-visible { outline: none; }
 
-/* ---------- Section dropdown on the current page's item (Figma 2434:94 ▾ + 2435:97)
+/* ---------- Section menu on the current page's item
+   A thin full-width bar under the header, with the sections in one row
+   (starting at the menu's left edge); the section on screen is underlined.
    Opens on hover, or on a click/tap of the ▾. ---------- */
 .nav-item {
-  position: relative;
   display: flex;
   align-items: center;
   gap: 3px;
@@ -120,47 +121,76 @@ nex-header[sticky] {
 }
 .nav-sub-toggle:focus-visible { outline: 2px solid var(--nex-blue); outline-offset: 2px; border-radius: 4px; }
 
-/* List: 5% blue on white, 1px blue border, radius 8; 16px Regular, 25px lines */
+/* Placed against .main-nav (centred in the header), just below the header */
+.header { overflow-x: clip; } /* the bar's full-width fill never adds a scrollbar */
 .nav-sub {
+  --sub-h: 44px;
   position: absolute;
   left: 0;
-  top: calc(100% + (var(--hdr-h) - 100%) / 2 - 12px); /* 12px above the header bottom */
-  min-width: 199px;
+  top: calc(50% + var(--hdr-h) / 2);
+  min-width: 100%;
+  height: var(--sub-h);
   display: flex;
-  flex-direction: column;
-  padding: 6px 18px 7px 32px;
-  border: 1px solid var(--nex-blue);
-  border-radius: 8px;
-  background: linear-gradient(rgba(0, 98, 152, .05), rgba(0, 98, 152, .05)), #fff;
+  align-items: stretch;
+  gap: 40px;
   visibility: hidden;
   opacity: 0;
   translate: 0 -4px;
   transition: opacity .15s ease, translate .15s ease, visibility .15s;
 }
-/* Bridge over the gap so the list stays open while the mouse moves to it */
+/* Full-width fill: 5% blue on white, hairline on top, soft shadow below */
+.nav-sub::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  left: -100vw;
+  right: -100vw;
+  background: #f2f7fa;
+  border-top: 1px solid rgba(0, 98, 152, .12);
+  box-shadow: 0 6px 12px -8px rgba(0, 98, 152, .25);
+}
+/* Bridge over the gap so the bar stays open while the mouse moves to it */
 .nav-sub::before {
   content: "";
   position: absolute;
   left: 0;
   right: 0;
   bottom: 100%;
-  height: 20px;
+  height: calc(var(--hdr-h) / 2);
 }
 .nav-sub-link {
+  position: relative;
+  display: flex;
+  align-items: center;
   font-family: var(--font);
   font-size: 14px;
-  font-weight: 400;
-  line-height: 23px;
+  font-weight: 500;
   color: var(--nex-blue);
   text-decoration: none;
   white-space: nowrap;
+  opacity: .75;
+  transition: opacity .15s ease;
+}
+.nav-sub-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--nex-blue);
+  transform: scaleX(0);
+  transition: transform .2s ease;
 }
 .nav-sub-link:hover,
-.nav-sub-link:focus-visible {
-  outline: none;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
+.nav-sub-link:focus-visible,
+.nav-sub-link[aria-current="true"] { outline: none; opacity: 1; }
+.nav-sub-link:hover::after,
+.nav-sub-link:focus-visible::after,
+.nav-sub-link[aria-current="true"]::after { transform: scaleX(1); }
 .nav-item.open .nav-sub-toggle img { transform: rotate(180deg); }
 .nav-item.open .nav-sub { visibility: visible; opacity: 1; translate: 0 0; }
 @media (hover: hover) and (min-width: 1025px) {
@@ -261,6 +291,9 @@ nex-header[sticky] {
   .nav-item.open .nav-sub {
     position: static;
     min-width: 0;
+    height: auto;
+    flex-direction: column;
+    gap: 0;
     padding: 4px 0 0;
     border: 0;
     background: none;
@@ -269,11 +302,14 @@ nex-header[sticky] {
     translate: none;
     transition: none;
   }
-  .nav-sub::before { display: none; }
+  .nav-sub::before,
+  .nav-sub::after,
+  .nav-sub-link::after { display: none; }
   .nav-item .nav-link { display: block; }
   .nav-sub-link {
     font-size: 15px;
     padding: 10px 12px 10px 28px;
+    opacity: 1;
     border-radius: 8px;
   }
   .nav-sub-link:hover,

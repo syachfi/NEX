@@ -118,6 +118,22 @@
           a.blur();
         })
       );
+      // Underline the section that fills the middle of the screen.
+      const subLinks = [...item.querySelectorAll(".nav-sub-link")];
+      if ("IntersectionObserver" in window) {
+        const spy = new IntersectionObserver((entries) => {
+          entries.forEach((en) => {
+            const a = subLinks.find((l) => l.hash === "#" + en.target.id);
+            if (!a) return;
+            if (en.isIntersecting) a.setAttribute("aria-current", "true");
+            else a.removeAttribute("aria-current");
+          });
+        }, { rootMargin: "-50% 0px -50% 0px" });
+        subLinks.forEach((l) => {
+          const s = document.getElementById(l.hash.slice(1));
+          if (s) spy.observe(s);
+        });
+      }
       document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(false); });
       document.addEventListener("click", (e) => { if (!item.contains(e.target)) setOpen(false); });
     }
