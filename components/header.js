@@ -8,13 +8,20 @@
  *
  * `minimal` (optional) shows the logo only: no menu, avatar or ☰ button.
  * `active` (optional) highlights the current menu item: one of the `key`s below.
+ * `sticky` (optional) keeps the header at the top of the screen while the
+ *   page scrolls (pages longer than one screen, e.g. NEX Learning).
+ *
+ * Section dropdown: on the page of the active menu item, that item gets a ▾
+ * list of the page's own sections — every element with
+ * data-nav-section="Label" (and an id). Picking one scrolls to it. Pages
+ * without such sections (e.g. the Homepage) show no dropdown.
  * To add a page, set its `href` here once and every page's header updates.
  * Pages without a design yet point to the Under Construction page.
  */
 (function () {
   const soon = (key) => `under-construction.html?page=${key}`;
   const MENU = [
-    { key: "learning",  label: "NEX Learning",  href: soon("learning") },
+    { key: "learning",  label: "NEX Learning",  href: "learning.html" },
     { key: "library",   label: "NEX Library",   href: soon("library") },
     { key: "talks",     label: "NEX Talks",     href: soon("talks") },
     { key: "community", label: "NEX Community", href: soon("community") },
@@ -43,9 +50,21 @@
       }
 
       const active = this.getAttribute("active");
+      const sections = [...document.querySelectorAll("[data-nav-section][id]")];
       const links = MENU.map((m) => {
         const current = m.key === active ? ' aria-current="page"' : "";
-        return `<a href="${m.href}" class="nav-link" data-key="${m.key}"${current}>${m.label}</a>`;
+        const link = `<a href="${m.href}" class="nav-link" data-key="${m.key}"${current}>${m.label}</a>`;
+        if (m.key !== active || !sections.length) return link;
+        const items = sections
+          .map((s) => `<a class="nav-sub-link" href="#${s.id}">${s.dataset.navSection}</a>`)
+          .join("");
+        return `
+          <div class="nav-item has-sub">${link}
+            <button class="nav-sub-toggle" type="button" aria-label="Bagian ${m.label}" aria-controls="nav-sub" aria-expanded="false">
+              <img src="assets/icon-chevron-down.png" alt="" />
+            </button>
+            <div class="nav-sub" id="nav-sub">${items}</div>
+          </div>`;
       }).join("");
 
       this.innerHTML = `
@@ -67,6 +86,40 @@
         </header>`;
 
       this.setupMobileMenu();
+      this.setupSectionMenu();
+    }
+
+    // Dropdown of the current page's sections (see the note at the top).
+    setupSectionMenu() {
+      const item = this.querySelector(".nav-item.has-sub");
+      if (!item) return;
+      const toggle = item.querySelector(".nav-sub-toggle");
+      const setOpen = (open) => {
+        item.classList.toggle("open", open);
+        toggle.setAttribute("aria-expanded", String(open));
+      };
+      toggle.addEventListener("click", (e) => {
+        e.stopPropagation();
+        setOpen(!item.classList.contains("open"));
+      });
+      // Already on this page: its menu label scrolls back to the top.
+      item.querySelector(".nav-link").addEventListener("click", (e) => {
+        e.preventDefault();
+        setOpen(false);
+        this.closeMobileMenu();
+        history.replaceState(null, "", location.pathname + location.search);
+        window.scrollTo({ top: 0 });
+      });
+      // Picking a section closes the menus; the browser scrolls to it.
+      item.querySelectorAll(".nav-sub-link").forEach((a) =>
+        a.addEventListener("click", () => {
+          setOpen(false);
+          this.closeMobileMenu();
+          a.blur();
+        })
+      );
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(false); });
+      document.addEventListener("click", (e) => { if (!item.contains(e.target)) setOpen(false); });
     }
 
     // Small screens only: the nav collapses behind the ☰ button.
@@ -78,6 +131,7 @@
         toggle.setAttribute("aria-expanded", String(open));
         toggle.setAttribute("aria-label", open ? "Tutup menu" : "Buka menu");
       };
+      this.closeMobileMenu = () => setOpen(false);
       toggle.addEventListener("click", () => setOpen(!nav.classList.contains("open")));
       document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(false); });
       document.addEventListener("click", (e) => {

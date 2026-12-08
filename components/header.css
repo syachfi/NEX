@@ -23,6 +23,11 @@ nex-header {
   right: 0;
   z-index: 10;
 }
+/* `sticky`: stays at the top of the screen on pages that scroll */
+nex-header[sticky] {
+  position: fixed;
+  background: #fff;
+}
 
 .header {
   position: relative;
@@ -87,6 +92,81 @@ nex-header {
 .nav-link:focus-visible::after,
 .nav-link[aria-current="page"]::after { transform: scaleX(1); }
 .nav-link:focus-visible { outline: none; }
+
+/* ---------- Section dropdown on the current page's item (Figma 2434:94 ▾ + 2435:97)
+   Opens on hover, or on a click/tap of the ▾. ---------- */
+.nav-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.nav-sub-toggle {
+  -webkit-appearance: none;
+  appearance: none;
+  display: flex;
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.nav-sub-toggle img {
+  display: block;
+  width: 16px;
+  height: 16px;
+  transition: transform .2s ease;
+}
+.nav-sub-toggle:focus-visible { outline: 2px solid var(--nex-blue); outline-offset: 2px; border-radius: 4px; }
+
+/* List: 5% blue on white, 1px blue border, radius 8; 16px Regular, 25px lines */
+.nav-sub {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 19px);
+  min-width: 199px;
+  display: flex;
+  flex-direction: column;
+  padding: 6px 18px 7px 32px;
+  border: 1px solid var(--nex-blue);
+  border-radius: 8px;
+  background: linear-gradient(rgba(0, 98, 152, .05), rgba(0, 98, 152, .05)), #fff;
+  visibility: hidden;
+  opacity: 0;
+  translate: 0 -4px;
+  transition: opacity .15s ease, translate .15s ease, visibility .15s;
+}
+/* Bridge over the gap so the list stays open while the mouse moves to it */
+.nav-sub::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: 20px;
+}
+.nav-sub-link {
+  font-family: var(--font);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 25px;
+  color: var(--nex-blue);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.nav-sub-link:hover,
+.nav-sub-link:focus-visible {
+  outline: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.nav-item.open .nav-sub-toggle img { transform: rotate(180deg); }
+.nav-item.open .nav-sub { visibility: visible; opacity: 1; translate: 0 0; }
+@media (hover: hover) and (min-width: 1025px) {
+  .nav-item:hover .nav-sub-toggle img { transform: rotate(180deg); }
+  .nav-item:hover .nav-sub { visibility: visible; opacity: 1; translate: 0 0; }
+}
 
 .header-right {
   display: flex;
@@ -173,4 +253,29 @@ nex-header {
   .nav-link:hover,
   .nav-link:focus-visible,
   .nav-link[aria-current="page"] { background: rgba(0, 98, 152, .08); }
+
+  /* Section dropdown: always listed, indented under the current item */
+  .nav-item { display: block; }
+  .nav-sub-toggle { display: none; }
+  .nav-sub,
+  .nav-item.open .nav-sub {
+    position: static;
+    min-width: 0;
+    padding: 4px 0 0;
+    border: 0;
+    background: none;
+    visibility: visible;
+    opacity: 1;
+    translate: none;
+    transition: none;
+  }
+  .nav-sub::before { display: none; }
+  .nav-item .nav-link { display: block; }
+  .nav-sub-link {
+    font-size: 15px;
+    padding: 10px 12px 10px 28px;
+    border-radius: 8px;
+  }
+  .nav-sub-link:hover,
+  .nav-sub-link:focus-visible { text-decoration: none; background: rgba(0, 98, 152, .08); }
 }

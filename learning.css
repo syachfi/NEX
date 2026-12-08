@@ -1,0 +1,146 @@
+/* ==========================================================================
+   NEX Learning page (learning.html)
+   Figma "Page - Nex Learning" (2453:127), 1440 wide. Unlike the Homepage,
+   this page scrolls: the first screen shows only the title, the sections follow.
+   ========================================================================== */
+
+/* This page scrolls (styles.css locks the one-screen pages) */
+html.scroll-page,
+html.scroll-page body {
+  height: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+html.scroll-page { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html.scroll-page { scroll-behavior: auto; }
+}
+
+/* ---------- Hero: "nex Learning" + tagline, centred between the header and
+   the bottom of the first screen (equal space above and below).
+   Figma px × --u; --u = --hero-w / 875 scales it like the Homepage's logo
+   (875px in Figma), so both pages grow and shrink the same way. ---------- */
+.lp-hero {
+  --u: calc(var(--hero-w) / 875);
+  height: 100vh;
+  height: 100dvh;
+  padding: var(--hdr-h) 20px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--nex-blue);
+}
+/* Logo 365×140 and "Learning" (100px, 81px line), bottoms aligned, 27px apart */
+.lp-hero-title {
+  display: flex;
+  align-items: flex-end;
+  gap: calc(27 * var(--u));
+}
+.lp-hero-logo {
+  display: block;
+  width: calc(365 * var(--u));
+  height: auto;
+  aspect-ratio: 365 / 140;
+}
+.lp-hero-word {
+  font-size: calc(100 * var(--u));
+  font-weight: 600;
+  line-height: 0.81;
+  white-space: nowrap;
+}
+/* Tagline: 24px SemiBold, 80px below the logo, 749px wide */
+.lp-hero-tagline {
+  margin-top: calc(80 * var(--u));
+  max-width: 100%;
+  font-size: max(calc(24 * var(--u)), 14px);
+  font-weight: 600;
+  line-height: 1.333;
+}
+
+/* ---------- Sections (Article, …) ---------- */
+/* Rectangle 6: rgba(27,61,88,.6) at 60% opacity = 36% over white */
+.lp-section {
+  padding: 59px var(--hdr-pad-x) 60px;
+  background: rgba(27, 61, 88, 0.36);
+  color: var(--nex-blue);
+  scroll-margin-top: var(--hdr-h); /* lands just below the sticky header */
+  /* At least the screen below the header, so even the last section can be
+     scrolled right up to the header */
+  min-height: calc(100vh - var(--hdr-h));
+  min-height: calc(100dvh - var(--hdr-h));
+}
+.lp-section-title {
+  font-size: clamp(36px, 4.45vw, 64px);
+  font-weight: 700;
+  line-height: 81px;
+}
+
+/* Three cards 420 wide, 32 apart */
+.article-grid {
+  margin-top: 44px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+}
+.article-thumb {
+  aspect-ratio: 420 / 262;
+  border-radius: 20px;
+  background: #d9d9d9;
+}
+.article-date {
+  margin-top: 14px;
+  font-size: 14px;
+  line-height: 24px;
+}
+/* Title 24/32 SemiBold, 2 lines max */
+.article-title {
+  margin-top: 30px;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 32px;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+/* Summary 14/24, 4 lines max */
+.article-desc {
+  margin-top: 16px;
+  font-size: 14px;
+  line-height: 24px;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+}
+
+/* "See All": green pill 163×49, right-aligned, 41px below the cards */
+.see-all {
+  display: flex;
+  width: fit-content;
+  height: 49px;
+  margin: 41px 0 0 auto;
+  padding: 0 31px 0 32px;
+  align-items: center;
+  gap: 13px;
+  border-radius: 30px;
+  background: #84bd00;
+  color: var(--nex-blue);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 24px;
+  text-decoration: none;
+  transition: filter .2s ease;
+}
+.see-all img { display: block; width: 21px; height: 21px; }
+.see-all:hover,
+.see-all:focus-visible { filter: brightness(1.06); }
+
+/* Phones and small tablets: one card per row */
+@media (max-width: 900px) {
+  .article-grid { grid-template-columns: 1fr; gap: 40px; }
+  .lp-section-title { line-height: 1.26; }
+  .article-title { font-size: 20px; line-height: 28px; margin-top: 16px; }
+}

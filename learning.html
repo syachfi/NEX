@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-page">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEX – NEX Learning</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="components/header.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="learning.css" />
+</head>
+<body>
+  <!-- Figma: NEW NEX KM › Home › "Page - Nex Learning" (node 2453:127), 1440 wide.
+       Built so far: hero + Article. Best Practice, Inspirational Stories and
+       Retirement Stories follow later.
+       Every <section data-nav-section="…"> is listed in the header's dropdown
+       under "NEX Learning" and scrolled to when picked. -->
+
+  <!-- Same header as the Homepage; stays at the top while scrolling -->
+  <nex-header active="learning" sticky></nex-header>
+
+  <main data-node-id="2453:127">
+    <!-- First screen: only the NEX Learning title, centred below the header -->
+    <section class="lp-hero">
+      <div class="lp-hero-title">
+        <img class="lp-hero-logo" src="assets/nex-logo-learning.png" alt="NEX" data-node-id="2513:136" />
+        <h1 class="lp-hero-word" data-node-id="2513:132">Learning</h1>
+      </div>
+      <p class="lp-hero-tagline" data-node-id="2513:134">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi...</p>
+    </section>
+
+    <!-- Article (Rectangle 6, node 2459:207) -->
+    <section class="lp-section" id="article" data-nav-section="Article">
+      <h2 class="lp-section-title" data-node-id="2555:82">Article</h2>
+
+      <div class="article-grid">
+        <article class="article-card">
+          <div class="article-thumb" data-node-id="2503:82"></div>
+          <p class="article-date" data-node-id="2503:101">4 Desember 2026</p>
+          <h3 class="article-title" data-node-id="2503:93">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi...</h3>
+          <p class="article-desc" data-node-id="2503:94">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi vitae pharetra nisl. Proin condimentum, est eu placerat tempor, lorem nisi bibendum turpis, aliquam laoreet sapien massa ut odio. Duis congue lacinia libero, id congue dolor efficitur quis.</p>
+        </article>
+        <article class="article-card">
+          <div class="article-thumb" data-node-id="2503:83"></div>
+          <p class="article-date">4 Desember 2026</p>
+          <h3 class="article-title" data-node-id="2503:95">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi...</h3>
+          <p class="article-desc" data-node-id="2503:96">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi vitae pharetra nisl. Proin condimentum, est eu placerat tempor, lorem nisi bibendum turpis, aliquam laoreet sapien massa ut odio. Duis congue lacinia libero, id congue dolor efficitur quis.</p>
+        </article>
+        <article class="article-card">
+          <div class="article-thumb" data-node-id="2503:85"></div>
+          <p class="article-date">4 Desember 2026</p>
+          <h3 class="article-title" data-node-id="2503:98">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi...</h3>
+          <p class="article-desc" data-node-id="2503:99">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi vitae pharetra nisl. Proin condimentum, est eu placerat tempor, lorem nisi bibendum turpis, aliquam laoreet sapien massa ut odio. Duis congue lacinia libero, id congue dolor efficitur quis.</p>
+        </article>
+      </div>
+
+      <a class="see-all" href="under-construction.html?page=learning" data-node-id="2503:102">
+        <span>See All</span>
+        <img src="assets/icon-arrow-right.png" alt="" />
+      </a>
+    </section>
+  </main>
+
+  <script src="components/header.js"></script>
+</body>
+</html>
