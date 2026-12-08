@@ -213,8 +213,8 @@ html.scroll-page { scroll-behavior: smooth; }
   background: #d9d9d9;
 }
 /* Outer posts fade towards the screen edge, under the arrows */
-.bp-slide[data-pos="-2"] { -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,.18), rgba(0,0,0,.6)); mask-image: linear-gradient(to right, rgba(0,0,0,.18), rgba(0,0,0,.6)); }
-.bp-slide[data-pos="+2"] { -webkit-mask-image: linear-gradient(to left, rgba(0,0,0,.18), rgba(0,0,0,.6)); mask-image: linear-gradient(to left, rgba(0,0,0,.18), rgba(0,0,0,.6)); }
+.bp-slide[data-pos="-2"] { -webkit-mask-image: linear-gradient(to right, transparent, rgba(0,0,0,.2) 35%, rgba(0,0,0,.6)); mask-image: linear-gradient(to right, transparent, rgba(0,0,0,.2) 35%, rgba(0,0,0,.6)); }
+.bp-slide[data-pos="+2"] { -webkit-mask-image: linear-gradient(to left, transparent, rgba(0,0,0,.2) 35%, rgba(0,0,0,.6)); mask-image: linear-gradient(to left, transparent, rgba(0,0,0,.2) 35%, rgba(0,0,0,.6)); }
 
 /* ‹ › arrows sit on the outer posts, near their outer edge */
 .bp-arrow {
