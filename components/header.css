@@ -6,12 +6,12 @@
    ========================================================================== */
 :root {
   --hdr-pad-x: clamp(20px, 7vw, 120px);    /* left/right edge, ~96px at 1366px */
-  --hdr-pad-top: 14px;                     /* row centred 30px from the top */
-  --hdr-bar-h: 32px;                       /* height of logo/avatar row */
+  --hdr-pad-top: 12px;                     /* row centred 30px from the top */
+  --hdr-bar-h: 36px;                       /* height of logo/avatar row */
   --hdr-nav-size: clamp(13px, 1.04vw, 15px);
   --hdr-nav-gap: clamp(24px, 2.99vw, 52px); /* Figma: 43px between items at 1440px */
-  --hdr-logo-w: 84px;                      /* 84×33, Figma ratio 119:47 */
-  --hdr-avatar: 32px;
+  --hdr-logo-w: 92px;                      /* 92×36, Figma ratio 119:47 */
+  --hdr-avatar: 36px;
   --hdr-h: calc(var(--hdr-pad-top) * 2 + var(--hdr-bar-h)); /* total: 60px */
 }
 
