@@ -71,7 +71,7 @@ html.scroll-page { scroll-behavior: smooth; }
   --hdr-room: calc(100vh - var(--hdr-h));
   /* The "i" of "Article" starts 1.58× the title's font size (64) in */
   --post-inset: calc(1.58 * 64 * var(--s));
-  --post-gap: calc(56 * var(--s));
+  --post-gap: calc(72 * var(--s));
   /* Everything in the section except the cards: padding 32 + title 81 +
      gap 36 + gap 28 + See All 49 + padding 32 */
   --section-chrome: calc(258 * var(--s));
