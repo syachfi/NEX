@@ -61,16 +61,17 @@ html.scroll-page { scroll-behavior: smooth; }
 
 /* ---------- Sections (Article, …) ---------- */
 /* Each section fits in one screen below the header. Sizes are Figma px × --s,
-   where --s is the largest scale at which the 1440×840 Figma band fits both
-   the screen's width and its height below the header.
-   Content is centred, so it lines up with the band's 58px margins at 1440. */
+   where --s is the largest scale at which the 840-tall Figma band fits
+   the height below the header (and no more than width / 1280).
+   Content runs between the header's edges: titles line up with the NEX logo,
+   the last card with the avatar. */
 .lp-section {
-  --s: min(100vw / 1440, (100vh - var(--hdr-h)) / 840);
+  --s: min(100vw / 1280, (100vh - var(--hdr-h)) / 840);
   min-height: calc(100vh - var(--hdr-h));
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: calc(59 * var(--s)) max(calc((100% - 1324 * var(--s)) / 2), 20px) calc(60 * var(--s));
+  padding: calc(59 * var(--s)) var(--hdr-pad-x) calc(60 * var(--s));
   /* Rectangle 6: rgba(27,61,88,.6) at 60% opacity = 36% over white */
   background: rgba(27, 61, 88, 0.36);
   color: var(--nex-blue);
@@ -78,9 +79,10 @@ html.scroll-page { scroll-behavior: smooth; }
 }
 @supports (height: 100dvh) {
   .lp-section {
-    --s: min(100vw / 1440, (100dvh - var(--hdr-h)) / 840);
+    --s: min(100vw / 1280, (100dvh - var(--hdr-h)) / 840);
     min-height: calc(100dvh - var(--hdr-h));
   }
+  .lp-section .article-thumb { max-height: calc(100dvh - var(--hdr-h) - 554 * var(--s)); }
 }
 .lp-section-title {
   font-size: calc(64 * var(--s));
@@ -88,15 +90,19 @@ html.scroll-page { scroll-behavior: smooth; }
   line-height: calc(81 * var(--s));
 }
 
-/* Three cards 420×262, 32 apart */
+/* Three cards across the full width, 64 apart (Figma: 32) */
 .article-grid {
   margin-top: calc(44 * var(--s));
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: calc(32 * var(--s));
+  gap: calc(64 * var(--s));
 }
+/* Figma ratio 420:262; on short, wide screens the picture gets a little
+   flatter instead of pushing See All below the screen (554u = everything
+   in the section except the picture) */
 .article-thumb {
   aspect-ratio: 420 / 262;
+  max-height: calc(100vh - var(--hdr-h) - 554 * var(--s));
   border-radius: calc(20 * var(--s));
   background: #d9d9d9;
 }
@@ -116,14 +122,14 @@ html.scroll-page { scroll-behavior: smooth; }
   -webkit-line-clamp: 2;
   overflow: hidden;
 }
-/* Summary 14/24, 4 lines max */
+/* Summary 14/24, 3 lines max */
 .article-desc {
   margin-top: calc(16 * var(--s));
   font-size: max(calc(14 * var(--s)), 12px);
   line-height: calc(24 * var(--s));
   display: -webkit-box;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 4;
+  -webkit-line-clamp: 3;
   overflow: hidden;
 }
 
@@ -152,7 +158,8 @@ html.scroll-page { scroll-behavior: smooth; }
 /* Phones and small tablets: one card per row at full size; the section
    scrolls (three stacked cards cannot fit one phone screen) */
 @media (max-width: 900px) {
-  .lp-section { --s: 1px; padding: 48px 20px; }
+  .lp-section { --s: 1px; padding: 48px var(--hdr-pad-x); }
+  .lp-section .article-thumb { max-height: none; }
   .article-grid { grid-template-columns: 1fr; gap: 40px; }
   .lp-section-title { font-size: 40px; line-height: 1.26; }
   .article-title { font-size: 20px; line-height: 28px; margin-top: 16px; }
