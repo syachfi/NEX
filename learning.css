@@ -68,7 +68,7 @@ html.scroll-page { scroll-behavior: smooth; }
 .lp-section {
   --s: min(100vw / 1280, (100vh - var(--hdr-h)) / 840);
   --hdr-room: calc(100vh - var(--hdr-h));
-  --post-inset: calc(40 * var(--s));
+  --post-inset: calc(24 * var(--s));
   --post-gap: calc(64 * var(--s));
   /* Everything in the section except the cards: padding 32 + title 81 +
      gap 36 + gap 28 + See All 49 + padding 32 */
