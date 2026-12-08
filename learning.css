@@ -95,12 +95,12 @@ html.scroll-page { scroll-behavior: smooth; }
   line-height: calc(81 * var(--s));
 }
 
-/* Posts: as large as the screen allows. A card is 1.28× as tall as it is
+/* Posts: as large as the screen allows. A card is 1.21× as tall as it is
    wide (picture 420:262 + date, title and 3-line summary), so the row is at
    most as wide as three cards that fill the height left over. */
 .article-grid {
   width: min(100% - 2 * var(--post-inset),
-             3 * (var(--hdr-room) - var(--section-chrome)) / 1.28 + 2 * var(--post-gap));
+             3 * (var(--hdr-room) - var(--section-chrome)) / 1.21 + 2 * var(--post-gap));
   margin: calc(36 * var(--s)) auto 0;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -125,7 +125,7 @@ html.scroll-page { scroll-behavior: smooth; }
 }
 /* Title 24/32 SemiBold, 2 lines max */
 .article-title {
-  margin-top: calc(24 * var(--t));
+  margin-top: calc(8 * var(--t));
   font-size: calc(24 * var(--t));
   font-weight: 600;
   line-height: calc(32 * var(--t));
