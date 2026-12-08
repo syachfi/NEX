@@ -64,8 +64,8 @@ html.scroll-page { scroll-behavior: smooth; }
    where --s is the largest scale at which the 840-tall Figma band fits
    the height below the header (and no more than width / 1280).
    The section title lines up with the NEX logo in the header. The posts
-   start under the "i" of the title (--post-inset) and end in line with the
-   avatar in the header, like See All. */
+   are centred: they start under the "i" of the title (--post-inset) and
+   stop the same distance from the right edge of the screen. */
 .lp-section {
   --s: min(100vw / 1280, (100vh - var(--hdr-h)) / 840);
   --hdr-room: calc(100vh - var(--hdr-h));
@@ -97,9 +97,13 @@ html.scroll-page { scroll-behavior: smooth; }
   line-height: calc(81 * var(--s));
 }
 
-/* Posts: from under the "i" of the title to the avatar line */
+/* Posts: as large as the screen allows. A card is 1.21× as tall as it is
+   wide (picture 420:262 + date, title and 3-line summary), so the row is at
+   most as wide as three cards that fill the height left over. */
 .article-grid {
-  margin: calc(36 * var(--s)) 0 0 var(--post-inset);
+  width: min(100% - 2 * var(--post-inset),
+             3 * (var(--hdr-room) - var(--section-chrome)) / 1.21 + 2 * var(--post-gap));
+  margin: calc(36 * var(--s)) auto 0;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--post-gap);
@@ -111,13 +115,8 @@ html.scroll-page { scroll-behavior: smooth; }
   --c: calc(100cqw / 420);
   --t: calc(100cqw / 420 * 1.25);
 }
-/* Picture 420:262. On short screens it gets a little flatter, so the posts
-   keep their width and See All stays on screen (194 = date, title and
-   summary in card units) */
 .article-thumb {
-  width: 100%; /* keeps the width when max-height kicks in */
   aspect-ratio: 420 / 262;
-  max-height: calc(var(--hdr-room) - var(--section-chrome) - 194 * var(--t));
   border-radius: calc(20 * var(--c));
   background: #d9d9d9;
 }
@@ -174,7 +173,6 @@ html.scroll-page { scroll-behavior: smooth; }
    scrolls (three stacked cards cannot fit one phone screen) */
 @media (max-width: 900px) {
   .lp-section { --s: 1px; --post-inset: 0px; padding: 48px var(--hdr-pad-x); }
-  .article-grid { width: auto; grid-template-columns: 1fr; gap: 40px; }
-  .article-thumb { max-height: none; }
+  .article-grid { width: 100%; grid-template-columns: 1fr; gap: 40px; }
   .lp-section-title { font-size: 40px; line-height: 1.26; }
 }
