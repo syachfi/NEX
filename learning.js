@@ -7,7 +7,12 @@
   const K = [1, 0.8, 0.654, 0.654];   // size of each position, × the middle post
 
   document.querySelectorAll("[data-carousel]").forEach((root) => {
-    const slides = [...root.querySelectorAll(".bp-slide")];
+    // Newest post first (data-date, YYYY-MM-DD): it starts in the middle and
+    // › goes to older posts. Posts without a date keep their place at the end.
+    const slides = [...root.querySelectorAll(".bp-slide")]
+      .map((s, i) => ({ s, i, d: s.dataset.date || "" }))
+      .sort((a, b) => (b.d > a.d ? 1 : b.d < a.d ? -1 : a.i - b.i))
+      .map((x) => x.s);
     const caption = root.querySelector(".bp-caption");
     const n = slides.length;
     let cur = 0;
