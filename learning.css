@@ -64,13 +64,12 @@ html.scroll-page { scroll-behavior: smooth; }
    where --s is the largest scale at which the 840-tall Figma band fits
    the height below the header (and no more than width / 1280).
    The section title lines up with the NEX logo in the header. The posts
-   are centred: they start under the "i" of the title (--post-inset) and
-   stop the same distance from the right edge of the screen. */
+   run from the logo's left edge to the avatar's right edge (the header's
+   side padding), so --post-inset is 0. */
 .lp-section {
   --s: min(100vw / 1280, (100vh - var(--hdr-h)) / 840);
   --hdr-room: calc(100vh - var(--hdr-h));
-  /* The "i" of "Article" starts 1.58× the title's font size (64) in */
-  --post-inset: calc(1.58 * 64 * var(--s));
+  --post-inset: 0px;
   --post-gap: calc(80 * var(--s));
   /* Everything in the section except the cards: padding 32 + title 81 +
      gap 36 + gap 28 + See All 49 + padding 32 */
