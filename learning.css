@@ -97,8 +97,8 @@ html.scroll-page { scroll-behavior: smooth; }
 }
 
 /* Posts always span the header's side padding (logo to avatar). A card is
-   1.15× as tall as it is wide (picture 420:262 + date, title and 3-line
-   summary, 0.523× the width). On short, wide screens the picture gets a
+   1.13× as tall as it is wide (picture 420:262 + date, title and 3-line
+   summary, 0.505× the width). On short, wide screens the picture gets a
    little shorter instead, so the section still fits one screen. */
 .article-grid {
   width: calc(100% - 2 * var(--post-inset));
@@ -108,16 +108,16 @@ html.scroll-page { scroll-behavior: smooth; }
   gap: var(--post-gap);
 }
 /* Date, title and summary are sized from the card's width (Figma 420 wide,
-   text 1.1125× larger: 11% under the earlier 1.25×), so the text always matches the size of its picture */
+   text 1.075× larger: 14% under the earlier 1.25×), so the text always matches the size of its picture */
 .article-card {
   container-type: inline-size;
   --c: calc(100cqw / 420);
-  --t: calc(100cqw / 420 * 1.1125);
+  --t: calc(100cqw / 420 * 1.075);
 }
 .article-thumb {
   width: 100%;
   aspect-ratio: 420 / 262;
-  max-height: calc(var(--hdr-room) - var(--section-chrome) - 0.523 * 100cqw);
+  max-height: calc(var(--hdr-room) - var(--section-chrome) - 0.505 * 100cqw);
   border-radius: calc(20 * var(--c));
   background: #d9d9d9;
 }
