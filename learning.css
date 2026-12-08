@@ -183,10 +183,10 @@ html.scroll-page { scroll-behavior: smooth; }
   --bp-chrome: calc(334 * var(--s));
 }
 /* Set on the carousel's children: cqw there measures the carousel */
-.bp-carousel > * { --bp-u: min(100cqw / 6.46, (var(--hdr-room) - var(--bp-chrome)) / 2.2185); }
+.bp-carousel > * { --bp-u: min(100cqw / 6.46, (var(--hdr-room) - var(--bp-chrome)) / 2.04); }
 .bp-stage {
   position: relative;
-  height: calc(2.2185 * var(--bp-u));
+  height: calc(2.04 * var(--bp-u)); /* middle post 1.53 wide → 3:4 */
   overflow: hidden;
   touch-action: pan-y;
 }
