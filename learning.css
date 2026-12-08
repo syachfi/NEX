@@ -145,12 +145,12 @@ html.scroll-page { scroll-behavior: smooth; }
   overflow: hidden;
 }
 
-/* "See All": green pill 163×49, right edge in line with the last card */
+/* "See All": green pill 163×49, right edge in line with the avatar in the header */
 .see-all {
   display: flex;
   width: fit-content;
   height: calc(49 * var(--s));
-  margin: calc(28 * var(--s)) calc((100% - min(100% - 2 * var(--post-inset), 3 * (var(--hdr-room) - var(--section-chrome)) / 1.28 + 2 * var(--post-gap))) / 2) 0 auto;
+  margin: calc(28 * var(--s)) 0 0 auto;
   padding: 0 calc(31 * var(--s)) 0 calc(32 * var(--s));
   align-items: center;
   gap: calc(13 * var(--s));
@@ -172,6 +172,5 @@ html.scroll-page { scroll-behavior: smooth; }
 @media (max-width: 900px) {
   .lp-section { --s: 1px; --post-inset: 0px; padding: 48px var(--hdr-pad-x); }
   .article-grid { width: 100%; grid-template-columns: 1fr; gap: 40px; }
-  .see-all { margin-right: 0; }
   .lp-section-title { font-size: 40px; line-height: 1.26; }
 }
