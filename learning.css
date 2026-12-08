@@ -169,11 +169,13 @@ html.scroll-page { scroll-behavior: smooth; }
 .see-all:focus-visible { filter: brightness(1.06); }
 
 /* ---------- Best Practice carousel ----------
-   Five posts in view: a large one in the middle (caption below it) and two
-   smaller ones on each side (0.654× its size); the outer pair is faded under
-   the ‹ › arrows. --bp-u is one small-card width: the row is 6.01 of them
-   wide (4 small + 1.53 middle + 4 gaps of 0.12), so it runs from the logo to
-   the avatar, and shrinks only if the screen is too short for it. */
+   Five posts in view, stepping down in size: the middle one (caption below
+   it), then 0.8× and 0.654× on each side; the outer pair is faded under the
+   ‹ › arrows. --bp-u is one outer-card width: the row is 6.46 of them wide
+   (1.53 + 2 × 1.224 + 2 × 1 + 4 gaps of 0.12), so it runs from the logo to
+   the avatar, and shrinks only if the screen is too short for it.
+   The arrows sit under the "e" of the title, the same distance from each
+   side (--bp-arrow-x, measured by learning.js). */
 .bp-carousel {
   container-type: inline-size;
   margin-top: calc(36 * var(--s));
@@ -181,7 +183,7 @@ html.scroll-page { scroll-behavior: smooth; }
   --bp-chrome: calc(334 * var(--s));
 }
 /* Set on the carousel's children: cqw there measures the carousel */
-.bp-carousel > * { --bp-u: min(100cqw / 6.01, (var(--hdr-room) - var(--bp-chrome)) / 2.2185); }
+.bp-carousel > * { --bp-u: min(100cqw / 6.46, (var(--hdr-room) - var(--bp-chrome)) / 2.2185); }
 .bp-stage {
   position: relative;
   height: calc(2.2185 * var(--bp-u));
@@ -190,7 +192,7 @@ html.scroll-page { scroll-behavior: smooth; }
 }
 .bp-slide {
   --m: 0;   /* distance from the middle, in --bp-u (set by learning.js) */
-  --k: 1;   /* 1 for the middle post, 0.654 for the others */
+  --k: 1;   /* 1 for the middle post, 0.8 next to it, 0.654 outside */
   position: absolute;
   left: 50%;
   top: 0;
@@ -233,8 +235,8 @@ html.scroll-page { scroll-behavior: smooth; }
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
-.bp-prev { left: calc(50% - 3.005 * var(--bp-u)); }
-.bp-next { right: calc(50% - 3.005 * var(--bp-u)); }
+.bp-prev { left: calc(var(--bp-arrow-x, 0.4 * var(--bp-u)) - 0.25 * var(--bp-u)); }
+.bp-next { right: calc(var(--bp-arrow-x, 0.4 * var(--bp-u)) - 0.25 * var(--bp-u)); }
 .bp-next svg { transform: scaleX(-1); }
 .bp-arrow svg {
   width: calc(0.16 * var(--bp-u));
@@ -279,8 +281,6 @@ html.scroll-page { scroll-behavior: smooth; }
   .article-grid { width: 100%; grid-template-columns: 1fr; gap: 40px; }
   .lp-section-title { font-size: 40px; line-height: 1.26; }
   .article-thumb { max-height: none; }
-  .bp-carousel > * { --bp-u: 100cqw / 3.9; }
-  .bp-prev { left: 0; }
-  .bp-next { right: 0; }
+  .bp-carousel > * { --bp-u: 100cqw / 4.3; }
   .bp-caption { width: 100%; }
 }

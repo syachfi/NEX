@@ -3,8 +3,8 @@
    data-pos of 0, ±1, ±2 or "out". The row wraps around: after slot 10 comes
    slot 1. Arrows, a click on a side post, ← → keys and a swipe move it. */
 (() => {
-  const X = [0, 1.385, 2.505, 3.625]; // centre of each position, in --bp-u
-  const SIDE = 0.654;                 // side posts are 0.654× the middle one
+  const X = [0, 1.497, 2.729, 3.849]; // centre of each position, in --bp-u
+  const K = [1, 0.8, 0.654, 0.654];   // size of each position, × the middle post
 
   document.querySelectorAll("[data-carousel]").forEach((root) => {
     const slides = [...root.querySelectorAll(".bp-slide")];
@@ -18,7 +18,7 @@
         if (o > n / 2) o -= n;
         const a = Math.min(Math.abs(o), 3);
         s.style.setProperty("--m", Math.sign(o) * X[a]);
-        s.style.setProperty("--k", o === 0 ? 1 : SIDE);
+        s.style.setProperty("--k", K[a]);
         s.style.zIndex = 10 - a;
         s.dataset.pos = a === 0 ? "0" : a === 3 ? "out" : (o < 0 ? "-" : "+") + a;
         s.setAttribute("aria-hidden", String(o !== 0));
@@ -57,6 +57,23 @@
       x0 = null;
       if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
     });
+
+    // Arrows: centred under the "e" of the title (2nd letter), the right one
+    // the same distance from the right side.
+    const title = root.closest("section")?.querySelector(".lp-section-title");
+    const placeArrows = () => {
+      const text = title && title.firstChild;
+      if (!text || text.nodeType !== 3 || text.length < 2) return;
+      const r = document.createRange();
+      r.setStart(text, 1);
+      r.setEnd(text, 2);
+      const e = r.getBoundingClientRect();
+      const x = e.left + e.width / 2 - root.getBoundingClientRect().left;
+      root.style.setProperty("--bp-arrow-x", x + "px");
+    };
+    placeArrows();
+    window.addEventListener("resize", placeArrows);
+    if (document.fonts) document.fonts.ready.then(placeArrows);
 
     render();
   });
