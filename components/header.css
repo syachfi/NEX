@@ -5,7 +5,7 @@
    Uses --nex-blue and --font from styles.css.
    ========================================================================== */
 :root {
-  --hdr-pad-x: clamp(20px, 5.6vw, 96px);   /* left/right edge, ~76px at 1366px */
+  --hdr-pad-x: clamp(20px, 7vw, 120px);    /* left/right edge, ~96px at 1366px */
   --hdr-pad-top: 14px;                     /* row centred 30px from the top */
   --hdr-bar-h: 32px;                       /* height of logo/avatar row */
   --hdr-nav-size: clamp(13px, 1.04vw, 15px);
