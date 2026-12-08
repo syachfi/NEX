@@ -72,8 +72,8 @@ html.scroll-page { scroll-behavior: smooth; }
   --post-inset: 0px;
   --post-gap: calc(80 * var(--s));
   /* Everything in the section except the cards: padding 32 + title 81 +
-     gap 36 + gap 28 + See All 49 + padding 32 */
-  --section-chrome: calc(258 * var(--s));
+     gap 36 + gap 40 + See All 49 + padding 32 */
+  --section-chrome: calc(270 * var(--s));
   min-height: var(--hdr-room);
   display: flex;
   flex-direction: column;
@@ -151,7 +151,7 @@ html.scroll-page { scroll-behavior: smooth; }
   display: flex;
   width: fit-content;
   height: calc(49 * var(--s));
-  margin: calc(28 * var(--s)) 0 0 auto;
+  margin: calc(40 * var(--s)) 0 0 auto;
   padding: 0 calc(31 * var(--s)) 0 calc(32 * var(--s));
   align-items: center;
   gap: calc(13 * var(--s));
