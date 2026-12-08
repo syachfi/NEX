@@ -60,46 +60,57 @@ html.scroll-page { scroll-behavior: smooth; }
 }
 
 /* ---------- Sections (Article, …) ---------- */
-/* Rectangle 6: rgba(27,61,88,.6) at 60% opacity = 36% over white */
+/* Each section fits in one screen below the header. Sizes are Figma px × --s,
+   where --s is the largest scale at which the 1440×840 Figma band fits both
+   the screen's width and its height below the header.
+   Content is centred, so it lines up with the band's 58px margins at 1440. */
 .lp-section {
-  padding: 59px var(--hdr-pad-x) 60px;
+  --s: min(100vw / 1440, (100vh - var(--hdr-h)) / 840);
+  min-height: calc(100vh - var(--hdr-h));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: calc(59 * var(--s)) max(calc((100% - 1324 * var(--s)) / 2), 20px) calc(60 * var(--s));
+  /* Rectangle 6: rgba(27,61,88,.6) at 60% opacity = 36% over white */
   background: rgba(27, 61, 88, 0.36);
   color: var(--nex-blue);
   scroll-margin-top: var(--hdr-h); /* lands just below the sticky header */
-  /* At least the screen below the header, so even the last section can be
-     scrolled right up to the header */
-  min-height: calc(100vh - var(--hdr-h));
-  min-height: calc(100dvh - var(--hdr-h));
+}
+@supports (height: 100dvh) {
+  .lp-section {
+    --s: min(100vw / 1440, (100dvh - var(--hdr-h)) / 840);
+    min-height: calc(100dvh - var(--hdr-h));
+  }
 }
 .lp-section-title {
-  font-size: clamp(36px, 4.45vw, 64px);
+  font-size: calc(64 * var(--s));
   font-weight: 700;
-  line-height: 81px;
+  line-height: calc(81 * var(--s));
 }
 
-/* Three cards 420 wide, 32 apart */
+/* Three cards 420×262, 32 apart */
 .article-grid {
-  margin-top: 44px;
+  margin-top: calc(44 * var(--s));
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 32px;
+  gap: calc(32 * var(--s));
 }
 .article-thumb {
   aspect-ratio: 420 / 262;
-  border-radius: 20px;
+  border-radius: calc(20 * var(--s));
   background: #d9d9d9;
 }
 .article-date {
-  margin-top: 14px;
-  font-size: 14px;
-  line-height: 24px;
+  margin-top: calc(14 * var(--s));
+  font-size: max(calc(14 * var(--s)), 12px);
+  line-height: calc(24 * var(--s));
 }
 /* Title 24/32 SemiBold, 2 lines max */
 .article-title {
-  margin-top: 30px;
-  font-size: 24px;
+  margin-top: calc(30 * var(--s));
+  font-size: calc(24 * var(--s));
   font-weight: 600;
-  line-height: 32px;
+  line-height: calc(32 * var(--s));
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
@@ -107,9 +118,9 @@ html.scroll-page { scroll-behavior: smooth; }
 }
 /* Summary 14/24, 4 lines max */
 .article-desc {
-  margin-top: 16px;
-  font-size: 14px;
-  line-height: 24px;
+  margin-top: calc(16 * var(--s));
+  font-size: max(calc(14 * var(--s)), 12px);
+  line-height: calc(24 * var(--s));
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 4;
@@ -120,27 +131,29 @@ html.scroll-page { scroll-behavior: smooth; }
 .see-all {
   display: flex;
   width: fit-content;
-  height: 49px;
-  margin: 41px 0 0 auto;
-  padding: 0 31px 0 32px;
+  height: calc(49 * var(--s));
+  margin: calc(41 * var(--s)) 0 0 auto;
+  padding: 0 calc(31 * var(--s)) 0 calc(32 * var(--s));
   align-items: center;
-  gap: 13px;
-  border-radius: 30px;
+  gap: calc(13 * var(--s));
+  border-radius: calc(30 * var(--s));
   background: #84bd00;
   color: var(--nex-blue);
-  font-size: 20px;
+  font-size: calc(20 * var(--s));
   font-weight: 700;
-  line-height: 24px;
+  line-height: calc(24 * var(--s));
   text-decoration: none;
   transition: filter .2s ease;
 }
-.see-all img { display: block; width: 21px; height: 21px; }
+.see-all img { display: block; width: calc(21 * var(--s)); height: calc(21 * var(--s)); }
 .see-all:hover,
 .see-all:focus-visible { filter: brightness(1.06); }
 
-/* Phones and small tablets: one card per row */
+/* Phones and small tablets: one card per row at full size; the section
+   scrolls (three stacked cards cannot fit one phone screen) */
 @media (max-width: 900px) {
+  .lp-section { --s: 1px; padding: 48px 20px; }
   .article-grid { grid-template-columns: 1fr; gap: 40px; }
-  .lp-section-title { line-height: 1.26; }
+  .lp-section-title { font-size: 40px; line-height: 1.26; }
   .article-title { font-size: 20px; line-height: 28px; margin-top: 16px; }
 }
