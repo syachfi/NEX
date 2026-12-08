@@ -69,7 +69,7 @@ html.scroll-page { scroll-behavior: smooth; }
   --s: min(100vw / 1280, (100vh - var(--hdr-h)) / 840);
   --hdr-room: calc(100vh - var(--hdr-h));
   --post-inset: calc(24 * var(--s));
-  --post-gap: calc(64 * var(--s));
+  --post-gap: calc(88 * var(--s));
   /* Everything in the section except the cards: padding 32 + title 81 +
      gap 36 + gap 28 + See All 49 + padding 32 */
   --section-chrome: calc(258 * var(--s));
