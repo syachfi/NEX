@@ -60,18 +60,24 @@ html.scroll-page { scroll-behavior: smooth; }
 }
 
 /* ---------- Sections (Article, …) ---------- */
-/* Each section fits in one screen below the header. Sizes are Figma px × --s,
+/* Each section fills one screen below the header. Sizes are Figma px × --s,
    where --s is the largest scale at which the 840-tall Figma band fits
    the height below the header (and no more than width / 1280).
-   Content runs between the header's edges: titles line up with the NEX logo,
-   the last card with the avatar. */
+   The section title lines up with the NEX logo in the header; the posts
+   sit a little further in (--post-inset) and are centred. */
 .lp-section {
   --s: min(100vw / 1280, (100vh - var(--hdr-h)) / 840);
-  min-height: calc(100vh - var(--hdr-h));
+  --hdr-room: calc(100vh - var(--hdr-h));
+  --post-inset: calc(40 * var(--s));
+  --post-gap: calc(64 * var(--s));
+  /* Everything in the section except the cards: padding 32 + title 81 +
+     gap 36 + gap 28 + See All 49 + padding 32 */
+  --section-chrome: calc(258 * var(--s));
+  min-height: var(--hdr-room);
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: calc(59 * var(--s)) var(--hdr-pad-x) calc(60 * var(--s));
+  padding: calc(32 * var(--s)) var(--hdr-pad-x);
   /* Rectangle 6: rgba(27,61,88,.6) at 60% opacity = 36% over white */
   background: rgba(27, 61, 88, 0.36);
   color: var(--nex-blue);
@@ -80,9 +86,8 @@ html.scroll-page { scroll-behavior: smooth; }
 @supports (height: 100dvh) {
   .lp-section {
     --s: min(100vw / 1280, (100dvh - var(--hdr-h)) / 840);
-    min-height: calc(100dvh - var(--hdr-h));
+    --hdr-room: calc(100dvh - var(--hdr-h));
   }
-  .lp-section .article-thumb { max-height: calc(100dvh - var(--hdr-h) - 554 * var(--s)); }
 }
 .lp-section-title {
   font-size: calc(64 * var(--s));
@@ -90,33 +95,40 @@ html.scroll-page { scroll-behavior: smooth; }
   line-height: calc(81 * var(--s));
 }
 
-/* Three cards across the full width, 64 apart (Figma: 32) */
+/* Posts: as large as the screen allows. A card is 1.28× as tall as it is
+   wide (picture 420:262 + date, title and 3-line summary), so the row is at
+   most as wide as three cards that fill the height left over. */
 .article-grid {
-  margin-top: calc(44 * var(--s));
+  width: min(100% - 2 * var(--post-inset),
+             3 * (var(--hdr-room) - var(--section-chrome)) / 1.28 + 2 * var(--post-gap));
+  margin: calc(36 * var(--s)) auto 0;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: calc(64 * var(--s));
+  gap: var(--post-gap);
 }
-/* Figma ratio 420:262; on short, wide screens the picture gets a little
-   flatter instead of pushing See All below the screen (554u = everything
-   in the section except the picture) */
+/* Date, title and summary are sized from the card's width (Figma 420 wide,
+   text 1.25× larger), so the text always matches the size of its picture */
+.article-card {
+  container-type: inline-size;
+  --c: calc(100cqw / 420);
+  --t: calc(100cqw / 420 * 1.25);
+}
 .article-thumb {
   aspect-ratio: 420 / 262;
-  max-height: calc(100vh - var(--hdr-h) - 554 * var(--s));
-  border-radius: calc(20 * var(--s));
+  border-radius: calc(20 * var(--c));
   background: #d9d9d9;
 }
 .article-date {
-  margin-top: calc(14 * var(--s));
-  font-size: max(calc(14 * var(--s)), 12px);
-  line-height: calc(24 * var(--s));
+  margin-top: calc(14 * var(--t));
+  font-size: max(calc(14 * var(--t)), 12px);
+  line-height: calc(24 * var(--t));
 }
 /* Title 24/32 SemiBold, 2 lines max */
 .article-title {
-  margin-top: calc(30 * var(--s));
-  font-size: calc(24 * var(--s));
+  margin-top: calc(24 * var(--t));
+  font-size: calc(24 * var(--t));
   font-weight: 600;
-  line-height: calc(32 * var(--s));
+  line-height: calc(32 * var(--t));
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
@@ -124,21 +136,21 @@ html.scroll-page { scroll-behavior: smooth; }
 }
 /* Summary 14/24, 3 lines max */
 .article-desc {
-  margin-top: calc(16 * var(--s));
-  font-size: max(calc(14 * var(--s)), 12px);
-  line-height: calc(24 * var(--s));
+  margin-top: calc(12 * var(--t));
+  font-size: max(calc(14 * var(--t)), 12px);
+  line-height: calc(24 * var(--t));
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
   overflow: hidden;
 }
 
-/* "See All": green pill 163×49, right-aligned, 41px below the cards */
+/* "See All": green pill 163×49, right edge in line with the last card */
 .see-all {
   display: flex;
   width: fit-content;
   height: calc(49 * var(--s));
-  margin: calc(41 * var(--s)) 0 0 auto;
+  margin: calc(28 * var(--s)) calc((100% - min(100% - 2 * var(--post-inset), 3 * (var(--hdr-room) - var(--section-chrome)) / 1.28 + 2 * var(--post-gap))) / 2) 0 auto;
   padding: 0 calc(31 * var(--s)) 0 calc(32 * var(--s));
   align-items: center;
   gap: calc(13 * var(--s));
@@ -158,9 +170,8 @@ html.scroll-page { scroll-behavior: smooth; }
 /* Phones and small tablets: one card per row at full size; the section
    scrolls (three stacked cards cannot fit one phone screen) */
 @media (max-width: 900px) {
-  .lp-section { --s: 1px; padding: 48px var(--hdr-pad-x); }
-  .lp-section .article-thumb { max-height: none; }
-  .article-grid { grid-template-columns: 1fr; gap: 40px; }
+  .lp-section { --s: 1px; --post-inset: 0px; padding: 48px var(--hdr-pad-x); }
+  .article-grid { width: 100%; grid-template-columns: 1fr; gap: 40px; }
+  .see-all { margin-right: 0; }
   .lp-section-title { font-size: 40px; line-height: 1.26; }
-  .article-title { font-size: 20px; line-height: 28px; margin-top: 16px; }
 }
