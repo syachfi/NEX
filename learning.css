@@ -79,8 +79,6 @@ html.scroll-page { scroll-behavior: smooth; }
   flex-direction: column;
   justify-content: center;
   padding: calc(32 * var(--s)) var(--hdr-pad-x);
-  /* Rectangle 6: rgba(27,61,88,.6) at 60% opacity = 36% over white */
-  background: rgba(27, 61, 88, 0.36);
   color: var(--nex-blue);
   scroll-margin-top: var(--hdr-h); /* lands just below the sticky header */
 }
