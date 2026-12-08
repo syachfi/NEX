@@ -181,9 +181,10 @@ html.scroll-page { scroll-behavior: smooth; }
   margin-top: calc(36 * var(--s));
   /* padding 32 + title 81 + gap 36 + caption 16 + 48 + gap 40 + See All 49 + padding 32 */
   --bp-chrome: calc(334 * var(--s));
+  --bp-inset: calc(32 * var(--s)); /* outer posts start a little inside the title's "B" */
 }
 /* Set on the carousel's children: cqw there measures the carousel */
-.bp-carousel > * { --bp-u: min(100cqw / 6.46, (var(--hdr-room) - var(--bp-chrome)) / 2.04); }
+.bp-carousel > * { --bp-u: min((100cqw - 2 * var(--bp-inset)) / 6.46, (var(--hdr-room) - var(--bp-chrome)) / 2.04); }
 .bp-stage {
   position: relative;
   height: calc(2.04 * var(--bp-u)); /* middle post 1.53 wide → 3:4 */
