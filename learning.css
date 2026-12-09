@@ -223,9 +223,24 @@ html.scroll-page { scroll-behavior: smooth; }
   height: 100%;
   object-fit: contain;
 }
-/* Outer posts fade towards the screen edge, under the arrows */
-.bp-slide[data-pos="-2"] { -webkit-mask-image: linear-gradient(to right, transparent, rgba(0,0,0,.2) 35%, rgba(0,0,0,.6)); mask-image: linear-gradient(to right, transparent, rgba(0,0,0,.2) 35%, rgba(0,0,0,.6)); }
-.bp-slide[data-pos="+2"] { -webkit-mask-image: linear-gradient(to left, transparent, rgba(0,0,0,.2) 35%, rgba(0,0,0,.6)); mask-image: linear-gradient(to left, transparent, rgba(0,0,0,.2) 35%, rgba(0,0,0,.6)); }
+/* Outer posts fade towards the screen edge, under the arrows. The fade is a
+   white veil (::before on the left, ::after on the right) whose opacity
+   eases in and out, so a post sliding off the end fades away smoothly with
+   its veil still on, instead of losing the fade first. */
+.bp-slide::before,
+.bp-slide::after {
+  content: "";
+  position: absolute;
+  inset: -1px; /* 1px past the picture so its edge never shows */
+  border-radius: calc(0.16 * var(--bp-u) + 1px);
+  opacity: 0;
+  transition: opacity .45s ease;
+  pointer-events: none;
+}
+.bp-slide::before { background: linear-gradient(to right, #fff, rgba(255,255,255,.8) 35%, rgba(255,255,255,.4)); }
+.bp-slide::after  { background: linear-gradient(to left, #fff, rgba(255,255,255,.8) 35%, rgba(255,255,255,.4)); }
+.bp-slide[data-side="-"]:is([data-pos="-2"], [data-pos="out"])::before,
+.bp-slide[data-side="+"]:is([data-pos="+2"], [data-pos="out"])::after { opacity: 1; }
 
 /* ‹ › arrows sit on the outer posts, near their outer edge */
 .bp-arrow {
@@ -305,8 +320,11 @@ html.scroll-page { scroll-behavior: smooth; }
   .bp-prev { left: calc(var(--hdr-pad-x) + var(--bp-arrow-x, 16px) - 16px); } /* under the "B" */
   .bp-next { right: calc(var(--hdr-pad-x) + var(--bp-arrow-x, 16px) - 16px); }
   .bp-arrow svg { width: 9px; height: 16px; stroke-width: 2.4; }
-  .bp-slide[data-pos="-1"] { -webkit-mask-image: linear-gradient(to right, transparent, rgba(0,0,0,.4) 30%, #000 65%); mask-image: linear-gradient(to right, transparent, rgba(0,0,0,.4) 30%, #000 65%); }
-  .bp-slide[data-pos="+1"] { -webkit-mask-image: linear-gradient(to left, transparent, rgba(0,0,0,.4) 30%, #000 65%); mask-image: linear-gradient(to left, transparent, rgba(0,0,0,.4) 30%, #000 65%); }
+  /* Side posts get a shorter veil; the outer ones are hidden */
+  .bp-slide::before { background: linear-gradient(to right, #fff, rgba(255,255,255,.6) 30%, rgba(255,255,255,0) 65%); }
+  .bp-slide::after  { background: linear-gradient(to left, #fff, rgba(255,255,255,.6) 30%, rgba(255,255,255,0) 65%); }
+  .bp-slide[data-pos="-1"]::before,
+  .bp-slide[data-pos="+1"]::after { opacity: 1; }
   .bp-slide[data-pos="-2"], .bp-slide[data-pos="+2"] { opacity: 0; pointer-events: none; }
   /* See All: small phone button (34px tall, 13px text) */
   .see-all { height: 34px; margin-top: 24px; padding: 0 12px 0 16px; gap: 6px; border-radius: 17px; font-size: 13px; line-height: 18px; }

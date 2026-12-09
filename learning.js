@@ -35,6 +35,7 @@
         s.style.setProperty("--k", K[a]);
         s.style.zIndex = 10 - a;
         s.dataset.pos = a === 0 ? "0" : a === 3 ? "out" : (o < 0 ? "-" : "+") + a;
+        s.dataset.side = o < 0 ? "-" : o > 0 ? "+" : "0";
         s.setAttribute("aria-hidden", String(o !== 0));
       });
       caption.classList.add("changing");
