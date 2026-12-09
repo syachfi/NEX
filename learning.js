@@ -81,15 +81,16 @@
     });
     stage.addEventListener("pointercancel", () => { x0 = null; });
 
-    // Arrows: centred under the "e" of the title (2nd letter), the right one
-    // the same distance from the right side.
+    // Arrows: centred under the "e" of the title (2nd letter; on phones the
+    // "B", 1st letter), the right one the same distance from the right side.
     const title = root.closest("section")?.querySelector(".lp-section-title");
     const placeArrows = () => {
       const text = title && title.firstChild;
       if (!text || text.nodeType !== 3 || text.length < 2) return;
       const r = document.createRange();
-      r.setStart(text, 1);
-      r.setEnd(text, 2);
+      const i = matchMedia("(max-width: 900px)").matches ? 0 : 1;
+      r.setStart(text, i);
+      r.setEnd(text, i + 1);
       const e = r.getBoundingClientRect();
       const x = e.left + e.width / 2 - root.getBoundingClientRect().left;
       root.style.setProperty("--bp-arrow-x", x + "px");
