@@ -2,7 +2,7 @@
    carousel (see learning.css). Each slide gets its distance from the middle
    (--m), its size (--k) and a data-pos of 0, ±1, ±2 or "out". The row wraps around: after slot 10 comes
    slot 1. Arrows, a click on a side post, ← → keys and a swipe move it;
-   it also moves on its own every 4 seconds (AUTO_MS). */
+   it also moves on its own every 3 seconds (AUTO_MS). */
 (() => {
   const X = [0, 1.497, 2.729, 3.849]; // centre of each position, in --bp-u
   const K = [1, 0.8, 0.654, 0.654];   // size of each position, × the middle post
@@ -98,7 +98,7 @@
     // Auto slide: the next (older) post every AUTO_MS. Waits while the mouse
     // is on the carousel or the keyboard is in it, while it is off-screen or
     // the tab is hidden, and never runs for "reduce motion" users.
-    const AUTO_MS = 4000;
+    const AUTO_MS = 3000;
     const still = matchMedia("(prefers-reduced-motion: reduce)");
     let timer = null;
     let hovered = false;
