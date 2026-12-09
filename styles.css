@@ -41,49 +41,22 @@ html, body {
   background: #fff;
 }
 
-/* ---------- Background gradients ("ijo kiri atas", opacity/blur baked in the SVGs) ---------- */
-/* Fixed to the largest screen height (100lvh), so on iPhone Safari it also
-   runs behind the see-through address and tool bars, not just above them */
-.bg {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
+/* ---------- Homepage background (Figma 2382:107 + 2382:108) ----------
+   Both gradients in one picture (assets/home-bg.svg, 1440×1024), painted on
+   the page itself: that also fills the area behind iPhone Safari's
+   see-through address and tool bars. Wide screens: scaled evenly to cover.
+   Upright screens (phones): stretched to the screen so both gradients stay
+   in view (the blurred shapes do not show the stretch). */
+html.home-page {
   height: 100vh;
   height: 100lvh;
-  overflow: hidden;
-  pointer-events: none;
+  background: #fff url("assets/home-bg.svg") center / cover no-repeat;
 }
-.bg-stage {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 1440px;
-  height: 1024px;
-  transform: translate(-50%, -50%) scale(var(--bg-sx, 1), var(--bg-sy, 1)); /* script.js */
+@media (orientation: portrait) {
+  html.home-page { background-size: 100% 100%; }
 }
-.blob {
-  position: absolute;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.blob-top-right   { left: 733px;  top: -393px; width: 1056.882px; height: 1035.103px; }
-.blob-bottom-left { left: -349px; top: 602px;  width: 983.906px;  height: 1028.505px; }
-.blob-rot { flex: none; }
-.blob-shape {
-  position: relative;
-  width: 799.175px;
-  height: 697.267px;
-}
-.blob-shape img {
-  position: absolute;
-  inset: -34.69% -30.27%;
-  width: calc(100% + 2 * 30.27%);
-  height: calc(100% + 2 * 34.69%);
-  display: block;
-  max-width: none;
-}
+html.home-page body,
+html.home-page .page { background: transparent; }
 
 /* ---------- Hero: logo + tagline centred between the header and the bottom of the screen,
    so the space above (to the header) equals the space below ---------- */
