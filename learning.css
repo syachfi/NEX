@@ -294,4 +294,7 @@ html.scroll-page { scroll-behavior: smooth; }
   .article-thumb { max-height: none; }
   .bp-carousel > * { --bp-u: 100cqw / 4.3; }
   .bp-caption { width: 100%; }
+  /* See All: usual phone button size (40px tall, 14px text) */
+  .see-all { height: 40px; margin-top: 28px; padding: 0 16px 0 20px; gap: 8px; border-radius: 20px; font-size: 14px; line-height: 20px; }
+  .see-all img { width: 16px; height: 16px; }
 }
