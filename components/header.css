@@ -314,3 +314,19 @@ nex-header[sticky] {
   .nav-sub-link:hover,
   .nav-sub-link:focus-visible { text-decoration: none; background: rgba(0, 98, 152, .08); }
 }
+
+/* Safari on iPhone/iPad only (class set by header.js): on scrolling pages the
+   bottom edge of the screen fades into white, so text passing behind the
+   see-through tool bar does not show sharply. Desktop and other browsers
+   never get this. */
+html.ios-safari.scroll-page body::after {
+  content: "";
+  position: fixed;
+  z-index: 90;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 96px;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0), #fff 85%);
+  pointer-events: none;
+}

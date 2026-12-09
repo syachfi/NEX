@@ -171,4 +171,12 @@
   }
 
   customElements.define("nex-header", NexHeader);
+
+  // Safari on iPhone/iPad: its tool and address bars are see-through, so the
+  // page shows behind them. Mark the page so header.css can fade its bottom
+  // edge there (scrolling pages only; other browsers are left as they are).
+  const ua = navigator.userAgent;
+  const iOS = /iP(hone|od|ad)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  const safari = /Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS|GSA\//.test(ua);
+  if (iOS && safari) document.documentElement.classList.add("ios-safari");
 })();
