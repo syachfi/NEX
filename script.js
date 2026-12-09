@@ -6,8 +6,11 @@
   // (the blurred shapes do not show the stretch).
   const root = document.documentElement;
   function fitBackground() {
+    // The background box can be taller than innerHeight (it runs behind
+    // Safari's bars), so measure the box itself
+    const bg = document.querySelector(".bg");
     const w = window.innerWidth;
-    const h = window.innerHeight;
+    const h = Math.max(window.innerHeight, bg ? bg.offsetHeight : 0);
     let sx, sy;
     if (h > w) {
       sx = w / 1440;
