@@ -294,6 +294,8 @@ html.scroll-page { scroll-behavior: smooth; }
   .article-grid { width: 100%; grid-template-columns: 1fr; gap: 40px; }
   .lp-section-title { font-size: 40px; line-height: 1.26; }
   .article-thumb { max-height: none; }
+  /* Phones: only the newest article (sorted first by learning.js) */
+  .article-card:not(:first-child) { display: none; }
   .bp-carousel > * { --bp-u: 100cqw / 4.3; }
   .bp-caption { width: 100%; }
   /* See All: usual phone button size (40px tall, 14px text) */
