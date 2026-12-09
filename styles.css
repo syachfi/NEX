@@ -54,7 +54,7 @@ html, body {
   top: 50%;
   width: 1440px;
   height: 1024px;
-  transform: translate(-50%, -50%) scale(var(--cover, 1));
+  transform: translate(-50%, -50%) scale(var(--bg-sx, 1), var(--bg-sy, 1)); /* script.js */
 }
 .blob {
   position: absolute;
