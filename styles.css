@@ -53,12 +53,12 @@ html.home-page {
   background: #fff url("assets/home-bg.svg") center / cover no-repeat;
 }
 @media (orientation: portrait) {
-  /* Phones: the bottom edge fades softly into white, so where a browser
-     shows white below the page (e.g. under Safari's tool bar) there is no
+  /* Phones: the top and bottom edges fade softly into white, so where a browser
+     shows white beyond the page (e.g. under Safari's bars) there is no
      hard edge; where the page runs behind the bars it still looks full */
   html.home-page {
     background:
-      linear-gradient(to bottom, rgba(255, 255, 255, 0) 88%, #fff) center / 100% 100% no-repeat,
+      linear-gradient(to bottom, #fff, rgba(255, 255, 255, 0) 12%, rgba(255, 255, 255, 0) 88%, #fff) center / 100% 100% no-repeat,
       #fff url("assets/home-bg.svg") center / 100% 100% no-repeat;
   }
 }
