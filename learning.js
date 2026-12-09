@@ -6,22 +6,66 @@
   const X = [0, 1.497, 2.729, 3.849]; // centre of each position, in --bp-u
   const K = [1, 0.8, 0.654, 0.654];   // size of each position, × the middle post
 
-  // Article: newest post first (data-date, YYYY-MM-DD). Phones show only the
-  // first one (learning.css); desktop shows all three.
+  // Posts uploaded on Manage Content (components/content-store.js), newest
+  // first. They join the sample posts below; on the same date an upload
+  // comes before a sample.
+  const store = window.NEXContent;
+  const uploads = (kind) => (store ? store.list(kind) : []);
+  const el = (tag, cls, text) => {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text) e.textContent = text;
+    return e;
+  };
+  const picture = (box, src, alt) => {
+    const img = el("img");
+    img.src = src;
+    img.alt = alt || "";
+    box.appendChild(img);
+    return box;
+  };
+  // Newest date first; uploads (already newest first) before samples.
+  const newestFirst = (items) =>
+    items
+      .map((x, i) => ({ x, i, d: x.dataset.date || "", u: x.dataset.uploaded ? 0 : 1 }))
+      .sort((a, b) => (b.d > a.d ? 1 : b.d < a.d ? -1 : a.u - b.u || a.i - b.i))
+      .map((o) => o.x);
+
+  // Article: newest post first (data-date, YYYY-MM-DD), three at most.
+  // Phones show only the first one (learning.css); desktop shows all three.
   document.querySelectorAll(".article-grid").forEach((grid) => {
-    [...grid.querySelectorAll(".article-card")]
-      .map((c, i) => ({ c, i, d: c.dataset.date || "" }))
-      .sort((a, b) => (b.d > a.d ? 1 : b.d < a.d ? -1 : a.i - b.i))
-      .forEach(({ c }) => grid.appendChild(c));
+    uploads("article").forEach((p) => {
+      const card = el("article", "article-card");
+      card.dataset.date = p.date;
+      card.dataset.uploaded = "true";
+      card.append(
+        picture(el("div", "article-thumb"), p.image, p.title),
+        el("p", "article-date", store.formatDate(p.date)),
+        el("h3", "article-title", p.title),
+        el("p", "article-desc", p.summary)
+      );
+      grid.appendChild(card);
+    });
+    newestFirst([...grid.querySelectorAll(".article-card")])
+      .forEach((c, i) => (i < 3 ? grid.appendChild(c) : c.remove()));
   });
 
   document.querySelectorAll("[data-carousel]").forEach((root) => {
+    // Uploaded posts join the samples; the 10 newest fill the 10 slots.
+    const stage0 = root.querySelector(".bp-stage");
+    const arrow = root.querySelector(".bp-prev");
+    uploads("bestPractice").forEach((p) => {
+      const s = el("article", "bp-slide");
+      s.dataset.date = p.date;
+      s.dataset.caption = p.caption;
+      s.dataset.uploaded = "true";
+      s.appendChild(picture(el("div", "bp-thumb"), p.image, p.caption));
+      stage0.insertBefore(s, arrow);
+    });
     // Newest post first (data-date, YYYY-MM-DD): it starts in the middle and
     // › goes to older posts. Posts without a date keep their place at the end.
-    const slides = [...root.querySelectorAll(".bp-slide")]
-      .map((s, i) => ({ s, i, d: s.dataset.date || "" }))
-      .sort((a, b) => (b.d > a.d ? 1 : b.d < a.d ? -1 : a.i - b.i))
-      .map((x) => x.s);
+    const slides = newestFirst([...root.querySelectorAll(".bp-slide")])
+      .filter((s, i) => i < 10 || (s.remove(), false));
     const caption = root.querySelector(".bp-caption");
     const n = slides.length;
     let cur = 0;

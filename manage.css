@@ -1,0 +1,230 @@
+/* ==========================================================================
+   Manage Content (manage.html) — temporary upload page, no Figma design yet.
+   Content lines up with the header: logo on the left, avatar on the right.
+   ========================================================================== */
+html.scroll-page,
+html.scroll-page body {
+  height: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.mc {
+  --green: #84bd00;
+  --line: rgba(0, 98, 152, .14);
+  --soft: #f2f7fa;
+  padding: calc(var(--hdr-h) + 48px) var(--hdr-pad-x) 80px;
+  color: var(--nex-blue);
+}
+
+.mc-title { font-size: 40px; font-weight: 700; line-height: 1.25; }
+.mc-note { margin-top: 6px; font-size: 14px; opacity: .7; }
+
+/* Sub menu: Article | Best Practice, the open one underlined in green */
+.mc-tabs {
+  display: flex;
+  gap: 32px;
+  margin-top: 28px;
+  border-bottom: 1px solid var(--line);
+}
+.mc-tab {
+  position: relative;
+  padding: 12px 0;
+  border: 0;
+  background: none;
+  font: 600 16px/1.2 var(--font);
+  color: var(--nex-blue);
+  opacity: .6;
+  cursor: pointer;
+  transition: opacity .15s ease;
+}
+.mc-tab::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--green);
+  transform: scaleX(0);
+  transition: transform .2s ease;
+}
+.mc-tab:hover,
+.mc-tab:focus-visible,
+.mc-tab[aria-selected="true"] { opacity: 1; outline: none; }
+.mc-tab[aria-selected="true"]::after,
+.mc-tab:focus-visible::after { transform: scaleX(1); }
+
+/* Form on the left, uploaded posts on the right */
+.mc-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 56px;
+  margin-top: 36px;
+}
+.mc-panel[hidden] { display: none; }
+.mc-form-title { font-size: 18px; font-weight: 600; }
+
+.mc-form { display: flex; flex-direction: column; gap: 18px; }
+
+/* Picture: a dashed drop area shaped like the post's frame */
+.mc-drop {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px dashed rgba(0, 98, 152, .35);
+  border-radius: 16px;
+  background: var(--soft);
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color .15s ease, background .15s ease;
+}
+.mc-drop--article { aspect-ratio: 420 / 262; }
+.mc-drop--bp { aspect-ratio: 3 / 4; width: min(100%, 260px); }
+.mc-drop:hover,
+.mc-drop.dragging,
+.mc-drop:focus-within { border-color: var(--nex-blue); background: #e8f1f6; }
+.mc-drop input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.mc-drop-hint {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 16px;
+  text-align: center;
+  font-size: 13px;
+  pointer-events: none;
+}
+.mc-drop-hint svg {
+  width: 28px;
+  height: 28px;
+  margin-bottom: 4px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.mc-drop-hint strong { font-size: 15px; font-weight: 600; }
+.mc-drop-hint span { opacity: .7; }
+.mc-drop-preview {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+/* Same as on NEX Learning: Article fills its frame, Best Practice is shown
+   whole on white */
+.mc-drop--article .mc-drop-preview { object-fit: cover; }
+.mc-drop--bp .mc-drop-preview { object-fit: contain; background: #fff; }
+.mc-drop.has-image { border-style: solid; }
+.mc-drop.has-image .mc-drop-hint { visibility: hidden; }
+
+.mc-field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; }
+.mc-field--date { width: 200px; }
+.mc-field input,
+.mc-field textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  font: 400 14px/1.5 var(--font);
+  color: #1d1d1d;
+  resize: vertical;
+}
+.mc-field input:focus,
+.mc-field textarea:focus { outline: none; border-color: var(--nex-blue); box-shadow: 0 0 0 3px rgba(0, 98, 152, .12); }
+
+.mc-actions { display: flex; align-items: center; justify-content: flex-end; gap: 16px; }
+.mc-msg { margin-right: auto; font-size: 13px; color: #4c8a00; }
+.mc-msg.bad { color: #c0392b; }
+.mc-submit {
+  height: 44px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: 30px;
+  background: var(--green);
+  font: 600 15px var(--font);
+  color: var(--nex-blue);
+  cursor: pointer;
+}
+.mc-submit:hover,
+.mc-submit:focus-visible { filter: brightness(1.06); outline: none; }
+.mc-submit:disabled { opacity: .5; cursor: default; }
+
+/* Uploaded posts */
+.mc-uploads-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.mc-count { font-weight: 500; opacity: .6; }
+.mc-view { font-size: 13px; font-weight: 600; color: var(--nex-blue); }
+.mc-list { list-style: none; margin-top: 16px; display: flex; flex-direction: column; gap: 12px; }
+.mc-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.mc-item-thumb { flex: none; border-radius: 8px; overflow: hidden; background: #fff; }
+.mc-item-thumb--article { width: 112px; aspect-ratio: 420 / 262; }
+.mc-item-thumb--bp { width: 60px; aspect-ratio: 3 / 4; border: 1px solid var(--line); }
+.mc-item-thumb img { display: block; width: 100%; height: 100%; }
+.mc-item-thumb--article img { object-fit: cover; }
+.mc-item-thumb--bp img { object-fit: contain; }
+.mc-item-body { flex: 1; min-width: 0; }
+.mc-item-date { font-size: 12px; opacity: .7; }
+.mc-item-title {
+  margin-top: 2px;
+  font-size: 14px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mc-item-desc {
+  margin-top: 2px;
+  font-size: 13px;
+  color: #555;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mc-delete {
+  flex: none;
+  padding: 8px 14px;
+  border: 1px solid rgba(192, 57, 43, .35);
+  border-radius: 20px;
+  background: #fff;
+  font: 600 13px var(--font);
+  color: #c0392b;
+  cursor: pointer;
+}
+.mc-delete:hover,
+.mc-delete:focus-visible { background: #fdf0ee; outline: none; }
+.mc-empty {
+  margin-top: 16px;
+  padding: 32px 16px;
+  border: 1px dashed var(--line);
+  border-radius: 14px;
+  text-align: center;
+  font-size: 14px;
+  opacity: .7;
+}
+.mc-empty[hidden] { display: none; }
+
+/* Phones and narrow tablets: one column, form first */
+@media (max-width: 900px) {
+  .mc { padding-top: calc(var(--hdr-h) + 28px); padding-bottom: 48px; }
+  .mc-title { font-size: 30px; }
+  .mc-tabs { gap: 24px; margin-top: 20px; }
+  .mc-tab { font-size: 15px; }
+  .mc-panel { grid-template-columns: 1fr; gap: 40px; margin-top: 24px; }
+  .mc-drop--bp { width: min(100%, 240px); }
+  .mc-field--date { width: 100%; }
+  .mc-item-thumb--article { width: 84px; }
+  .mc-item-thumb--bp { width: 48px; }
+}

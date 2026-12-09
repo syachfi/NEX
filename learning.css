@@ -118,7 +118,10 @@ html.scroll-page { scroll-behavior: smooth; }
   max-height: calc(var(--hdr-room) - var(--section-chrome) - 0.49 * 100cqw);
   border-radius: calc(20 * var(--c));
   background: #d9d9d9;
+  overflow: hidden;
 }
+/* Uploaded picture (Manage Content): fills the frame */
+.article-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .article-date {
   margin-top: calc(14 * var(--t));
   font-size: max(calc(14 * var(--t)), 12px);

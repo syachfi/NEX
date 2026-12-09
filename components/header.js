@@ -7,7 +7,8 @@
  *   <script src="components/header.js"></script>
  *
  * `minimal` (optional) shows the logo only: no menu, avatar or ☰ button.
- * `active` (optional) highlights the current menu item: one of the `key`s below.
+ * `active` (optional) highlights the current menu item: one of the `key`s below
+ *   ("manage" marks Manage Content in the avatar's menu instead).
  * `sticky` (optional) keeps the header at the top of the screen while the
  *   page scrolls (pages longer than one screen, e.g. NEX Learning).
  *
@@ -29,6 +30,7 @@
     { key: "about",     label: "About NEX",     href: soon("about") },
   ];
   const HOME_HREF = "index.html";
+  const MANAGE_HREF = "manage.html"; // avatar ▸ Manage Content (temporary upload page)
 
   // Shared with pages that need the menu labels (e.g. Under Construction).
   window.NEX_MENU = MENU;
@@ -71,9 +73,17 @@
         <header class="header">${logo}
           <nav class="main-nav" id="main-nav" aria-label="Menu utama">${links}</nav>
           <div class="header-right">
-            <button class="avatar" type="button" aria-label="Profil pengguna">
-              <img src="assets/avatar.png" alt="" />
-            </button>
+            <div class="profile">
+              <button class="avatar" type="button" aria-label="Menu profil" aria-haspopup="true" aria-controls="profile-menu" aria-expanded="false">
+                <img src="assets/avatar.png" alt="" />
+              </button>
+              <div class="profile-menu" id="profile-menu">
+                <a class="profile-link" href="${MANAGE_HREF}"${active === "manage" ? ' aria-current="page"' : ""}>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" /></svg>
+                  Manage Content
+                </a>
+              </div>
+            </div>
             <button class="menu-toggle" type="button" aria-label="Buka menu" aria-controls="main-nav" aria-expanded="false">
               <svg class="icon-open" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none" />
@@ -87,6 +97,25 @@
 
       this.setupMobileMenu();
       this.setupSectionMenu();
+      this.setupProfileMenu();
+    }
+
+    // Avatar: a click or tap opens a small menu (Manage Content).
+    setupProfileMenu() {
+      const wrap = this.querySelector(".profile");
+      const btn = wrap.querySelector(".avatar");
+      const setOpen = (open) => {
+        wrap.classList.toggle("open", open);
+        btn.setAttribute("aria-expanded", String(open));
+      };
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const open = !wrap.classList.contains("open");
+        if (open && this.closeMobileMenu) this.closeMobileMenu();
+        setOpen(open);
+      });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(false); });
+      document.addEventListener("click", (e) => { if (!wrap.contains(e.target)) setOpen(false); });
     }
 
     // Dropdown of the current page's sections (see the note at the top).

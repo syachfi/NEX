@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-page">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEX – Manage Content</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="components/header.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="manage.css" />
+</head>
+<body>
+  <!-- Temporary page (no Figma design yet), opened from avatar ▸ Manage Content.
+       Uploads posts for NEX Learning: one tab per section. Posts are kept in
+       this browser only (components/content-store.js) until there is a server. -->
+  <nex-header active="manage" sticky></nex-header>
+
+  <main class="mc">
+    <header class="mc-head">
+      <h1 class="mc-title">Manage Content</h1>
+      <p class="mc-note">Halaman sementara. Post yang di-upload tampil di NEX Learning pada browser ini saja.</p>
+    </header>
+
+    <div class="mc-tabs" role="tablist" aria-label="Bagian konten">
+      <button class="mc-tab" role="tab" type="button" id="tab-article" aria-controls="panel-article" data-tab="article">Article</button>
+      <button class="mc-tab" role="tab" type="button" id="tab-best-practice" aria-controls="panel-best-practice" data-tab="best-practice">Best Practice</button>
+    </div>
+
+    <!-- Article: picture (420:262, filled), date, title, summary -->
+    <section class="mc-panel" id="panel-article" role="tabpanel" aria-labelledby="tab-article" data-kind="article">
+      <form class="mc-form" novalidate>
+        <h2 class="mc-form-title">Upload Article</h2>
+        <label class="mc-drop mc-drop--article">
+          <input type="file" name="image" accept="image/*" />
+          <span class="mc-drop-hint">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" /></svg>
+            <strong>Pilih gambar</strong>
+            <span>atau tarik ke sini · JPG, PNG, WebP</span>
+          </span>
+          <img class="mc-drop-preview" alt="" hidden />
+        </label>
+        <div class="mc-row">
+          <label class="mc-field mc-field--date">
+            <span>Tanggal</span>
+            <input type="date" name="date" required />
+          </label>
+        </div>
+        <label class="mc-field">
+          <span>Judul</span>
+          <input type="text" name="title" maxlength="140" placeholder="Judul article" required />
+        </label>
+        <label class="mc-field">
+          <span>Ringkasan</span>
+          <textarea name="summary" rows="4" maxlength="400" placeholder="Ringkasan singkat (tampil 3 baris di kartu)" required></textarea>
+        </label>
+        <div class="mc-actions">
+          <p class="mc-msg" aria-live="polite"></p>
+          <button class="mc-submit" type="submit">Upload</button>
+        </div>
+      </form>
+
+      <div class="mc-uploads">
+        <div class="mc-uploads-head">
+          <h2 class="mc-form-title">Sudah di-upload <span class="mc-count"></span></h2>
+          <a class="mc-view" href="learning.html">Lihat di NEX Learning</a>
+        </div>
+        <ul class="mc-list"></ul>
+        <p class="mc-empty">Belum ada article yang di-upload.</p>
+      </div>
+    </section>
+
+    <!-- Best Practice: picture (3:4 frame, shown whole on white), date, caption -->
+    <section class="mc-panel" id="panel-best-practice" role="tabpanel" aria-labelledby="tab-best-practice" data-kind="bestPractice" hidden>
+      <form class="mc-form" novalidate>
+        <h2 class="mc-form-title">Upload Best Practice</h2>
+        <label class="mc-drop mc-drop--bp">
+          <input type="file" name="image" accept="image/*" />
+          <span class="mc-drop-hint">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" /></svg>
+            <strong>Pilih gambar</strong>
+            <span>atau tarik ke sini · bentuk apa saja</span>
+          </span>
+          <img class="mc-drop-preview" alt="" hidden />
+        </label>
+        <div class="mc-row">
+          <label class="mc-field mc-field--date">
+            <span>Tanggal</span>
+            <input type="date" name="date" required />
+          </label>
+        </div>
+        <label class="mc-field">
+          <span>Caption</span>
+          <input type="text" name="caption" maxlength="120" placeholder="Caption di bawah post" required />
+        </label>
+        <div class="mc-actions">
+          <p class="mc-msg" aria-live="polite"></p>
+          <button class="mc-submit" type="submit">Upload</button>
+        </div>
+      </form>
+
+      <div class="mc-uploads">
+        <div class="mc-uploads-head">
+          <h2 class="mc-form-title">Sudah di-upload <span class="mc-count"></span></h2>
+          <a class="mc-view" href="learning.html">Lihat di NEX Learning</a>
+        </div>
+        <ul class="mc-list"></ul>
+        <p class="mc-empty">Belum ada best practice yang di-upload.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="components/header.js"></script>
+  <script src="components/content-store.js"></script>
+  <script src="manage.js"></script>
+</body>
+</html>

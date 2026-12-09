@@ -230,6 +230,50 @@ nex-header[sticky] {
 .avatar:hover,
 .avatar:focus-visible { filter: brightness(1.08); outline: none; }
 
+/* Avatar menu: a small card under the avatar, right edges in line */
+.profile { position: relative; display: flex; }
+.profile-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 12px);
+  min-width: 200px;
+  padding: 6px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(0, 98, 152, .15), 0 0 0 1px rgba(0, 98, 152, .08);
+  visibility: hidden;
+  opacity: 0;
+  translate: 0 -6px;
+  transition: opacity .15s ease, translate .15s ease, visibility .15s;
+}
+.profile.open .profile-menu { visibility: visible; opacity: 1; translate: 0 0; }
+.profile-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-family: var(--font);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--nex-blue);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.profile-link svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.profile-link:hover,
+.profile-link:focus-visible,
+.profile-link[aria-current="page"] { background: rgba(0, 98, 152, .08); outline: none; }
+.profile.open .avatar { box-shadow: 0 0 0 2px #84bd00; }
+
 .menu-toggle { display: none; }
 
 /* Small screens (not in Figma): menu collapses behind a ☰ button.
