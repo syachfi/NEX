@@ -1,7 +1,8 @@
 /* NEX Learning page: Article order (newest first) and the Best Practice
    carousel (see learning.css). Each slide gets its distance from the middle
    (--m), its size (--k) and a data-pos of 0, ±1, ±2 or "out". The row wraps around: after slot 10 comes
-   slot 1. Arrows, a click on a side post, ← → keys and a swipe move it. */
+   slot 1. Arrows, a click on a side post, ← → keys and a swipe move it;
+   it also moves on its own every 5 seconds (AUTO_MS). */
 (() => {
   const X = [0, 1.497, 2.729, 3.849]; // centre of each position, in --bp-u
   const K = [1, 0.8, 0.654, 0.654];   // size of each position, × the middle post
@@ -91,7 +92,36 @@
     const go = (step) => {
       cur = (((cur + step) % n) + n) % n;
       render();
+      autoplay(); // a move by hand restarts the count
     };
+
+    // Auto slide: the next (older) post every AUTO_MS. Waits while the mouse
+    // is on the carousel or the keyboard is in it, while it is off-screen or
+    // the tab is hidden, and never runs for "reduce motion" users.
+    const AUTO_MS = 5000;
+    const still = matchMedia("(prefers-reduced-motion: reduce)");
+    let timer = null;
+    let hovered = false;
+    let keyFocus = false;
+    let onScreen = false;
+    function autoplay() {
+      clearTimeout(timer);
+      if (hovered || keyFocus || !onScreen || document.hidden || still.matches || n < 2) return;
+      timer = setTimeout(() => go(1), AUTO_MS);
+    }
+    root.addEventListener("mouseenter", () => { hovered = true; autoplay(); });
+    root.addEventListener("mouseleave", () => { hovered = false; autoplay(); });
+    root.addEventListener("focusin", (e) => { keyFocus = e.target.matches(":focus-visible"); autoplay(); });
+    root.addEventListener("focusout", (e) => {
+      if (!root.contains(e.relatedTarget)) { keyFocus = false; autoplay(); }
+    });
+    document.addEventListener("visibilitychange", autoplay);
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(([en]) => { onScreen = en.isIntersecting; autoplay(); }, { threshold: 0.5 })
+        .observe(root);
+    } else {
+      onScreen = true;
+    }
 
     root.querySelector(".bp-prev").addEventListener("click", () => go(-1));
     root.querySelector(".bp-next").addEventListener("click", () => go(1));
