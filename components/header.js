@@ -110,14 +110,28 @@
         history.replaceState(null, "", location.pathname + location.search);
         window.scrollTo({ top: 0 });
       });
-      // Picking a section closes the menus; the browser scrolls to it.
+      // Picking a section closes the menus and scrolls to it. The address
+      // keeps no #section, so a reload starts at the top of the page.
       item.querySelectorAll(".nav-sub-link").forEach((a) =>
-        a.addEventListener("click", () => {
+        a.addEventListener("click", (e) => {
+          const target = document.getElementById(a.hash.slice(1));
+          if (target) {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+          }
           setOpen(false);
           this.closeMobileMenu();
           a.blur();
         })
       );
+      // A reload always opens at the top: no restored scroll, no #section.
+      if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+      if (location.hash && document.getElementById(location.hash.slice(1))) {
+        history.replaceState(null, "", location.pathname + location.search);
+      }
+      window.scrollTo(0, 0);
+      window.addEventListener("load", () => { if (!this.userScrolled) window.scrollTo(0, 0); }, { once: true });
+      ["wheel", "touchstart", "keydown"].forEach((t) => window.addEventListener(t, () => { this.userScrolled = true; }, { once: true, passive: true }));
       // Underline the section that fills the middle of the screen.
       const subLinks = [...item.querySelectorAll(".nav-sub-link")];
       if ("IntersectionObserver" in window) {
