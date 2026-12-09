@@ -298,6 +298,16 @@ html.scroll-page { scroll-behavior: smooth; }
   .article-card:not(:first-child) { display: none; }
   .bp-carousel > * { --bp-u: 100cqw / 4.3; }
   .bp-caption { width: 100%; }
+  /* Arrows: smaller, near the screen edges, over side posts that fade out
+     towards the edge (the outer pair is off-screen) */
+  .bp-stage { margin: 0 calc(-1 * var(--hdr-pad-x)); } /* full screen width, so arrows can sit near the edges */
+  .bp-arrow { width: 32px; margin-left: 0; }
+  .bp-prev { left: 6px; }
+  .bp-next { right: 6px; }
+  .bp-arrow svg { width: 9px; height: 16px; stroke-width: 2.4; }
+  .bp-slide[data-pos="-1"] { -webkit-mask-image: linear-gradient(to right, transparent, rgba(0,0,0,.35) 45%, #000); mask-image: linear-gradient(to right, transparent, rgba(0,0,0,.35) 45%, #000); }
+  .bp-slide[data-pos="+1"] { -webkit-mask-image: linear-gradient(to left, transparent, rgba(0,0,0,.35) 45%, #000); mask-image: linear-gradient(to left, transparent, rgba(0,0,0,.35) 45%, #000); }
+  .bp-slide[data-pos="-2"], .bp-slide[data-pos="+2"] { opacity: 0; pointer-events: none; }
   /* See All: small phone button (34px tall, 13px text) */
   .see-all { height: 34px; margin-top: 24px; padding: 0 12px 0 16px; gap: 6px; border-radius: 17px; font-size: 13px; line-height: 18px; }
   .see-all img { width: 14px; height: 14px; }
