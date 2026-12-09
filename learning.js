@@ -43,6 +43,7 @@
     root.querySelector(".bp-next").addEventListener("click", () => go(1));
     slides.forEach((s) =>
       s.addEventListener("click", () => {
+        if (swiped) return; // the swipe already moved it
         const p = s.dataset.pos;
         if (p !== "0" && p !== "out") go(Number(p));
       })
@@ -54,14 +55,22 @@
 
     // Swipe on touch screens
     let x0 = null;
+    let swiped = false;
     const stage = root.querySelector(".bp-stage");
-    stage.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse") x0 = e.clientX; });
+    stage.addEventListener("pointerdown", (e) => {
+      swiped = false;
+      if (e.pointerType !== "mouse") x0 = e.clientX;
+    });
     stage.addEventListener("pointerup", (e) => {
       if (x0 === null) return;
       const dx = e.clientX - x0;
       x0 = null;
-      if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
+      if (Math.abs(dx) > 40) {
+        swiped = true;
+        go(dx < 0 ? 1 : -1);
+      }
     });
+    stage.addEventListener("pointercancel", () => { x0 = null; });
 
     // Arrows: centred under the "e" of the title (2nd letter), the right one
     // the same distance from the right side.

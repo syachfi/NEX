@@ -21,7 +21,7 @@ nex-header {
   top: 0;
   left: 0;
   right: 0;
-  z-index: 10;
+  z-index: 100; /* above page content such as the carousel posts */
 }
 /* `sticky`: stays at the top of the screen on pages that scroll */
 nex-header[sticky] {
@@ -122,7 +122,6 @@ nex-header[sticky] {
 .nav-sub-toggle:focus-visible { outline: 2px solid var(--nex-blue); outline-offset: 2px; border-radius: 4px; }
 
 /* Placed against .main-nav (centred in the header), just below the header */
-.header { overflow-x: clip; } /* the bar's full-width fill never adds a scrollbar */
 .nav-sub {
   --sub-h: 44px;
   position: absolute;

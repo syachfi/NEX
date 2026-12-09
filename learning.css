@@ -186,6 +186,7 @@ html.scroll-page { scroll-behavior: smooth; }
 /* Set on the carousel's children: cqw there measures the carousel */
 .bp-carousel > * { --bp-u: min((100cqw - 2 * var(--bp-inset)) / 6.46, (var(--hdr-room) - var(--bp-chrome)) / 2.04); }
 .bp-stage {
+  isolation: isolate; /* keeps the posts' z-index inside the carousel, under the header */
   position: relative;
   height: calc(2.04 * var(--bp-u)); /* middle post 1.53 wide → 3:4 */
   overflow: hidden;
