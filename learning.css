@@ -298,7 +298,7 @@ html.scroll-page { scroll-behavior: smooth; }
   .article-card:not(:first-child) { display: none; }
   .bp-carousel > * { --bp-u: 100cqw / 4.3; }
   .bp-caption { width: 100%; }
-  /* See All: usual phone button size (40px tall, 14px text) */
-  .see-all { height: 40px; margin-top: 28px; padding: 0 16px 0 20px; gap: 8px; border-radius: 20px; font-size: 14px; line-height: 20px; }
-  .see-all img { width: 16px; height: 16px; }
+  /* See All: small phone button (34px tall, 13px text) */
+  .see-all { height: 34px; margin-top: 24px; padding: 0 12px 0 16px; gap: 6px; border-radius: 17px; font-size: 13px; line-height: 18px; }
+  .see-all img { width: 14px; height: 14px; }
 }
