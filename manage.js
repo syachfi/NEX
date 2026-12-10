@@ -103,7 +103,23 @@
     dropErr.setAttribute("role", "alert");
     dropErr.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" /><path d="M12 7.5v5.5M12 16.4v.1" /></svg><div><strong></strong><span></span></div>';
     const busyNote = el("div", "mc-drop-busy");
-    busyNote.innerHTML = '<span class="mc-spinner" aria-hidden="true"></span><span>' + (conf.video ? "Menyiapkan video…" : "Menyiapkan gambar…") + "</span>";
+    busyNote.innerHTML = '<span class="mc-spinner" aria-hidden="true"></span><span class="mc-busy-text">' + (conf.video ? "Menyiapkan video…" : "Menyiapkan gambar…") + '</span><span class="mc-busy-pct">0%</span><span class="mc-busy-track"><span class="mc-busy-fill"></span></span>';
+    const busyProgress = (pct, done, total) => {
+      busyNote.querySelector(".mc-busy-pct").textContent = Math.floor(pct) + "%" + (total > 1048576 ? ` · ${sizeText(done)} dari ${sizeText(total)}` : "");
+      busyNote.querySelector(".mc-busy-fill").style.width = pct + "%";
+    };
+    // Read the whole file in 8 MB pieces (0–90%): a file still in the cloud
+    // (OneDrive, Google Drive for desktop, a network folder) is fetched now,
+    // so the % follows the download; it also proves the file reads to the end.
+    const PIECE = 8 * 1048576;
+    const readThrough = async (f, pick) => {
+      for (let at = 0; at < f.size; at += PIECE) {
+        if (pick !== picking) return;
+        const end = Math.min(f.size, at + PIECE);
+        await f.slice(at, end).arrayBuffer();
+        busyProgress((end / f.size) * 90, end, f.size);
+      }
+    };
     drop.append(dropErr, busyNote);
     const showError = (title, detail) => {
       dropErr.querySelector("strong").textContent = title;
@@ -115,7 +131,7 @@
     const kindOf = (f) =>
       f.type.startsWith("video/") || (!f.type && VIDEO_EXT.test(f.name)) ? "video"
         : f.type.startsWith("image/") || (!f.type && IMAGE_EXT.test(f.name)) ? "image" : "other";
-    const sizeText = (b) => (b / 1048576 >= 10 ? Math.round(b / 1048576) : (b / 1048576).toFixed(1)) + " MB";
+    const sizeText = (b) => (!b ? "0" : b / 1048576 >= 10 ? Math.round(b / 1048576) : (b / 1048576).toFixed(1)) + " MB";
     let picking = 0; // the latest pick wins if several overlap
 
     const usePicture = async (f, extra) => {
@@ -136,9 +152,18 @@
       }
       if (!f.size) return showError("File kosong (0 byte).", "Coba ekspor ulang filenya.");
       // "Menyiapkan…" only if it takes a moment, so small files don't flicker
+      busyProgress(0, 0, f.size);
       const slow = setTimeout(() => drop.classList.add("loading"), 300);
       try {
+        try {
+          await readThrough(f, pick);
+        } catch (e) {
+          throw new Error("unreadable");
+        }
+        if (pick !== picking) return;
+        // 90–100%: cover picture and length
         const got = conf.video ? await store.readVideo(f) : { image: await store.readImage(f) };
+        busyProgress(100, f.size, f.size);
         if (pick !== picking) return;
         image = got.image;
         duration = got.duration || 0;
@@ -150,7 +175,8 @@
       } catch (e) {
         if (pick !== picking) return;
         const why = (e && e.message) || "";
-        if (!conf.video) showError("Gambar tidak bisa dibuka.", "File mungkin rusak. Coba simpan ulang sebagai JPG atau PNG.");
+        if (why === "unreadable") showError("File tidak bisa dibaca sampai selesai.", "Mungkin masih terunduh dari cloud atau koneksinya terputus. Coba lagi, atau simpan filenya ke komputer dulu.");
+        else if (!conf.video) showError("Gambar tidak bisa dibuka.", "File mungkin rusak. Coba simpan ulang sebagai JPG atau PNG.");
         else if (why === "no-picture") showError("Video ini tidak punya gambar (hanya suara).", "Pilih file video yang berisi gambar.");
         else if (why === "timeout") showError("Video terlalu lama dibaca.", "File mungkin rusak. Coba ekspor ulang sebagai MP4.");
         else showError("Video tidak bisa diputar di browser.", "Biasanya karena format HEVC (misalnya dari iPhone) atau file rusak. Simpan ulang sebagai MP4 (H.264).");

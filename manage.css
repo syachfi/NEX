@@ -142,7 +142,12 @@ html.scroll-page body {
   pointer-events: none;
 }
 .mc-drop.loading .mc-drop-busy { display: flex; }
-.mc-drop.loading .mc-drop-hint { visibility: hidden; }
+.mc-drop.loading .mc-drop-hint,
+.mc-drop.loading::after { visibility: hidden; }
+.mc-busy-text { margin-top: 2px; }
+.mc-busy-pct { margin-top: -6px; font-size: 13px; font-weight: 500; opacity: .8; font-variant-numeric: tabular-nums; }
+.mc-busy-track { width: min(70%, 240px); height: 6px; border-radius: 3px; background: rgba(0, 98, 152, .14); overflow: hidden; }
+.mc-busy-fill { display: block; width: 0; height: 100%; border-radius: inherit; background: var(--green); transition: width .2s ease; }
 .mc-spinner {
   width: 28px;
   height: 28px;
