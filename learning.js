@@ -3,7 +3,7 @@
    its distance from the middle (--m), its size (--k) and a data-pos of 0, ±1,
    ±2 (Best Practice only) or "out". The row wraps around: after slot 5 comes
    slot 1 (SLOTS). Arrows, a click on a side post, ← → keys and a swipe move it;
-   it also moves on its own every 3 seconds (AUTO_MS). */
+   it also moves on its own every 3 seconds (AUTO_MS), the same for every post. */
 (() => {
   // Per carousel (data-carousel="…"): the centre of each position, in --bp-u
   // (the last one is "out", off the row), its size × the middle post, and
@@ -185,22 +185,21 @@
       autoplay(); // a move by hand restarts the count
     };
 
-    // Auto slide: the next (older) post every AUTO_MS. Waits while the mouse
-    // is on the carousel or the keyboard is in it, while it is off-screen or
-    // the tab is hidden, and never runs for "reduce motion" users.
+    // Auto slide: the next (older) post every AUTO_MS, the same for every post
+    // (the mouse resting on it does not hold it: after scrolling down the
+    // pointer often lands there, which kept the first post up too long).
+    // Waits while a video plays, while the keyboard is in it, while it is
+    // off-screen or the tab is hidden; never runs for "reduce motion" users.
     const AUTO_MS = 3000;
     const still = matchMedia("(prefers-reduced-motion: reduce)");
     let timer = null;
-    let hovered = false;
     let keyFocus = false;
     let onScreen = false;
     function autoplay() {
       clearTimeout(timer);
-      if (playing || hovered || keyFocus || !onScreen || document.hidden || still.matches || n < 2) return;
+      if (playing || keyFocus || !onScreen || document.hidden || still.matches || n < 2) return;
       timer = setTimeout(() => go(1), AUTO_MS);
     }
-    root.addEventListener("mouseenter", () => { hovered = true; autoplay(); });
-    root.addEventListener("mouseleave", () => { hovered = false; autoplay(); });
     root.addEventListener("focusin", (e) => { keyFocus = e.target.matches(":focus-visible"); autoplay(); });
     root.addEventListener("focusout", (e) => {
       if (!root.contains(e.relatedTarget)) { keyFocus = false; autoplay(); }
