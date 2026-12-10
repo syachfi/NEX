@@ -359,8 +359,9 @@ html.scroll-page { scroll-behavior: smooth; }
   transition: transform .2s ease, background .2s ease;
   -webkit-tap-highlight-color: transparent;
 }
-/* The triangle's balance point (not its box) sits on the circle's centre */
-.is-play svg { width: 44%; height: 44%; fill: currentColor; }
+/* Triangle nudged left until it looks centred: between its balance point
+   and the middle of its box */
+.is-play svg { width: 44%; height: 44%; translate: -5% 0; fill: currentColor; }
 .is-play:hover,
 .is-play:focus-visible { transform: scale(1.08); background: var(--nex-blue); outline: none; }
 .bp-slide:not([data-pos="0"]) .is-play { pointer-events: none; }
