@@ -221,6 +221,11 @@ html.scroll-page { scroll-behavior: smooth; }
 }
 .bp-slide[data-pos="0"] { cursor: default; }
 .bp-slide[data-pos="out"] { opacity: 0; pointer-events: none; }
+/* Wrapping round to the other end: hidden while it moves, then fades in */
+.bp-slide.jump,
+.bp-slide.jump::before,
+.bp-slide.jump::after { transition: none; }
+.bp-slide.jump { opacity: 0; }
 /* Frame is always 3:4; an uploaded picture of any shape is shown whole and
    centred in it, the rest of the frame white. Grey = empty slot. */
 .bp-thumb {
