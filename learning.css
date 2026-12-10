@@ -4,12 +4,19 @@
    this page scrolls: the first screen shows only the title, the sections follow.
    ========================================================================== */
 
-/* This page scrolls (styles.css locks the one-screen pages) */
-html.scroll-page,
-html.scroll-page body {
+/* This page scrolls (styles.css locks the one-screen pages). Only the page
+   itself scrolls: the body only clips sideways (clip, not hidden, so it never
+   becomes a scroll box of its own with a second scroll bar, e.g. while the
+   last See All sits 24px lower before it fades in). */
+html.scroll-page {
   height: auto;
   overflow-x: hidden;
   overflow-y: auto;
+}
+html.scroll-page body {
+  height: auto;
+  overflow: visible;
+  overflow-x: clip;
 }
 html.scroll-page { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) {

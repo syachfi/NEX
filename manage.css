@@ -2,11 +2,17 @@
    Manage Content (manage.html) — temporary upload page, no Figma design yet.
    Content lines up with the header: logo on the left, avatar on the right.
    ========================================================================== */
-html.scroll-page,
-html.scroll-page body {
+/* Only the page scrolls; the body clips sideways without becoming a scroll
+   box of its own (no second scroll bar), as on learning.css */
+html.scroll-page {
   height: auto;
   overflow-x: hidden;
   overflow-y: auto;
+}
+html.scroll-page body {
+  height: auto;
+  overflow: visible;
+  overflow-x: clip;
 }
 
 .mc {
