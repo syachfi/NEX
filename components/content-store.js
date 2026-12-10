@@ -105,26 +105,40 @@
 
   // Video → a still frame (JPEG data URL, at most 1280px wide, from 1s in or
   // a tenth of the way for short clips) and its length in seconds.
+  // Fails with Error("unsupported") if this browser can't play it (e.g. HEVC
+  // in Chrome, a broken file), "no-picture" for sound only, "timeout".
   const readVideo = (file, max = 1280) =>
     new Promise((resolve, reject) => {
       const url = URL.createObjectURL(file);
       const v = document.createElement("video");
-      const fail = () => { URL.revokeObjectURL(url); reject(new Error("not a video")); };
+      let over = false;
+      const fail = (why) => {
+        if (over) return;
+        over = true;
+        clearTimeout(timer);
+        URL.revokeObjectURL(url);
+        v.removeAttribute("src");
+        reject(new Error(why));
+      };
+      const timer = setTimeout(() => fail("timeout"), 20000);
       v.muted = true;
       v.playsInline = true;
       v.preload = "auto";
-      v.onerror = fail;
+      v.onerror = () => fail("unsupported");
       v.onloadedmetadata = () => {
-        if (!v.videoWidth) return fail();
-        v.currentTime = Math.min(1, (v.duration || 0) / 10);
+        if (!v.videoWidth) return fail("no-picture");
+        v.currentTime = Math.min(1, (isFinite(v.duration) ? v.duration : 0) / 10);
       };
       v.onseeked = () => {
+        if (over) return;
+        over = true;
+        clearTimeout(timer);
         const scale = Math.min(1, max / v.videoWidth);
         const c = document.createElement("canvas");
         c.width = Math.round(v.videoWidth * scale);
         c.height = Math.round(v.videoHeight * scale);
         c.getContext("2d").drawImage(v, 0, 0, c.width, c.height);
-        const duration = Math.round(v.duration || 0);
+        const duration = isFinite(v.duration) ? Math.round(v.duration) : 0;
         URL.revokeObjectURL(url);
         resolve({ image: c.toDataURL("image/jpeg", 0.85), duration });
       };

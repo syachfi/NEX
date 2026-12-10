@@ -95,31 +95,75 @@
       msg.classList.toggle("bad", !!bad);
     };
 
-    const usePicture = async (f) => {
+    // ---------- Picking a file: checks, "Menyiapkan…", errors in the drop area ----------
+    const VIDEO_EXT = /\.(mp4|m4v|webm|mov)$/i;
+    const IMAGE_EXT = /\.(jpe?g|png|webp|gif|avif|bmp)$/i;
+    const FORMATS = conf.video ? "MP4, WebM atau MOV" : "JPG, PNG atau WebP";
+    const dropErr = el("div", "mc-drop-error");
+    dropErr.setAttribute("role", "alert");
+    dropErr.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" /><path d="M12 7.5v5.5M12 16.4v.1" /></svg><div><strong></strong><span></span></div>';
+    const busyNote = el("div", "mc-drop-busy");
+    busyNote.innerHTML = '<span class="mc-spinner" aria-hidden="true"></span><span>' + (conf.video ? "Menyiapkan video…" : "Menyiapkan gambar…") + "</span>";
+    drop.append(dropErr, busyNote);
+    const showError = (title, detail) => {
+      dropErr.querySelector("strong").textContent = title;
+      dropErr.querySelector("span").textContent = (detail || "") + (image ? (conf.video ? " Video" : " Gambar") + " sebelumnya tetap dipakai." : "");
+      drop.classList.add("error");
+      say("");
+    };
+    const clearError = () => drop.classList.remove("error");
+    const kindOf = (f) =>
+      f.type.startsWith("video/") || (!f.type && VIDEO_EXT.test(f.name)) ? "video"
+        : f.type.startsWith("image/") || (!f.type && IMAGE_EXT.test(f.name)) ? "image" : "other";
+    const sizeText = (b) => (b / 1048576 >= 10 ? Math.round(b / 1048576) : (b / 1048576).toFixed(1)) + " MB";
+    let picking = 0; // the latest pick wins if several overlap
+
+    const usePicture = async (f, extra) => {
       if (!f) return;
-      if (conf.video) {
-        if (!f.type.startsWith("video/")) return say("File harus berupa video (MP4, WebM, MOV).", true);
-        if (f.size > MAX_MB * 1024 * 1024) return say(`Video terlalu besar (maksimal ${MAX_MB} MB).`, true);
-      } else if (!f.type.startsWith("image/")) return say("File harus berupa gambar.", true);
-      say(conf.video ? "Menyiapkan video…" : "Menyiapkan gambar…");
+      const pick = ++picking;
+      clearError();
+      say(extra || "");
+      const k = kindOf(f);
+      // A wrong file never replaces the one already chosen
+      if (conf.video && k !== "video") {
+        return showError(k === "image" ? "Ini file gambar, bukan video." : "Format file tidak didukung.", `Gunakan video ${FORMATS}.`);
+      }
+      if (!conf.video && k !== "image") {
+        return showError(k === "video" ? "Ini file video, bukan gambar." : "Format file tidak didukung.", `Gunakan gambar ${FORMATS}.`);
+      }
+      if (conf.video && f.size > MAX_MB * 1048576) {
+        return showError(`Video terlalu besar (${sizeText(f.size)}).`, `Maksimal ${MAX_MB} MB. Perkecil atau potong videonya dulu.`);
+      }
+      if (!f.size) return showError("File kosong (0 byte).", "Coba ekspor ulang filenya.");
+      // "Menyiapkan…" only if it takes a moment, so small files don't flicker
+      const slow = setTimeout(() => drop.classList.add("loading"), 300);
       try {
-        if (conf.video) {
-          ({ image, duration } = await store.readVideo(f));
-          video = f;
-        } else {
-          image = await store.readImage(f);
-        }
+        const got = conf.video ? await store.readVideo(f) : { image: await store.readImage(f) };
+        if (pick !== picking) return;
+        image = got.image;
+        duration = got.duration || 0;
+        video = conf.video ? f : null;
         preview.src = image;
         preview.hidden = false;
         drop.classList.add("has-image");
         drop.dataset.duration = conf.video ? store.formatDuration(duration) : "";
-        say("");
       } catch (e) {
-        image = video = null;
-        say(conf.video ? "Video tidak bisa dibaca. Coba file MP4." : "Gambar tidak bisa dibaca. Coba file lain.", true);
+        if (pick !== picking) return;
+        const why = (e && e.message) || "";
+        if (!conf.video) showError("Gambar tidak bisa dibuka.", "File mungkin rusak. Coba simpan ulang sebagai JPG atau PNG.");
+        else if (why === "no-picture") showError("Video ini tidak punya gambar (hanya suara).", "Pilih file video yang berisi gambar.");
+        else if (why === "timeout") showError("Video terlalu lama dibaca.", "File mungkin rusak. Coba ekspor ulang sebagai MP4.");
+        else showError("Video tidak bisa diputar di browser.", "Biasanya karena format HEVC (misalnya dari iPhone) atau file rusak. Simpan ulang sebagai MP4 (H.264).");
+      } finally {
+        clearTimeout(slow);
+        if (pick === picking) drop.classList.remove("loading");
       }
     };
-    file.addEventListener("change", () => usePicture(file.files[0]));
+    file.addEventListener("change", () => {
+      const f = file.files[0];
+      file.value = ""; // so picking the same file again still works
+      usePicture(f);
+    });
     ["dragenter", "dragover"].forEach((t) => drop.addEventListener(t, (e) => {
       e.preventDefault();
       drop.classList.add("dragging");
@@ -127,7 +171,9 @@
     ["dragleave", "drop"].forEach((t) => drop.addEventListener(t, () => drop.classList.remove("dragging")));
     drop.addEventListener("drop", (e) => {
       e.preventDefault();
-      usePicture(e.dataTransfer.files[0]);
+      const files = [...e.dataTransfer.files];
+      if (!files.length) return showError("Yang di-drop bukan file.", `Tarik file ${conf.video ? "video" : "gambar"} dari folder komputer.`);
+      usePicture(files[0], files.length > 1 ? `${files.length} file di-drop, hanya file pertama yang dipakai.` : "");
     });
 
     const reset = () => {
@@ -139,11 +185,13 @@
       preview.hidden = true;
       preview.removeAttribute("src");
       drop.classList.remove("has-image");
+      clearError();
     };
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const text = Object.fromEntries(conf.fields.map((k) => [k, form.elements[k].value.trim()]));
+      if (drop.classList.contains("loading")) return say(conf.video ? "Tunggu, video sedang disiapkan." : "Tunggu, gambar sedang disiapkan.", true);
       if (!image) return say(conf.video ? "Pilih video dulu." : "Pilih gambar dulu.", true);
       if (!form.elements.date.value) return say("Isi tanggalnya.", true);
       const missing = Object.entries(text).find(([, v]) => !v);

@@ -126,6 +126,71 @@ html.scroll-page body {
 .mc-drop.has-image { border-style: solid; }
 .mc-drop.has-image .mc-drop-hint { visibility: hidden; }
 
+/* "Menyiapkan video…": spinner over the drop area (only if it takes > 0.3s) */
+.mc-drop-busy {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: rgba(242, 247, 250, .92);
+  font-size: 14px;
+  font-weight: 600;
+  pointer-events: none;
+}
+.mc-drop.loading .mc-drop-busy { display: flex; }
+.mc-drop.loading .mc-drop-hint { visibility: hidden; }
+.mc-spinner {
+  width: 28px;
+  height: 28px;
+  border: 3px solid rgba(0, 98, 152, .2);
+  border-top-color: var(--nex-blue);
+  border-radius: 50%;
+  animation: mc-spin .8s linear infinite;
+}
+@keyframes mc-spin { to { transform: rotate(360deg); } }
+
+/* Wrong file: red outline and the reason, at the bottom of the drop area
+   (a file chosen before stays in place above it) */
+.mc-drop.error { border: 1.5px solid #d93025; background: #fff6f5; }
+.mc-drop-error {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  z-index: 3;
+  display: none;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #fdecea;
+  box-shadow: 0 2px 8px rgba(217, 48, 37, .15);
+  color: #a50e0e;
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: left;
+  pointer-events: none;
+}
+.mc-drop.error .mc-drop-error { display: flex; }
+.mc-drop-error svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.mc-drop-error strong { display: block; font-weight: 700; }
+.mc-drop-error span { display: block; margin-top: 1px; }
+.mc-drop.error .mc-drop-hint { transform: translateY(-28px); }
+.mc-drop-hint { transition: transform .2s ease; }
+@media (prefers-reduced-motion: reduce) { .mc-spinner { animation-duration: 2.4s; } }
+
 .mc-field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; }
 .mc-field--date { width: 200px; }
 .mc-field input,
