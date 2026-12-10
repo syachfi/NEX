@@ -1,0 +1,228 @@
+/* ==========================================================================
+   Article list (article.html) — no Figma design yet. Same look as the
+   Article section on NEX Learning: title in line with the header logo,
+   cards running from the logo to the avatar, 3 a row.
+   ========================================================================== */
+/* Only the page scrolls (as on learning.css) */
+html.scroll-page {
+  height: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+html.scroll-page body {
+  height: auto;
+  overflow: visible;
+  overflow-x: clip;
+}
+
+.ap {
+  --line: rgba(0, 98, 152, .18);
+  --gap: clamp(24px, 5.5vw, 80px);
+  padding: calc(var(--hdr-h) + 40px) var(--hdr-pad-x) 96px;
+  color: var(--nex-blue);
+}
+
+/* ---------- Top: NEX Learning › Article, title, number of articles ---------- */
+.ap-head { scroll-margin-top: calc(var(--hdr-h) + 24px); }
+.ap-crumbs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.ap-crumbs a { color: inherit; opacity: .65; text-decoration: none; transition: opacity .15s ease; }
+.ap-crumbs a:hover,
+.ap-crumbs a:focus-visible { opacity: 1; text-decoration: underline; text-underline-offset: 3px; }
+.ap-crumbs span[aria-hidden] { opacity: .4; }
+.ap-title {
+  margin-top: 8px;
+  font-size: clamp(40px, 5vw, 64px);
+  font-weight: 700;
+  line-height: 1.26;
+}
+.ap-count { margin-top: 4px; font-size: 16px; opacity: .7; }
+
+/* ---------- Search (left) and sort (right) ---------- */
+.ap-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 32px;
+}
+.ap-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: min(420px, 100%);
+}
+.ap-search svg {
+  position: absolute;
+  left: 16px;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: .6;
+  pointer-events: none;
+}
+.ap-search input,
+.ap-sort select {
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: #fff;
+  font: 500 15px var(--font);
+  color: var(--nex-blue);
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.ap-search input { width: 100%; padding: 0 18px 0 44px; }
+.ap-search input::placeholder { color: rgba(0, 98, 152, .5); }
+.ap-search input:focus,
+.ap-sort select:focus { outline: none; border-color: var(--nex-blue); box-shadow: 0 0 0 3px rgba(0, 98, 152, .12); }
+.ap-sort { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 500; }
+.ap-sort span { opacity: .7; }
+.ap-sort select {
+  -webkit-appearance: none;
+  appearance: none;
+  padding: 0 40px 0 18px;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23006298' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 14px center / 16px no-repeat;
+  cursor: pointer;
+}
+
+/* ---------- Cards: 3 a row, the same as on NEX Learning (picture 420:262,
+   date, title 2 lines, summary 3 lines), sized from the card's width ---------- */
+.ap-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 56px var(--gap);
+  margin-top: 40px;
+}
+.ap-card {
+  container-type: inline-size;
+  --c: calc(100cqw / 420);
+  --t: calc(100cqw / 420 * 1.075);
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  animation: ap-in .5s ease both;
+  animation-delay: calc(var(--i, 0) * 50ms);
+}
+@keyframes ap-in { from { opacity: 0; translate: 0 16px; } }
+.ap-thumb {
+  aspect-ratio: 420 / 262;
+  border-radius: calc(20 * var(--c));
+  background: #d9d9d9;
+  overflow: hidden;
+  transition: filter .3s ease;
+}
+.ap-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale .5s ease; }
+.ap-date {
+  display: block;
+  margin-top: calc(14 * var(--t));
+  font-size: max(calc(14 * var(--t)), 12px);
+  line-height: calc(24 * var(--t));
+}
+.ap-card-title {
+  margin-top: calc(8 * var(--t));
+  font-size: max(calc(24 * var(--t)), 16px);
+  font-weight: 600;
+  line-height: 1.333;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  text-decoration: underline 2px transparent;
+  text-underline-offset: 4px;
+  transition: text-decoration-color .25s ease;
+}
+.ap-desc {
+  margin-top: calc(6 * var(--t));
+  font-size: max(calc(14 * var(--t)), 12px);
+  line-height: 1.714;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+@media (hover: hover) {
+  .ap-card:hover .ap-thumb img { scale: 1.04; }
+  .ap-card:hover .ap-thumb:not(:has(img)) { filter: brightness(.96); }
+  .ap-card:hover .ap-card-title { text-decoration-color: currentColor; }
+}
+.ap-card:focus-visible { outline: 2px solid var(--nex-blue); outline-offset: 8px; border-radius: 12px; }
+
+/* ---------- No result ---------- */
+.ap-empty { margin-top: 64px; text-align: center; }
+.ap-empty[hidden] { display: none; }
+.ap-empty-title { font-size: 22px; font-weight: 600; }
+.ap-empty-text { margin-top: 6px; font-size: 15px; opacity: .7; }
+.ap-empty-clear {
+  margin-top: 20px;
+  height: 44px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 22px;
+  background: #84bd00;
+  font: 700 15px var(--font);
+  color: var(--nex-blue);
+  cursor: pointer;
+  transition: filter .2s ease;
+}
+.ap-empty-clear:hover,
+.ap-empty-clear:focus-visible { filter: brightness(1.06); }
+
+/* ---------- Page numbers: ‹ 1 2 › centred below the cards; the current
+   page is a blue circle ---------- */
+.ap-pages {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 64px;
+}
+.ap-pages:empty { display: none; }
+.ap-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 22px;
+  background: none;
+  font: 600 16px var(--font);
+  color: var(--nex-blue);
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease;
+}
+.ap-page:hover:not(:disabled):not([aria-current]) { background: rgba(0, 98, 152, .08); }
+.ap-page[aria-current] { background: var(--nex-blue); color: #fff; cursor: default; }
+.ap-page:disabled { opacity: .3; cursor: default; }
+.ap-page:focus-visible { outline: 2px solid var(--nex-blue); outline-offset: 2px; }
+.ap-page svg { width: 9px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.ap-next svg { transform: scaleX(-1); }
+.ap-gap { min-width: 24px; text-align: center; opacity: .5; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ap-card { animation: none; }
+  .ap-thumb img { transition: none; }
+}
+
+/* Tablets: 2 a row; phones: 1 a row, search and sort stacked */
+@media (max-width: 1000px) {
+  .ap-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 32px; }
+}
+@media (max-width: 640px) {
+  .ap { padding-top: calc(var(--hdr-h) + 24px); padding-bottom: 64px; }
+  .ap-title { font-size: 40px; }
+  .ap-tools { flex-direction: column; align-items: stretch; margin-top: 24px; }
+  .ap-search { width: 100%; }
+  .ap-sort { justify-content: flex-end; }
+  .ap-grid { grid-template-columns: 1fr; gap: 40px; margin-top: 28px; }
+  .ap-pages { margin-top: 48px; gap: 4px; }
+}
