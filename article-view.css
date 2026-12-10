@@ -16,6 +16,7 @@ html.scroll-page body {
 }
 
 .av {
+  container-type: inline-size; /* 100cqw = the column's width (for the picture) */
   --line: rgba(0, 98, 152, .16);
   --av-x: calc(var(--hdr-pad-x) + var(--hdr-logo-w));
   padding: calc(var(--hdr-h) + 40px) var(--av-x) 96px;
@@ -48,17 +49,25 @@ html.scroll-page body {
   line-height: 1.25;
   overflow-wrap: anywhere;
 }
-/* Picture: the same shape as on the cards (420:262, nothing cut off
-   compared with the card), at most 720 wide, centred in the column. */
+/* Picture: the same size as an Article card's picture on NEX Learning on
+   this screen (420:262, its corners 20 of 420), centred in the column.
+   As there (learning.css): --s = min(100vw / 1280, (screen height − header)
+   / 840); a card = (page width − 2 side paddings − 2 gaps of 80 × --s) / 3.
+   Page width = column + 2 × --av-x. */
 .av-cover {
-  width: min(100%, 720px);
+  --s: min(100vw / 1280, (100vh - var(--hdr-h)) / 840);
+  --card: calc((100cqw + 2 * var(--av-x) - 2 * var(--hdr-pad-x) - 160 * var(--s)) / 3);
+  width: min(100%, var(--card));
   margin: 32px auto 0;
   aspect-ratio: 420 / 262;
-  border-radius: 20px;
+  border-radius: calc(min(100cqw, var(--card)) * 20 / 420);
   background: #d9d9d9;
   overflow: hidden;
 }
 .av-cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+@supports (height: 100dvh) {
+  .av-cover { --s: min(100vw / 1280, (100dvh - var(--hdr-h)) / 840); }
+}
 /* The text: dark for easy reading, 18/32 */
 .av-body {
   margin-top: 40px;
@@ -125,10 +134,15 @@ html.scroll-page body {
 
 @media (prefers-reduced-motion: reduce) { .av-article { animation: none; } }
 
+/* Phones and small tablets: NEX Learning shows one card a row, full width */
+@media (max-width: 900px) {
+  .av-cover { --card: 100cqw; }
+}
+
 @media (max-width: 640px) {
   .av { --av-x: var(--hdr-pad-x); padding-top: calc(var(--hdr-h) + 24px); padding-bottom: 64px; }
   .av-article { margin-top: 24px; }
-  .av-cover { margin-top: 24px; border-radius: 14px; }
+  .av-cover { margin-top: 24px; }
   .av-body { margin-top: 28px; font-size: 16px; }
   .av-more { grid-template-columns: 1fr; gap: 12px; margin-top: 48px; }
   .av-older { grid-column: auto; }
