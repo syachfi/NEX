@@ -1,6 +1,7 @@
 /* ==========================================================================
    One article in full (article-view.html) — no Figma design yet.
-   A reading column (at most 800 wide) centred below the header.
+   The reading column starts at the right end of the header logo's "X" and
+   ends the same distance from the right edge (--av-x).
    ========================================================================== */
 /* Only the page scrolls (as on learning.css) */
 html.scroll-page {
@@ -16,9 +17,8 @@ html.scroll-page body {
 
 .av {
   --line: rgba(0, 98, 152, .16);
-  max-width: calc(800px + 2 * var(--hdr-pad-x));
-  margin: 0 auto;
-  padding: calc(var(--hdr-h) + 40px) var(--hdr-pad-x) 96px;
+  --av-x: calc(var(--hdr-pad-x) + var(--hdr-logo-w));
+  padding: calc(var(--hdr-h) + 40px) var(--av-x) 96px;
   color: var(--nex-blue);
 }
 .av [hidden] { display: none; }
@@ -124,7 +124,7 @@ html.scroll-page body {
 @media (prefers-reduced-motion: reduce) { .av-article { animation: none; } }
 
 @media (max-width: 640px) {
-  .av { padding-top: calc(var(--hdr-h) + 24px); padding-bottom: 64px; }
+  .av { --av-x: var(--hdr-pad-x); padding-top: calc(var(--hdr-h) + 24px); padding-bottom: 64px; }
   .av-article { margin-top: 24px; }
   .av-cover { margin-top: 24px; border-radius: 14px; }
   .av-body { margin-top: 28px; font-size: 16px; }
