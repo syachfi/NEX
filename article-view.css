@@ -48,9 +48,10 @@ html.scroll-page body {
   line-height: 1.25;
   overflow-wrap: anywhere;
 }
-/* Picture: the same shape as the Article cards on NEX Learning (420:262,
-   filled the same way), so it shows the same part of the photo as the
-   card; at most 720 wide, centred in the column. */
+/* Picture: shown whole, in the photo's own shape (nothing cut off at the
+   sides or top), at most 720 wide and never taller than 80% of the screen,
+   centred in the column. Without a picture: a grey 420:262 frame, like the
+   cards on NEX Learning. */
 .av-cover {
   width: min(100%, 720px);
   margin: 32px auto 0;
@@ -59,7 +60,19 @@ html.scroll-page body {
   background: #d9d9d9;
   overflow: hidden;
 }
-.av-cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.av-cover:has(img) {
+  width: fit-content;
+  max-width: min(100%, 720px);
+  aspect-ratio: auto;
+  background: none;
+}
+.av-cover img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 80vh;
+}
 /* The text: dark for easy reading, 18/32 */
 .av-body {
   margin-top: 40px;
