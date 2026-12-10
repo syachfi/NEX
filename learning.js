@@ -3,7 +3,9 @@
    its distance from the middle (--m), its size (--k) and a data-pos of 0, ±1,
    ±2 (Best Practice only) or "out". The row wraps around: after slot 5 comes
    slot 1 (SLOTS). Arrows, a click on a side post, ← → keys and a swipe move it;
-   it also moves on its own every 3 seconds (AUTO_MS), the same for every post. */
+   it also moves on its own every 3 seconds (AUTO_MS), the same for every post;
+   dots under the caption show where it is. Sections fade in as they scroll
+   into view. */
 (() => {
   // Per carousel (data-carousel="…"): the centre of each position, in --bp-u
   // (the last one is "out", off the row), its size × the middle post, and
@@ -89,6 +91,26 @@
     const n = slides.length;
     let cur = 0;
 
+    // Dots under the caption, one per post: the current one is a short bar
+    // that fills up while it waits for the next post (AUTO_MS); a click on
+    // a dot goes to that post.
+    const dots = el("div", "bp-dots");
+    dots.setAttribute("role", "group");
+    dots.setAttribute("aria-label", "Pilih post");
+    const dotBtns = slides.map((s, k) => {
+      const d = el("button", "bp-dot");
+      d.type = "button";
+      d.setAttribute("aria-label", "Post " + (k + 1) + " dari " + n);
+      d.addEventListener("click", () => {
+        let step = (((k - cur) % n) + n) % n;
+        if (step > n / 2) step -= n;
+        if (step) go(step);
+      });
+      dots.appendChild(d);
+      return d;
+    });
+    if (n > 1) caption.after(dots);
+
     // Inspirational Stories are videos: each post gets a ▶ button and its
     // length; ▶ on the middle post plays the video right in its frame (on
     // black, with the browser's controls). Moving the carousel stops it.
@@ -169,6 +191,11 @@
           requestAnimationFrame(() => s.classList.remove("jump"));
         }
       });
+      dotBtns.forEach((d, k) => {
+        d.classList.toggle("on", k === cur);
+        if (k === cur) d.setAttribute("aria-current", "true");
+        else d.removeAttribute("aria-current");
+      });
       caption.classList.add("changing");
       const d = slides[cur].dataset;
       const shown = fields.length ? fields.some((x) => x.textContent) : caption.textContent;
@@ -195,9 +222,13 @@
     let timer = null;
     let keyFocus = false;
     let onScreen = false;
+    root.style.setProperty("--auto-ms", AUTO_MS + "ms");
     function autoplay() {
       clearTimeout(timer);
+      root.classList.remove("ticking"); // the dot's bar starts again from empty
       if (playing || keyFocus || !onScreen || document.hidden || still.matches || n < 2) return;
+      void root.offsetWidth;
+      root.classList.add("ticking");
       timer = setTimeout(() => go(1), AUTO_MS);
     }
     root.addEventListener("focusin", (e) => { keyFocus = e.target.matches(":focus-visible"); autoplay(); });
@@ -267,4 +298,27 @@
 
     render();
   });
+
+  // Sections come in as they scroll into view: the title, then the posts,
+  // then See All, each rising a little while fading in (learning.css), once.
+  // Not for "reduce motion" users, nor without IntersectionObserver.
+  if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.documentElement.classList.add("reveal-on");
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        const sec = en.target;
+        sec.classList.add("in");
+        io.unobserve(sec);
+        // Done: back to their own transitions (e.g. See All's hover), no delay
+        const parts = sec.querySelectorAll(".rv");
+        setTimeout(() => parts.forEach((p) => p.classList.remove("rv")), parts.length * 90 + 800);
+      });
+    }, { rootMargin: "0px 0px -15% 0px" });
+    document.querySelectorAll(".lp-section").forEach((sec) => {
+      const parts = sec.querySelectorAll(".lp-section-title, .article-card, .bp-carousel, .see-all");
+      parts.forEach((p, i) => { p.classList.add("rv"); p.style.setProperty("--rv-i", i); });
+      io.observe(sec);
+    });
+  }
 })();
