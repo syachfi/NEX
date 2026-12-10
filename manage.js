@@ -36,9 +36,18 @@
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   };
 
+  // Per section: its text fields, which of them is the title / second line
+  // in the list, the list picture's shape, and the "fill in" message.
+  const KINDS = {
+    article:       { fields: ["title", "summary"], main: "title", sub: "summary", thumb: "article", missing: "Isi judul dan ringkasannya." },
+    bestPractice:  { fields: ["caption"],          main: "caption",                thumb: "bp",      missing: "Isi caption-nya." },
+    inspirational: { fields: ["title", "author"],  main: "title", sub: "author",  thumb: "is",      missing: "Isi judul dan nama penulisnya." },
+  };
+
   // ---------- One panel per section ----------
   panels.forEach((panel) => {
-    const kind = panel.dataset.kind; // "article" | "bestPractice"
+    const kind = panel.dataset.kind; // a key of KINDS
+    const conf = KINDS[kind];
     const form = panel.querySelector(".mc-form");
     const drop = form.querySelector(".mc-drop");
     const file = form.querySelector('input[type="file"]');
@@ -94,13 +103,11 @@
 
     form.addEventListener("submit", (e) => {
       e.preventDefault();
-      const text = kind === "article"
-        ? { title: form.elements.title.value.trim(), summary: form.elements.summary.value.trim() }
-        : { caption: form.elements.caption.value.trim() };
+      const text = Object.fromEntries(conf.fields.map((k) => [k, form.elements[k].value.trim()]));
       if (!image) return say("Pilih gambar dulu.", true);
       if (!form.elements.date.value) return say("Isi tanggalnya.", true);
       const missing = Object.entries(text).find(([, v]) => !v);
-      if (missing) return say(kind === "article" ? "Isi judul dan ringkasannya." : "Isi caption-nya.", true);
+      if (missing) return say(conf.missing, true);
       submit.disabled = true;
       try {
         store.add(kind, { date: form.elements.date.value, image, ...text });
@@ -122,7 +129,7 @@
         const li = document.createElement("li");
         li.className = "mc-item";
         const thumb = document.createElement("div");
-        thumb.className = "mc-item-thumb mc-item-thumb--" + (kind === "article" ? "article" : "bp");
+        thumb.className = "mc-item-thumb mc-item-thumb--" + conf.thumb;
         const img = document.createElement("img");
         img.src = p.image;
         img.alt = "";
@@ -134,13 +141,13 @@
         date.textContent = store.formatDate(p.date);
         const title = document.createElement("p");
         title.className = "mc-item-title";
-        title.textContent = kind === "article" ? p.title : p.caption;
+        title.textContent = p[conf.main];
         body.append(date, title);
-        if (kind === "article") {
-          const sum = document.createElement("p");
-          sum.className = "mc-item-desc";
-          sum.textContent = p.summary;
-          body.appendChild(sum);
+        if (conf.sub) {
+          const sub = document.createElement("p");
+          sub.className = "mc-item-desc";
+          sub.textContent = p[conf.sub];
+          body.appendChild(sub);
         }
         const del = document.createElement("button");
         del.type = "button";

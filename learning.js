@@ -1,11 +1,19 @@
-/* NEX Learning page: Article order (newest first) and the Best Practice
-   carousel (see learning.css). Each slide gets its distance from the middle
-   (--m), its size (--k) and a data-pos of 0, ±1, ±2 or "out". The row wraps around: after slot 10 comes
+/* NEX Learning page: Article order (newest first) and the carousels of
+   Best Practice and Inspirational Stories (see learning.css). Each slide gets
+   its distance from the middle (--m), its size (--k) and a data-pos of 0, ±1,
+   ±2 (Best Practice only) or "out". The row wraps around: after slot 10 comes
    slot 1. Arrows, a click on a side post, ← → keys and a swipe move it;
    it also moves on its own every 3 seconds (AUTO_MS). */
 (() => {
-  const X = [0, 1.497, 2.729, 3.849]; // centre of each position, in --bp-u
-  const K = [1, 0.8, 0.654, 0.654];   // size of each position, × the middle post
+  // Per carousel (data-carousel="…"): the centre of each position, in --bp-u
+  // (the last one is "out", off the row), its size × the middle post, and
+  // the kind of post uploaded on Manage Content.
+  const LAYOUTS = {
+    // 5 in view: middle, 0.8× and 0.654× on each side
+    "best-practice": { X: [0, 1.497, 2.729, 3.849], K: [1, 0.8, 0.654, 0.654], kind: "bestPractice" },
+    // 3 in view: middle 530 wide, sides 313 (Figma), 25 apart
+    "inspirational": { X: [0, 1.4265, 2.3], K: [1, 0.5906, 0.5906], kind: "inspirational" },
+  };
 
   // Posts uploaded on Manage Content (components/content-store.js), newest
   // first. They join the sample posts below; on the same date an upload
@@ -52,22 +60,30 @@
   });
 
   document.querySelectorAll("[data-carousel]").forEach((root) => {
+    const { X, K, kind } = LAYOUTS[root.dataset.carousel] || LAYOUTS["best-practice"];
+    const vis = X.length - 2; // positions in view on each side
+
     // Uploaded posts join the samples; the 10 newest fill the 10 slots.
     const stage0 = root.querySelector(".bp-stage");
     const arrow = root.querySelector(".bp-prev");
-    uploads("bestPractice").forEach((p) => {
+    uploads(kind).forEach((p) => {
       const s = el("article", "bp-slide");
       s.dataset.date = p.date;
-      s.dataset.caption = p.caption;
       s.dataset.uploaded = "true";
-      s.appendChild(picture(el("div", "bp-thumb"), p.image, p.caption));
+      if (p.caption) s.dataset.caption = p.caption;
+      if (p.title) s.dataset.title = p.title;
+      if (p.author) s.dataset.author = p.author;
+      s.appendChild(picture(el("div", "bp-thumb"), p.image, p.caption || p.title));
       stage0.insertBefore(s, arrow);
     });
     // Newest post first (data-date, YYYY-MM-DD): it starts in the middle and
     // › goes to older posts. Posts without a date keep their place at the end.
     const slides = newestFirst([...root.querySelectorAll(".bp-slide")])
       .filter((s, i) => i < 10 || (s.remove(), false));
+    // Caption: its [data-field] children show the middle post's data-…
+    // (title, author); without them it shows data-caption.
     const caption = root.querySelector(".bp-caption");
+    const fields = [...caption.querySelectorAll("[data-field]")];
     const n = slides.length;
     let cur = 0;
 
@@ -75,19 +91,24 @@
       slides.forEach((s, k) => {
         let o = (((k - cur) % n) + n) % n;
         if (o > n / 2) o -= n;
-        const a = Math.min(Math.abs(o), 3);
+        const a = Math.min(Math.abs(o), vis + 1);
         s.style.setProperty("--m", Math.sign(o) * X[a]);
         s.style.setProperty("--k", K[a]);
         s.style.zIndex = 10 - a;
-        s.dataset.pos = a === 0 ? "0" : a === 3 ? "out" : (o < 0 ? "-" : "+") + a;
+        s.dataset.pos = a === 0 ? "0" : a > vis ? "out" : (o < 0 ? "-" : "+") + a;
         s.dataset.side = o < 0 ? "-" : o > 0 ? "+" : "0";
+        // Outermost post in view (or sliding out): faded towards the edge
+        s.toggleAttribute("data-edge", a >= vis && a > 0);
         s.setAttribute("aria-hidden", String(o !== 0));
       });
       caption.classList.add("changing");
+      const d = slides[cur].dataset;
+      const shown = fields.length ? fields.some((x) => x.textContent) : caption.textContent;
       setTimeout(() => {
-        caption.textContent = slides[cur].dataset.caption || "";
+        if (fields.length) fields.forEach((x) => { x.textContent = d[x.dataset.field] || ""; });
+        else caption.textContent = d.caption || "";
         caption.classList.remove("changing");
-      }, caption.textContent ? 180 : 0);
+      }, shown ? 180 : 0);
     };
     const go = (step) => {
       cur = (((cur + step) % n) + n) % n;

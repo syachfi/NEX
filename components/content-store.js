@@ -6,15 +6,15 @@
  * only (not on other devices), and clearing the browser's data removes them.
  * Pictures are shrunk to at most 1600px on their long side before saving.
  *
- *   NEXContent.list("article" | "bestPractice")  → newest first
- *   NEXContent.add(kind, { date, image, title, summary | caption })
+ *   NEXContent.list("article" | "bestPractice" | "inspirational")  → newest first
+ *   NEXContent.add(kind, { date, image, title, summary | caption | author })
  *   NEXContent.remove(kind, id)
  *   NEXContent.readImage(file)                   → Promise<data URL>
  *   NEXContent.formatDate("2026-12-04")          → "4 Desember 2026"
  */
 (function () {
   const KEY = "nex-content-v1";
-  const KINDS = ["article", "bestPractice"];
+  const KINDS = ["article", "bestPractice", "inspirational"];
 
   const load = () => {
     try {
@@ -22,7 +22,7 @@
       KINDS.forEach((k) => { if (!Array.isArray(data[k])) data[k] = []; });
       return data;
     } catch (e) {
-      return { article: [], bestPractice: [] };
+      return { article: [], bestPractice: [], inspirational: [] };
     }
   };
   const save = (data) => localStorage.setItem(KEY, JSON.stringify(data));

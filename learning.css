@@ -185,13 +185,24 @@ html.scroll-page { scroll-behavior: smooth; }
   /* padding 32 + title 81 + gap 36 + caption 16 + 48 + gap 40 + See All 49 + padding 32 */
   --bp-chrome: calc(334 * var(--s));
   --bp-inset: calc(32 * var(--s)); /* outer posts start a little inside the title's "B" */
+  /* Shape of the row, in --bp-u: full width, height, middle post width,
+     corner radius; --bp-a sizes the arrows (one Best Practice outer post) */
+  --bp-row: 6.46;
+  --bp-tall: 2.04;
+  --bp-w: 1.53;
+  --bp-r: 0.16;
+  --bp-a-k: 1;
+  --bp-phone: 4.3; /* phones: carousel width / --bp-u */
 }
 /* Set on the carousel's children: cqw there measures the carousel */
-.bp-carousel > * { --bp-u: min((100cqw - 2 * var(--bp-inset)) / 6.46, (var(--hdr-room) - var(--bp-chrome)) / 2.04); }
+.bp-carousel > * {
+  --bp-u: min((100cqw - 2 * var(--bp-inset)) / var(--bp-row), (var(--hdr-room) - var(--bp-chrome)) / var(--bp-tall));
+  --bp-a: calc(var(--bp-u) * var(--bp-a-k));
+}
 .bp-stage {
   isolation: isolate; /* keeps the posts' z-index inside the carousel, under the header */
   position: relative;
-  height: calc(2.04 * var(--bp-u)); /* middle post 1.53 wide → 3:4 */
+  height: calc(var(--bp-tall) * var(--bp-u)); /* Best Practice: middle post 1.53 wide → 3:4 */
   overflow: hidden;
   touch-action: pan-y;
 }
@@ -201,9 +212,9 @@ html.scroll-page { scroll-behavior: smooth; }
   position: absolute;
   left: 50%;
   top: 0;
-  width: calc(1.53 * var(--bp-u));
+  width: calc(var(--bp-w) * var(--bp-u));
   height: 100%;
-  margin-left: calc(-0.765 * var(--bp-u));
+  margin-left: calc(-0.5 * var(--bp-w) * var(--bp-u));
   transform: translateX(calc(var(--m) * var(--bp-u))) scale(var(--k));
   transition: transform .45s ease, opacity .45s ease;
   cursor: pointer;
@@ -216,7 +227,7 @@ html.scroll-page { scroll-behavior: smooth; }
   width: 100%;
   height: 100%;
   overflow: hidden;
-  border-radius: calc(0.16 * var(--bp-u));
+  border-radius: calc(var(--bp-r) * var(--bp-u));
   background: #d9d9d9;
 }
 .bp-thumb:has(img) { background: #fff; }
@@ -235,15 +246,15 @@ html.scroll-page { scroll-behavior: smooth; }
   content: "";
   position: absolute;
   inset: -1px; /* 1px past the picture so its edge never shows */
-  border-radius: calc(0.16 * var(--bp-u) + 1px);
+  border-radius: calc(var(--bp-r) * var(--bp-u) + 1px);
   opacity: 0;
   transition: opacity .45s ease;
   pointer-events: none;
 }
 .bp-slide::before { background: linear-gradient(to right, #fff, rgba(255,255,255,.8) 35%, rgba(255,255,255,.4)); }
 .bp-slide::after  { background: linear-gradient(to left, #fff, rgba(255,255,255,.8) 35%, rgba(255,255,255,.4)); }
-.bp-slide[data-side="-"]:is([data-pos="-2"], [data-pos="out"])::before,
-.bp-slide[data-side="+"]:is([data-pos="+2"], [data-pos="out"])::after { opacity: 1; }
+.bp-slide[data-side="-"][data-edge]::before,
+.bp-slide[data-side="+"][data-edge]::after { opacity: 1; }
 
 /* ‹ › arrows sit on the outer posts, near their outer edge */
 .bp-arrow {
@@ -255,9 +266,9 @@ html.scroll-page { scroll-behavior: smooth; }
   display: flex;
   align-items: center;
   justify-content: center;
-  width: calc(0.5 * var(--bp-u));
-  height: calc(0.7 * var(--bp-u));
-  margin-top: calc(-0.35 * var(--bp-u));
+  width: calc(0.5 * var(--bp-a));
+  height: calc(0.7 * var(--bp-a));
+  margin-top: calc(-0.35 * var(--bp-a));
   padding: 0;
   border: 0;
   background: none;
@@ -265,12 +276,12 @@ html.scroll-page { scroll-behavior: smooth; }
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
-.bp-prev { left: calc(var(--bp-arrow-x, 0.4 * var(--bp-u)) - 0.25 * var(--bp-u)); }
-.bp-next { right: calc(var(--bp-arrow-x, 0.4 * var(--bp-u)) - 0.25 * var(--bp-u)); }
+.bp-prev { left: calc(var(--bp-arrow-x, 0.4 * var(--bp-a)) - 0.25 * var(--bp-a)); }
+.bp-next { right: calc(var(--bp-arrow-x, 0.4 * var(--bp-a)) - 0.25 * var(--bp-a)); }
 .bp-next svg { transform: scaleX(-1); }
 .bp-arrow svg {
-  width: calc(0.16 * var(--bp-u));
-  height: calc(0.28 * var(--bp-u));
+  width: calc(0.16 * var(--bp-a));
+  height: calc(0.28 * var(--bp-a));
   fill: none;
   stroke: currentColor;
   stroke-width: 2.6;
@@ -284,7 +295,7 @@ html.scroll-page { scroll-behavior: smooth; }
 
 /* Caption of the middle post: 2 lines, as wide as the post */
 .bp-caption {
-  width: calc(1.53 * var(--bp-u));
+  width: calc(var(--bp-w) * var(--bp-u));
   max-width: 100%;
   min-height: calc(48 * var(--s));
   margin: calc(16 * var(--s)) auto 0;
@@ -300,6 +311,52 @@ html.scroll-page { scroll-behavior: smooth; }
 }
 .bp-caption.changing { opacity: 0; }
 
+/* ---------- Inspirational Stories (Figma 2537:88, 2548:76, 2548:80) ----------
+   Same carousel, 3 posts in view: the middle one 530×298 (16:9), the sides
+   313×175 and 25 apart, running from the logo to the avatar. --bp-u is one
+   side-post width: the row is 3.853 of them wide (2 × 1 + 1.693 + 2 gaps of
+   0.08), the middle post 1.693 wide and 0.952 tall. The side posts are
+   covered by a white veil, solid at the screen edge (Figma: white → 25%). */
+.is-carousel {
+  --bp-inset: 0px;
+  /* padding 32 + title 81 + gap 36 + caption 37 + 64 + 21 + 24 + gap 40 + See All 49 + padding 32 */
+  --bp-chrome: calc(416 * var(--s));
+  --bp-row: 3.853;
+  --bp-tall: 0.952;
+  --bp-w: 1.693;
+  --bp-r: 0.0639; /* 20px on the 530 middle post (20 / 313) */
+  --bp-a-k: 0.55;
+  --bp-phone: 2.4;
+}
+.is-carousel .bp-slide::before { background: linear-gradient(to right, #fff, rgba(255,255,255,.25)); }
+.is-carousel .bp-slide::after  { background: linear-gradient(to left, #fff, rgba(255,255,255,.25)); }
+/* Middle post: title 24/32 SemiBold (2 lines), then author 20/24 */
+.is-caption {
+  display: block;
+  min-height: 0;
+  margin-top: calc(37 * var(--s));
+  font-weight: 400;
+  overflow: visible;
+}
+.is-title {
+  min-height: calc(64 * var(--s));
+  font-size: max(calc(24 * var(--s)), 15px);
+  font-weight: 600;
+  line-height: calc(32 * var(--s));
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.is-author {
+  margin-top: calc(21 * var(--s));
+  font-size: max(calc(20 * var(--s)), 13px);
+  line-height: calc(24 * var(--s));
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .bp-slide, .bp-caption { transition: none; }
 }
@@ -314,12 +371,12 @@ html.scroll-page { scroll-behavior: smooth; }
   .article-thumb { max-height: none; }
   /* Phones: only the newest article (sorted first by learning.js) */
   .article-card:not(:first-child) { display: none; }
-  .bp-carousel > * { --bp-u: 100cqw / 4.3; }
+  .bp-carousel > * { --bp-u: 100cqw / var(--bp-phone); }
   .bp-caption { width: 100%; }
   /* Arrows: smaller, near the screen edges, over side posts that fade out
      towards the edge (the outer pair is off-screen) */
   .bp-stage { margin: 0 calc(-1 * var(--hdr-pad-x)); } /* full screen width, so arrows can sit near the edges */
-  .bp-arrow { width: 32px; margin-left: 0; }
+  .bp-arrow { width: 32px; height: 56px; margin-top: -28px; margin-left: 0; }
   .bp-prev { left: calc(var(--hdr-pad-x) + var(--bp-arrow-x, 16px) - 16px); } /* under the "B" */
   .bp-next { right: calc(var(--hdr-pad-x) + var(--bp-arrow-x, 16px) - 16px); }
   .bp-arrow svg { width: 9px; height: 16px; stroke-width: 2.4; }
@@ -330,6 +387,10 @@ html.scroll-page { scroll-behavior: smooth; }
   .bp-slide[data-pos="+1"]::after { opacity: 1; }
   .bp-slide[data-pos="-2"], .bp-slide[data-pos="+2"] { opacity: 0; pointer-events: none; }
   /* See All: small phone button (34px tall, 13px text) */
+  /* Inspirational Stories: caption sized for phones */
+  .is-caption { margin-top: 16px; }
+  .is-title { min-height: 48px; font-size: 16px; line-height: 24px; }
+  .is-author { margin-top: 6px; font-size: 13px; line-height: 18px; }
   .see-all { height: 34px; margin-top: 24px; padding: 0 12px 0 16px; gap: 6px; border-radius: 17px; font-size: 13px; line-height: 18px; }
   .see-all img { width: 14px; height: 14px; }
 }

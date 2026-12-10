@@ -26,6 +26,7 @@
     <div class="mc-tabs" role="tablist" aria-label="Bagian konten">
       <button class="mc-tab" role="tab" type="button" id="tab-article" aria-controls="panel-article" data-tab="article">Article</button>
       <button class="mc-tab" role="tab" type="button" id="tab-best-practice" aria-controls="panel-best-practice" data-tab="best-practice">Best Practice</button>
+      <button class="mc-tab" role="tab" type="button" id="tab-inspirational" aria-controls="panel-inspirational" data-tab="inspirational">Inspirational Stories</button>
     </div>
 
     <!-- Article: picture (420:262, filled), date, title, summary -->
@@ -107,6 +108,49 @@
         </div>
         <ul class="mc-list"></ul>
         <p class="mc-empty">Belum ada best practice yang di-upload.</p>
+      </div>
+    </section>
+
+    <!-- Inspirational Stories: picture (16:9 frame, shown whole on white), date, title, author -->
+    <section class="mc-panel" id="panel-inspirational" role="tabpanel" aria-labelledby="tab-inspirational" data-kind="inspirational" hidden>
+      <form class="mc-form" novalidate>
+        <h2 class="mc-form-title">Upload Inspirational Story</h2>
+        <label class="mc-drop mc-drop--is">
+          <input type="file" name="image" accept="image/*" />
+          <span class="mc-drop-hint">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" /></svg>
+            <strong>Pilih gambar</strong>
+            <span>atau tarik ke sini · bentuk apa saja</span>
+          </span>
+          <img class="mc-drop-preview" alt="" hidden />
+        </label>
+        <div class="mc-row">
+          <label class="mc-field mc-field--date">
+            <span>Tanggal</span>
+            <input type="date" name="date" required />
+          </label>
+        </div>
+        <label class="mc-field">
+          <span>Judul</span>
+          <input type="text" name="title" maxlength="140" placeholder="Judul cerita (tampil 2 baris)" required />
+        </label>
+        <label class="mc-field">
+          <span>Penulis</span>
+          <input type="text" name="author" maxlength="80" placeholder="Nama - Unit, contoh: Muhammad Ja’far Ashshidiqi - JKTTHB" required />
+        </label>
+        <div class="mc-actions">
+          <p class="mc-msg" aria-live="polite"></p>
+          <button class="mc-submit" type="submit">Upload</button>
+        </div>
+      </form>
+
+      <div class="mc-uploads">
+        <div class="mc-uploads-head">
+          <h2 class="mc-form-title">Sudah di-upload <span class="mc-count"></span></h2>
+          <a class="mc-view" href="learning.html">Lihat di NEX Learning</a>
+        </div>
+        <ul class="mc-list"></ul>
+        <p class="mc-empty">Belum ada inspirational story yang di-upload.</p>
       </div>
     </section>
   </main>

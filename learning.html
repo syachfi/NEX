@@ -13,8 +13,8 @@
 </head>
 <body>
   <!-- Figma: NEW NEX KM › Home › "Page - Nex Learning" (node 2453:127), 1440 wide.
-       Built so far: hero + Article. Best Practice, Inspirational Stories and
-       Retirement Stories follow later.
+       Built so far: hero, Article, Best Practice and Inspirational Stories.
+       Retirement Stories follows later.
        Every <section data-nav-section="…"> is listed in the header's dropdown
        under "NEX Learning" and scrolled to when picked. -->
 
@@ -72,7 +72,7 @@
     <section class="lp-section" id="best-practice" data-nav-section="Best Practice">
       <h2 class="lp-section-title">Best Practice</h2>
 
-      <div class="bp-carousel" data-carousel aria-roledescription="carousel" aria-label="Best Practice">
+      <div class="bp-carousel" data-carousel="best-practice" aria-roledescription="carousel" aria-label="Best Practice">
         <div class="bp-stage">
           <article class="bp-slide" data-date="2026-12-04" data-caption="Best Practice 1 · Lorem ipsum dolor sit amet, consectetur adipiscing"><div class="bp-thumb"></div></article>
           <article class="bp-slide" data-date="2026-12-03" data-caption="Best Practice 2 · Lorem ipsum dolor sit amet, consectetur adipiscing"><div class="bp-thumb"></div></article>
@@ -96,6 +96,46 @@
       </div>
 
       <a class="see-all" href="under-construction.html?page=learning">
+        <span>See All</span>
+        <img src="assets/icon-arrow-right.png" alt="" />
+      </a>
+    </section>
+    <!-- Inspirational Stories (Figma 2555:88 … 2537:84): same carousel as Best
+         Practice, with 3 posts in view: the middle one 530×298 (16:9), the two
+         side posts 313×175, faded towards the edge. Below the middle post: its
+         title (data-title) and author (data-author). 10 slots, newest first;
+         every frame is 16:9 and an uploaded picture of any shape is shown
+         whole inside it, on white. -->
+    <section class="lp-section" id="inspirational-stories" data-nav-section="Inspirational Stories">
+      <h2 class="lp-section-title" data-node-id="2555:88">Inspirational Stories</h2>
+
+      <div class="bp-carousel is-carousel" data-carousel="inspirational" aria-roledescription="carousel" aria-label="Inspirational Stories">
+        <div class="bp-stage">
+          <article class="bp-slide" data-date="2026-12-04" data-title="Inspirational Story 1 - Aircraft Maintenance Planner Heroes - Hajj Project 2025 Report" data-author="Muhammad Ja’far Ashshidiqi - JKTTHB"><div class="bp-thumb"></div></article>
+          <article class="bp-slide" data-date="2026-12-03" data-title="Inspirational Story 2 - Aircraft Maintenance Planner Heroes - Hajj Project 2025 Report" data-author="Muhammad Ja’far Ashshidiqi - JKTTHB"><div class="bp-thumb"></div></article>
+          <article class="bp-slide" data-date="2026-12-02" data-title="Inspirational Story 3 - Aircraft Maintenance Planner Heroes - Hajj Project 2025 Report" data-author="Muhammad Ja’far Ashshidiqi - JKTTHB"><div class="bp-thumb"></div></article>
+          <article class="bp-slide" data-date="2026-12-01" data-title="Inspirational Story 4 - Aircraft Maintenance Planner Heroes - Hajj Project 2025 Report" data-author="Muhammad Ja’far Ashshidiqi - JKTTHB"><div class="bp-thumb"></div></article>
+          <article class="bp-slide" data-date="2026-11-30" data-title="Inspirational Story 5 - Aircraft Maintenance Planner Heroes - Hajj Project 2025 Report" data-author="Muhammad Ja’far Ashshidiqi - JKTTHB"><div class="bp-thumb"></div></article>
+          <article class="bp-slide" data-date="2026-11-29" data-title="Inspirational Story 6 - Aircraft Maintenance Planner Heroes - Hajj Project 2025 Report" data-author="Muhammad Ja’far Ashshidiqi - JKTTHB"><div class="bp-thumb"></div></article>
+          <article class="bp-slide" data-date="2026-11-28" data-title="Inspirational Story 7 - Aircraft Maintenance Planner Heroes - Hajj Project 2025 Report" data-author="Muhammad Ja’far Ashshidiqi - JKTTHB"><div class="bp-thumb"></div></article>
+          <article class="bp-slide" data-date="2026-11-27" data-title="Inspirational Story 8 - Aircraft Maintenance Planner Heroes - Hajj Project 2025 Report" data-author="Muhammad Ja’far Ashshidiqi - JKTTHB"><div class="bp-thumb"></div></article>
+          <article class="bp-slide" data-date="2026-11-26" data-title="Inspirational Story 9 - Aircraft Maintenance Planner Heroes - Hajj Project 2025 Report" data-author="Muhammad Ja’far Ashshidiqi - JKTTHB"><div class="bp-thumb"></div></article>
+          <article class="bp-slide" data-date="2026-11-25" data-title="Inspirational Story 10 - Aircraft Maintenance Planner Heroes - Hajj Project 2025 Report" data-author="Muhammad Ja’far Ashshidiqi - JKTTHB"><div class="bp-thumb"></div></article>
+
+          <button class="bp-arrow bp-prev" type="button" aria-label="Sebelumnya">
+            <svg viewBox="0 0 14 24" aria-hidden="true"><path d="M12 2 2 12l10 10" /></svg>
+          </button>
+          <button class="bp-arrow bp-next" type="button" aria-label="Berikutnya">
+            <svg viewBox="0 0 14 24" aria-hidden="true"><path d="M12 2 2 12l10 10" /></svg>
+          </button>
+        </div>
+        <div class="bp-caption is-caption" aria-live="polite">
+          <p class="is-title" data-field="title" data-node-id="2537:78"></p>
+          <p class="is-author" data-field="author" data-node-id="2537:80"></p>
+        </div>
+      </div>
+
+      <a class="see-all" href="under-construction.html?page=learning" data-node-id="2537:82">
         <span>See All</span>
         <img src="assets/icon-arrow-right.png" alt="" />
       </a>

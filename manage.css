@@ -83,6 +83,7 @@ html.scroll-page body {
 }
 .mc-drop--article { aspect-ratio: 420 / 262; }
 .mc-drop--bp { aspect-ratio: 3 / 4; width: min(100%, 260px); }
+.mc-drop--is { aspect-ratio: 16 / 9; }
 .mc-drop:hover,
 .mc-drop.dragging,
 .mc-drop:focus-within { border-color: var(--nex-blue); background: #e8f1f6; }
@@ -119,7 +120,8 @@ html.scroll-page body {
 /* Same as on NEX Learning: Article fills its frame, Best Practice is shown
    whole on white */
 .mc-drop--article .mc-drop-preview { object-fit: cover; }
-.mc-drop--bp .mc-drop-preview { object-fit: contain; background: #fff; }
+.mc-drop--bp .mc-drop-preview,
+.mc-drop--is .mc-drop-preview { object-fit: contain; background: #fff; }
 .mc-drop.has-image { border-style: solid; }
 .mc-drop.has-image .mc-drop-hint { visibility: hidden; }
 
@@ -172,9 +174,11 @@ html.scroll-page body {
 .mc-item-thumb { flex: none; border-radius: 8px; overflow: hidden; background: #fff; }
 .mc-item-thumb--article { width: 112px; aspect-ratio: 420 / 262; }
 .mc-item-thumb--bp { width: 60px; aspect-ratio: 3 / 4; border: 1px solid var(--line); }
+.mc-item-thumb--is { width: 112px; aspect-ratio: 16 / 9; border: 1px solid var(--line); }
 .mc-item-thumb img { display: block; width: 100%; height: 100%; }
 .mc-item-thumb--article img { object-fit: cover; }
-.mc-item-thumb--bp img { object-fit: contain; }
+.mc-item-thumb--bp img,
+.mc-item-thumb--is img { object-fit: contain; }
 .mc-item-body { flex: 1; min-width: 0; }
 .mc-item-date { font-size: 12px; opacity: .7; }
 .mc-item-title {
@@ -220,11 +224,13 @@ html.scroll-page body {
 @media (max-width: 900px) {
   .mc { padding-top: calc(var(--hdr-h) + 28px); padding-bottom: 48px; }
   .mc-title { font-size: 30px; }
-  .mc-tabs { gap: 24px; margin-top: 20px; }
+  .mc-tabs { gap: 24px; margin-top: 20px; overflow-x: auto; scrollbar-width: none; }
+  .mc-tab { flex: none; white-space: nowrap; }
   .mc-tab { font-size: 15px; }
   .mc-panel { grid-template-columns: 1fr; gap: 40px; margin-top: 24px; }
   .mc-drop--bp { width: min(100%, 240px); }
   .mc-field--date { width: 100%; }
   .mc-item-thumb--article { width: 84px; }
   .mc-item-thumb--bp { width: 48px; }
+  .mc-item-thumb--is { width: 84px; }
 }
