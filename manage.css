@@ -142,6 +142,18 @@ html.scroll-page body {
 .mc-field input:focus,
 .mc-field textarea:focus { outline: none; border-color: var(--nex-blue); box-shadow: 0 0 0 3px rgba(0, 98, 152, .12); }
 
+/* Upload progress: label and "45% · 120 MB dari 270 MB" above a green bar */
+.mc-progress { display: flex; flex-direction: column; gap: 6px; }
+.mc-progress[hidden] { display: none; }
+.mc-progress-top { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; font-weight: 600; }
+.mc-progress-pct { font-variant-numeric: tabular-nums; opacity: .8; }
+.mc-progress-track { height: 8px; border-radius: 4px; background: #e3edf3; overflow: hidden; }
+.mc-progress-fill { width: 0; height: 100%; border-radius: inherit; background: var(--green); transition: width .25s ease; }
+.mc-progress.done .mc-progress-label { color: #4c8a00; }
+/* While uploading the form can't be changed */
+.mc-form.busy .mc-drop,
+.mc-form.busy .mc-field { opacity: .6; pointer-events: none; }
+
 .mc-actions { display: flex; align-items: center; justify-content: flex-end; gap: 16px; }
 .mc-msg { margin-right: auto; font-size: 13px; color: #4c8a00; }
 .mc-msg.bad { color: #c0392b; }

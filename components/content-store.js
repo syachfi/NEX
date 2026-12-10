@@ -16,7 +16,8 @@
  * to this browser's IndexedDB (kept by post id), the post keeps a still frame
  * (image) and the length in seconds (duration).
  *   NEXContent.readVideo(file)        → Promise<{ image, duration }>
- *   NEXContent.putVideo(id, file)     → Promise
+ *   NEXContent.putVideo(id, file, onProgress(saved, total)) → Promise
+ *     (saved in 8 MB pieces, so progress is real)
  *   NEXContent.getVideo(id)           → Promise<Blob | undefined>
  *   NEXContent.formatDuration(83)     → "1:23"
  */
@@ -73,9 +74,34 @@
       t.oncomplete = () => resolve(req && req.result);
       t.onerror = t.onabort = () => reject(t.error);
     }));
-  const putVideo = (id, file) => tx("readwrite", (st) => st.put(file, id));
-  const getVideo = (id) => tx("readonly", (st) => st.get(id));
-  const deleteVideo = (id) => tx("readwrite", (st) => st.delete(id));
+  // A video is kept as pieces "<id>:0", "<id>:1", … plus "<id>" →
+  // { pieces, type }; each piece is its own save, so onProgress reports
+  // what is really stored.
+  const PIECE = 8 * 1024 * 1024;
+  const putVideo = async (id, file, onProgress) => {
+    const pieces = Math.max(1, Math.ceil(file.size / PIECE));
+    for (let i = 0; i < pieces; i++) {
+      const part = file.slice(i * PIECE, Math.min(file.size, (i + 1) * PIECE));
+      await tx("readwrite", (st) => st.put(part, id + ":" + i));
+      if (onProgress) onProgress(Math.min(file.size, (i + 1) * PIECE), file.size);
+    }
+    await tx("readwrite", (st) => st.put({ pieces, type: file.type }, id));
+  };
+  const getVideo = async (id) => {
+    const meta = await tx("readonly", (st) => st.get(id));
+    if (!meta || meta instanceof Blob) return meta; // older uploads: one Blob
+    const parts = await tx("readonly", (st) => st.getAll(IDBKeyRange.bound(id + ":", id + ":￿")));
+    if (parts.length !== meta.pieces) return undefined; // not completely saved
+    // keys sort as text (":10" before ":2"): put the pieces back in order
+    const keys = await tx("readonly", (st) => st.getAllKeys(IDBKeyRange.bound(id + ":", id + ":￿")));
+    const ordered = keys.map((k, i) => [Number(k.slice(id.length + 1)), parts[i]]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
+    return new Blob(ordered, { type: meta.type });
+  };
+  const deleteVideo = (id) =>
+    tx("readwrite", (st) => {
+      st.delete(IDBKeyRange.bound(id + ":", id + ":￿"));
+      return st.delete(id);
+    });
 
   // Video → a still frame (JPEG data URL, at most 1280px wide, from 1s in or
   // a tenth of the way for short clips) and its length in seconds.

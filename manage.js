@@ -3,6 +3,11 @@
    Storage: components/content-store.js. */
 (() => {
   const store = window.NEXContent;
+  const el = (tag, cls) => {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    return e;
+  };
   const tabs = [...document.querySelectorAll(".mc-tab")];
   const panels = [...document.querySelectorAll(".mc-panel")];
 
@@ -62,6 +67,26 @@
     let video = null;    // video file (Inspirational Stories)
     let duration = 0;
     const MAX_MB = 300;
+
+    // Progress while uploading: a bar and "45% · 120 MB dari 270 MB"
+    const prog = el("div", "mc-progress");
+    prog.hidden = true;
+    prog.setAttribute("role", "progressbar");
+    prog.setAttribute("aria-valuemin", "0");
+    prog.setAttribute("aria-valuemax", "100");
+    prog.innerHTML = '<div class="mc-progress-top"><span class="mc-progress-label"></span><span class="mc-progress-pct"></span></div><div class="mc-progress-track"><div class="mc-progress-fill"></div></div>';
+    form.querySelector(".mc-actions").before(prog);
+    const mb = (b) => (!b ? "0" : b / 1048576 >= 10 ? Math.round(b / 1048576) : (b / 1048576).toFixed(1)) + " MB";
+    const progress = (label, done, total) => {
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      prog.hidden = false;
+      prog.querySelector(".mc-progress-label").textContent = label;
+      prog.querySelector(".mc-progress-pct").textContent = pct + "%" + (total > 1048576 ? ` · ${mb(done)} dari ${mb(total)}` : "");
+      prog.querySelector(".mc-progress-fill").style.width = pct + "%";
+      prog.setAttribute("aria-valuenow", String(pct));
+      prog.classList.toggle("done", pct >= 100);
+    };
+    const hideProgress = (later) => setTimeout(() => { prog.hidden = true; }, later ? 2500 : 0);
 
     form.elements.date.value = today();
 
@@ -124,20 +149,30 @@
       const missing = Object.entries(text).find(([, v]) => !v);
       if (missing) return say(conf.missing, true);
       submit.disabled = true;
+      form.classList.add("busy");
+      say("");
       let post = null;
       try {
-        post = store.add(kind, { date: form.elements.date.value, image, ...text, ...(conf.video ? { duration, video: true } : {}) });
         if (conf.video) {
-          say("Menyimpan video…");
-          await store.putVideo(post.id, video);
+          const size = video.size;
+          progress("Mengunggah video…", 0, size);
+          post = store.add(kind, { date: form.elements.date.value, image, ...text, duration, video: true });
+          await store.putVideo(post.id, video, (done) => progress("Mengunggah video…", done, size));
+        } else {
+          progress("Mengunggah gambar…", 0, 1);
+          post = store.add(kind, { date: form.elements.date.value, image, ...text });
         }
+        progress("Selesai", 1, 1);
         reset();
         render();
         say("Ter-upload. Sudah tampil di NEX Learning.");
+        hideProgress(true);
       } catch (err) {
         if (post) store.remove(kind, post.id);
+        hideProgress();
         say("Penyimpanan browser penuh. Hapus beberapa post lalu coba lagi.", true);
       }
+      form.classList.remove("busy");
       submit.disabled = false;
     });
 
