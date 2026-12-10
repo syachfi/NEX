@@ -204,6 +204,7 @@ html.scroll-page body {
 
 .mc-field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; }
 .mc-field--date { width: 200px; }
+.mc-field-help { font-size: 12px; font-weight: 400; line-height: 1.5; opacity: .7; }
 .mc-field input,
 .mc-field textarea {
   width: 100%;

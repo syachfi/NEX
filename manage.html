@@ -29,7 +29,8 @@
       <button class="mc-tab" role="tab" type="button" id="tab-inspirational" aria-controls="panel-inspirational" data-tab="inspirational">Inspirational Stories</button>
     </div>
 
-    <!-- Article: picture (420:262, filled), date, title, summary -->
+    <!-- Article: picture (420:262, filled), date, title and the full text
+         (no length limit; the cards show its first 3 lines, then "…") -->
     <section class="mc-panel" id="panel-article" role="tabpanel" aria-labelledby="tab-article" data-kind="article">
       <form class="mc-form" novalidate>
         <h2 class="mc-form-title">Upload Article</h2>
@@ -53,8 +54,9 @@
           <input type="text" name="title" maxlength="140" placeholder="Judul article" required />
         </label>
         <label class="mc-field">
-          <span>Ringkasan</span>
-          <textarea name="summary" rows="4" maxlength="400" placeholder="Ringkasan singkat (tampil 3 baris di kartu)" required></textarea>
+          <span>Isi artikel</span>
+          <textarea name="body" rows="12" placeholder="Tulis isi lengkap artikel. Untuk paragraf baru, beri satu baris kosong." required></textarea>
+          <small class="mc-field-help">Tidak ada batas panjang. Di kartu hanya 3 baris pertama yang tampil, sisanya diganti “…”; isi lengkapnya terbuka saat kartu diklik.</small>
         </label>
         <div class="mc-actions">
           <p class="mc-msg" aria-live="polite"></p>

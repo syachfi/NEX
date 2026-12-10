@@ -1,28 +1,14 @@
 /* Article list (article.html): every article, newest first, 9 a page
-   (3 rows of 3). The search filters on title and summary as you type; the
+   (3 rows of 3). The search filters on title and text as you type; the
    sort turns the order round; the page numbers below go through the pages
    (the page is kept in the address as ?page=N). A card opens the article
-   (not built yet: Under Construction for now). */
+   in full (article-view.html). The card shows the start of the article's
+   text, cut at 3 lines with "…" (the title at 2). */
 (() => {
   const PER_PAGE = 9;
   const store = window.NEXContent;
-  const LOREM = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi vitae pharetra nisl. Proin condimentum, est eu placerat tempor, lorem nisi bibendum turpis, aliquam laoreet sapien massa ut odio. Duis congue lacinia libero, id congue dolor efficitur quis.";
-
-  // Sample posts: 14 articles, one a day back from 4 December 2026. The
-  // first three are the ones on NEX Learning.
-  const samples = Array.from({ length: 14 }, (_, i) => {
-    const d = new Date(Date.UTC(2026, 11, 4 - i));
-    return {
-      date: d.toISOString().slice(0, 10),
-      title: `Article ${i + 1} · Lorem ipsum dolor sit amet, consectetur adipiscing elit`,
-      summary: LOREM,
-      image: "",
-    };
-  });
-  // Uploads (Manage Content, this browser) come first on the same date.
-  const all = [...(store ? store.list("article") : []).map((p) => ({ ...p, up: 1 })), ...samples]
-    .map((p, i) => ({ ...p, i }))
-    .sort((a, b) => (a.date !== b.date ? (a.date < b.date ? 1 : -1) : (b.up || 0) - (a.up || 0) || a.i - b.i));
+  const A = window.NEXArticles; // samples + uploads (components/articles.js)
+  const all = A.all();
 
   const grid = document.querySelector(".ap-grid");
   const pages = document.querySelector(".ap-pages");
@@ -43,7 +29,7 @@
   };
   const card = (p, k) => {
     const a = el("a", "ap-card");
-    a.href = "under-construction.html?page=learning";
+    a.href = A.href(p.id);
     a.style.setProperty("--i", k);
     const thumb = el("div", "ap-thumb");
     if (p.image) {
@@ -55,7 +41,7 @@
     }
     const date = el("time", "ap-date", fmt(p.date));
     date.dateTime = p.date;
-    a.append(thumb, date, el("h2", "ap-card-title", p.title), el("p", "ap-desc", p.summary));
+    a.append(thumb, date, el("h2", "ap-card-title", p.title), el("p", "ap-desc", A.excerpt(p)));
     return a;
   };
 
@@ -80,7 +66,7 @@
 
   function show(to, scroll) {
     const q = search.value.trim().toLowerCase();
-    let list = q ? all.filter((p) => (p.title + " " + p.summary).toLowerCase().includes(q)) : all.slice();
+    let list = q ? all.filter((p) => (p.title + " " + p.body).toLowerCase().includes(q)) : all.slice();
     if (sort.value === "old") list.reverse();
     const last = Math.max(1, Math.ceil(list.length / PER_PAGE));
     page = Math.min(Math.max(1, to), last);

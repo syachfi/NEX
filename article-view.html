@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-page">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEX – Article</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="components/header.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="article-view.css" />
+</head>
+<body>
+  <!-- One article in full: article-view.html?id=<article id>. Opened from an
+       Article card on NEX Learning or on the Article list. No Figma design
+       yet. The text is the writer's full text (components/articles.js):
+       paragraphs where the writer left an empty line. -->
+  <nex-header active="learning" sticky></nex-header>
+
+  <main class="av">
+    <nav class="av-crumbs" aria-label="Lokasi">
+      <a href="learning.html">NEX Learning</a>
+      <span aria-hidden="true">›</span>
+      <a href="article.html">Article</a>
+      <span aria-hidden="true">›</span>
+      <span class="av-crumb-now" aria-current="page"></span>
+    </nav>
+
+    <article class="av-article" hidden>
+      <time class="av-date"></time>
+      <h1 class="av-title"></h1>
+      <div class="av-cover"></div>
+      <div class="av-body"></div>
+    </article>
+
+    <div class="av-missing" hidden>
+      <h1 class="av-title">Article tidak ditemukan</h1>
+      <p>Mungkin sudah dihapus, atau di-upload di browser lain.</p>
+      <a class="av-button" href="article.html">Lihat semua article</a>
+    </div>
+
+    <nav class="av-more" aria-label="Article lain" hidden>
+      <a class="av-near av-newer" hidden><small>‹ Lebih baru</small><span></span></a>
+      <a class="av-near av-older" hidden><small>Lebih lama ›</small><span></span></a>
+    </nav>
+    <p class="av-all-wrap" hidden><a class="av-button" href="article.html">Lihat semua article</a></p>
+  </main>
+
+  <script src="components/header.js"></script>
+  <script src="components/content-store.js"></script>
+  <script src="components/articles.js"></script>
+  <script src="article-view.js"></script>
+</body>
+</html>

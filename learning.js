@@ -43,23 +43,26 @@
       .sort((a, b) => (b.d > a.d ? 1 : b.d < a.d ? -1 : a.u - b.u || a.i - b.i))
       .map((o) => o.x);
 
-  // Article: newest post first (data-date, YYYY-MM-DD), three at most.
-  // Phones show only the first one (learning.css); desktop shows all three.
+  // Article: the newest three (samples + uploads, components/articles.js),
+  // each a link to the full article. The card shows the start of its text,
+  // cut at 3 lines with "…" and the title at 2 (learning.css). Phones show
+  // only the first one; desktop shows all three.
+  const A = window.NEXArticles;
   document.querySelectorAll(".article-grid").forEach((grid) => {
-    uploads("article").forEach((p) => {
-      const card = el("article", "article-card");
-      card.dataset.date = p.date;
-      card.dataset.uploaded = "true";
+    if (!A) return; // keeps the sample cards in the page
+    grid.replaceChildren(...A.all().slice(0, 3).map((p) => {
+      const card = el("a", "article-card");
+      card.href = A.href(p.id);
+      const thumb = el("div", "article-thumb");
+      if (p.image) picture(thumb, p.image, "");
       card.append(
-        picture(el("div", "article-thumb"), p.image, p.title),
-        el("p", "article-date", store.formatDate(p.date)),
+        thumb,
+        el("p", "article-date", store ? store.formatDate(p.date) : p.date),
         el("h3", "article-title", p.title),
-        el("p", "article-desc", p.summary)
+        el("p", "article-desc", A.excerpt(p))
       );
-      grid.appendChild(card);
-    });
-    newestFirst([...grid.querySelectorAll(".article-card")])
-      .forEach((c, i) => (i < 3 ? grid.appendChild(c) : c.remove()));
+      return card;
+    }));
   });
 
   document.querySelectorAll("[data-carousel]").forEach((root) => {

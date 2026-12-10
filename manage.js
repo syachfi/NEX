@@ -45,7 +45,7 @@
   // in the list, the list picture's shape, the "fill in" message, and
   // whether it takes a video (Inspirational Stories) instead of a picture.
   const KINDS = {
-    article:       { fields: ["title", "summary"], main: "title", sub: "summary", thumb: "article", missing: "Isi judul dan ringkasannya." },
+    article:       { fields: ["title", "body"],    main: "title", sub: "body",    thumb: "article", missing: "Isi judul dan isi artikelnya." },
     bestPractice:  { fields: ["caption"],          main: "caption",                thumb: "bp",      missing: "Isi caption-nya." },
     inspirational: { fields: ["title", "author"],  main: "title", sub: "author",  thumb: "is",      missing: "Isi judul dan nama penulisnya.", video: true },
   };
@@ -277,7 +277,7 @@
         if (conf.sub) {
           const sub = document.createElement("p");
           sub.className = "mc-item-desc";
-          sub.textContent = p[conf.sub];
+          sub.textContent = (p[conf.sub] || p.summary || "").replace(/\s+/g, " "); // older articles kept a "summary"
           body.appendChild(sub);
         }
         const del = document.createElement("button");

@@ -115,6 +115,9 @@ html.scroll-page { scroll-behavior: smooth; }
 /* Date, title and summary are sized from the card's width (Figma 420 wide,
    text 1.075× larger: 14% under the earlier 1.25×), so the text always matches the size of its picture */
 .article-card {
+  display: block; /* a link to the full article */
+  color: inherit;
+  text-decoration: none;
   container-type: inline-size;
   --c: calc(100cqw / 420);
   --t: calc(100cqw / 420 * 1.075);
@@ -457,6 +460,7 @@ html.scroll-page { scroll-behavior: smooth; }
   .article-card:hover .article-thumb:not(:has(img)) { filter: brightness(.96); }
   .article-card:hover .article-title { text-decoration-color: currentColor; }
 }
+.article-card:focus-visible { outline: 2px solid var(--nex-blue); outline-offset: 8px; border-radius: 12px; }
 
 /* ---------- Dots under the caption: one per post. The current one is a
    pill whose blue bar fills up while it waits for the next post (--auto-ms,

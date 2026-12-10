@@ -15,7 +15,8 @@
   <!-- Article list: "See All" of the Article section on NEX Learning. No Figma
        design yet; built in the same style as NEX Learning (same cards).
        9 posts a page (3 rows of 3), newest first, with a search, a sort and
-       page numbers (?page=N). Sample posts are in article.js; posts uploaded
+       page numbers (?page=N). A card opens the article (article-view.html).
+       Sample posts are in components/articles.js; posts uploaded
        on Manage Content join them (this browser only). -->
   <nex-header active="learning" sticky></nex-header>
 
@@ -33,7 +34,7 @@
     <div class="ap-tools">
       <label class="ap-search">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
-        <input type="search" placeholder="Cari judul atau ringkasan…" aria-label="Cari artikel" />
+        <input type="search" placeholder="Cari judul atau isi artikel…" aria-label="Cari artikel" />
       </label>
       <label class="ap-sort">
         <span>Urutkan</span>
@@ -57,6 +58,7 @@
 
   <script src="components/header.js"></script>
   <script src="components/content-store.js"></script>
+  <script src="components/articles.js"></script>
   <script src="article.js"></script>
 </body>
 </html>
