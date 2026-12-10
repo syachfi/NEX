@@ -49,9 +49,9 @@ html.scroll-page body {
   overflow-wrap: anywhere;
 }
 /* Picture: the same shape as on the cards (420:262, nothing cut off
-   compared with the card), at most 840 wide, centred in the column. */
+   compared with the card), at most 720 wide, centred in the column. */
 .av-cover {
-  width: min(100%, 840px);
+  width: min(100%, 720px);
   margin: 32px auto 0;
   aspect-ratio: 420 / 262;
   border-radius: 20px;
