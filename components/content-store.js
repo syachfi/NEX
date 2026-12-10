@@ -11,6 +11,14 @@
  *   NEXContent.remove(kind, id)
  *   NEXContent.readImage(file)                   → Promise<data URL>
  *   NEXContent.formatDate("2026-12-04")          → "4 Desember 2026"
+ *
+ * Videos (Inspirational Stories) are too big for localStorage: the file goes
+ * to this browser's IndexedDB (kept by post id), the post keeps a still frame
+ * (image) and the length in seconds (duration).
+ *   NEXContent.readVideo(file)        → Promise<{ image, duration }>
+ *   NEXContent.putVideo(id, file)     → Promise
+ *   NEXContent.getVideo(id)           → Promise<Blob | undefined>
+ *   NEXContent.formatDuration(83)     → "1:23"
  */
 (function () {
   const KEY = "nex-content-v1";
@@ -46,6 +54,61 @@
     const data = load();
     data[kind] = data[kind].filter((p) => p.id !== id);
     save(data);
+    deleteVideo(id).catch(() => {});
+  };
+
+  // ---------- Video files (IndexedDB "nex-media", store "videos") ----------
+  let dbp = null;
+  const db = () =>
+    (dbp = dbp || new Promise((resolve, reject) => {
+      const req = indexedDB.open("nex-media", 1);
+      req.onupgradeneeded = () => req.result.createObjectStore("videos");
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    }));
+  const tx = (mode, fn) =>
+    db().then((d) => new Promise((resolve, reject) => {
+      const t = d.transaction("videos", mode);
+      const req = fn(t.objectStore("videos"));
+      t.oncomplete = () => resolve(req && req.result);
+      t.onerror = t.onabort = () => reject(t.error);
+    }));
+  const putVideo = (id, file) => tx("readwrite", (st) => st.put(file, id));
+  const getVideo = (id) => tx("readonly", (st) => st.get(id));
+  const deleteVideo = (id) => tx("readwrite", (st) => st.delete(id));
+
+  // Video → a still frame (JPEG data URL, at most 1280px wide, from 1s in or
+  // a tenth of the way for short clips) and its length in seconds.
+  const readVideo = (file, max = 1280) =>
+    new Promise((resolve, reject) => {
+      const url = URL.createObjectURL(file);
+      const v = document.createElement("video");
+      const fail = () => { URL.revokeObjectURL(url); reject(new Error("not a video")); };
+      v.muted = true;
+      v.playsInline = true;
+      v.preload = "auto";
+      v.onerror = fail;
+      v.onloadedmetadata = () => {
+        if (!v.videoWidth) return fail();
+        v.currentTime = Math.min(1, (v.duration || 0) / 10);
+      };
+      v.onseeked = () => {
+        const scale = Math.min(1, max / v.videoWidth);
+        const c = document.createElement("canvas");
+        c.width = Math.round(v.videoWidth * scale);
+        c.height = Math.round(v.videoHeight * scale);
+        c.getContext("2d").drawImage(v, 0, 0, c.width, c.height);
+        const duration = Math.round(v.duration || 0);
+        URL.revokeObjectURL(url);
+        resolve({ image: c.toDataURL("image/jpeg", 0.85), duration });
+      };
+      v.src = url;
+    });
+
+  const formatDuration = (sec) => {
+    sec = Math.max(0, Math.round(sec || 0));
+    const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s2 = String(sec % 60).padStart(2, "0");
+    return h ? `${h}:${String(m).padStart(2, "0")}:${s2}` : `${m}:${s2}`;
   };
 
   // Picture → JPEG data URL, long side at most 1600px, on white (for PNGs
@@ -77,5 +140,5 @@
     return y && m && d ? `${d} ${MONTHS[m - 1]} ${y}` : "";
   };
 
-  window.NEXContent = { list, add, remove, readImage, formatDate };
+  window.NEXContent = { list, add, remove, readImage, formatDate, readVideo, putVideo, getVideo, formatDuration };
 })();

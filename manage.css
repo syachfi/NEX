@@ -120,8 +120,9 @@ html.scroll-page body {
 /* Same as on NEX Learning: Article fills its frame, Best Practice is shown
    whole on white */
 .mc-drop--article .mc-drop-preview { object-fit: cover; }
-.mc-drop--bp .mc-drop-preview,
-.mc-drop--is .mc-drop-preview { object-fit: contain; background: #fff; }
+.mc-drop--bp .mc-drop-preview { object-fit: contain; background: #fff; }
+/* Video: its still frame on black, like a video player */
+.mc-drop--is .mc-drop-preview { object-fit: contain; background: #000; }
 .mc-drop.has-image { border-style: solid; }
 .mc-drop.has-image .mc-drop-hint { visibility: hidden; }
 
@@ -174,11 +175,25 @@ html.scroll-page body {
 .mc-item-thumb { flex: none; border-radius: 8px; overflow: hidden; background: #fff; }
 .mc-item-thumb--article { width: 112px; aspect-ratio: 420 / 262; }
 .mc-item-thumb--bp { width: 60px; aspect-ratio: 3 / 4; border: 1px solid var(--line); }
-.mc-item-thumb--is { width: 112px; aspect-ratio: 16 / 9; border: 1px solid var(--line); }
+.mc-item-thumb--is { position: relative; width: 112px; aspect-ratio: 16 / 9; background: #000; }
 .mc-item-thumb img { display: block; width: 100%; height: 100%; }
 .mc-item-thumb--article img { object-fit: cover; }
 .mc-item-thumb--bp img,
 .mc-item-thumb--is img { object-fit: contain; }
+/* Video length, bottom right (list and preview) */
+.mc-item-thumb[data-duration]::after,
+.mc-drop[data-duration]:not([data-duration=""])::after {
+  content: attr(data-duration);
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, .7);
+  font: 600 10px/1.4 var(--font);
+  color: #fff;
+}
+.mc-drop[data-duration]:not([data-duration=""])::after { right: 10px; bottom: 10px; padding: 2px 8px; font-size: 12px; }
 .mc-item-body { flex: 1; min-width: 0; }
 .mc-item-date { font-size: 12px; opacity: .7; }
 .mc-item-title {

@@ -246,6 +246,7 @@ html.scroll-page { scroll-behavior: smooth; }
   content: "";
   position: absolute;
   inset: -1px; /* 1px past the picture so its edge never shows */
+  z-index: 2; /* above the picture and its ▶ (the frame is positioned in Inspirational Stories) */
   border-radius: calc(var(--bp-r) * var(--bp-u) + 1px);
   opacity: 0;
   transition: opacity .45s ease;
@@ -330,6 +331,79 @@ html.scroll-page { scroll-behavior: smooth; }
 }
 .is-carousel .bp-slide::before { background: linear-gradient(to right, #fff, rgba(255,255,255,.25)); }
 .is-carousel .bp-slide::after  { background: linear-gradient(to left, #fff, rgba(255,255,255,.25)); }
+/* Videos: 16:9 frame like a video player; a still frame or the video of
+   any shape is shown whole on black. ▶ in the middle, length bottom right
+   (sizes from the 530 Figma frame). */
+.is-carousel .bp-thumb { position: relative; }
+.is-carousel .bp-thumb:has(img) { background: #000; }
+.is-play {
+  -webkit-appearance: none;
+  appearance: none;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(0.23 * var(--bp-u));  /* 72 of 530 */
+  height: calc(0.23 * var(--bp-u));
+  margin: calc(-0.115 * var(--bp-u)) 0 0 calc(-0.115 * var(--bp-u));
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, .45);
+  color: #fff;
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  transition: transform .2s ease, background .2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.is-play svg { width: 44%; height: 44%; margin-left: 6%; fill: currentColor; }
+.is-play:hover,
+.is-play:focus-visible { transform: scale(1.08); background: var(--nex-blue); outline: none; }
+.bp-slide:not([data-pos="0"]) .is-play { pointer-events: none; }
+.is-duration {
+  position: absolute;
+  right: calc(0.04 * var(--bp-u));
+  bottom: calc(0.04 * var(--bp-u));
+  padding: 0.15em 0.5em;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, .7);
+  font-size: max(calc(0.045 * var(--bp-u)), 11px);
+  font-weight: 600;
+  line-height: 1.4;
+  color: #fff;
+}
+.is-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+}
+.bp-slide.playing .is-play,
+.bp-slide.playing .is-duration { display: none; }
+/* Short note over a post (e.g. a sample without a video) */
+.is-carousel .bp-thumb::after {
+  content: attr(data-note);
+  position: absolute;
+  left: 50%;
+  bottom: calc(0.06 * var(--bp-u));
+  translate: -50% 0;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, .7);
+  font-size: 13px;
+  font-weight: 500;
+  color: #fff;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity .2s ease;
+  pointer-events: none;
+}
+.is-carousel .bp-thumb[data-note]:not([data-note=""])::after { opacity: 1; }
 /* Middle post: title 24/32 SemiBold (2 lines), then author 20/24 */
 .is-caption {
   display: block;
@@ -387,6 +461,9 @@ html.scroll-page { scroll-behavior: smooth; }
   .bp-slide[data-pos="+1"]::after { opacity: 1; }
   .bp-slide[data-pos="-2"], .bp-slide[data-pos="+2"] { opacity: 0; pointer-events: none; }
   /* See All: small phone button (34px tall, 13px text) */
+  /* Inspirational Stories: ▶ and length only on the middle post (the side
+     posts are cut off by the screen edge) */
+  .bp-slide:not([data-pos="0"]) :is(.is-play, .is-duration) { opacity: 0; }
   /* Inspirational Stories: caption sized for phones */
   .is-caption { margin-top: 16px; }
   .is-title { min-height: 48px; font-size: 16px; line-height: 24px; }

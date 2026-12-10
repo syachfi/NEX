@@ -73,6 +73,7 @@
       if (p.caption) s.dataset.caption = p.caption;
       if (p.title) s.dataset.title = p.title;
       if (p.author) s.dataset.author = p.author;
+      if (p.video) { s.dataset.videoId = p.id; s.dataset.duration = p.duration || 0; }
       s.appendChild(picture(el("div", "bp-thumb"), p.image, p.caption || p.title));
       stage0.insertBefore(s, arrow);
     });
@@ -86,6 +87,63 @@
     const fields = [...caption.querySelectorAll("[data-field]")];
     const n = slides.length;
     let cur = 0;
+
+    // Inspirational Stories are videos: each post gets a ▶ button and its
+    // length; ▶ on the middle post plays the video right in its frame (on
+    // black, with the browser's controls). Moving the carousel stops it.
+    const isVideo = kind === "inspirational";
+    let playing = null; // { slide, video, url } while a video plays
+    const stopVideo = () => {
+      if (!playing) return;
+      playing.video.pause();
+      playing.video.remove();
+      URL.revokeObjectURL(playing.url);
+      playing.slide.classList.remove("playing");
+      playing = null;
+    };
+    const note = (s, text) => {
+      const t = s.querySelector(".bp-thumb");
+      t.dataset.note = text;
+      clearTimeout(t.noteTimer);
+      t.noteTimer = setTimeout(() => { t.dataset.note = ""; }, 2200);
+    };
+    const playVideo = async (s) => {
+      if (!s.dataset.videoId || !store) return note(s, "Contoh: belum ada video");
+      const blob = await store.getVideo(s.dataset.videoId).catch(() => null);
+      if (!blob) return note(s, "Video tidak ditemukan di browser ini");
+      if (s.dataset.pos !== "0") return; // moved on while loading
+      stopVideo();
+      const url = URL.createObjectURL(blob);
+      const video = el("video", "is-video");
+      video.src = url;
+      video.controls = true;
+      video.autoplay = true;
+      video.playsInline = true;
+      video.addEventListener("ended", () => { stopVideo(); autoplay(); });
+      s.querySelector(".bp-thumb").appendChild(video);
+      s.classList.add("playing");
+      playing = { slide: s, video, url };
+      autoplay(); // holds while playing
+      video.play().catch(() => {});
+    };
+    if (isVideo) {
+      slides.forEach((s) => {
+        const t = s.querySelector(".bp-thumb");
+        const btn = el("button", "is-play");
+        btn.type = "button";
+        btn.setAttribute("aria-label", "Putar video: " + (s.dataset.title || ""));
+        btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg>';
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          if (swiped) return;
+          const p = s.dataset.pos;
+          if (p === "0") playVideo(s);
+          else if (p !== "out") go(Number(p));
+        });
+        t.appendChild(btn);
+        if (Number(s.dataset.duration) > 0) t.appendChild(el("span", "is-duration", store.formatDuration(s.dataset.duration)));
+      });
+    }
 
     const render = () => {
       slides.forEach((s, k) => {
@@ -111,6 +169,7 @@
       }, shown ? 180 : 0);
     };
     const go = (step) => {
+      stopVideo();
       cur = (((cur + step) % n) + n) % n;
       render();
       autoplay(); // a move by hand restarts the count
@@ -127,7 +186,7 @@
     let onScreen = false;
     function autoplay() {
       clearTimeout(timer);
-      if (hovered || keyFocus || !onScreen || document.hidden || still.matches || n < 2) return;
+      if (playing || hovered || keyFocus || !onScreen || document.hidden || still.matches || n < 2) return;
       timer = setTimeout(() => go(1), AUTO_MS);
     }
     root.addEventListener("mouseenter", () => { hovered = true; autoplay(); });
@@ -154,6 +213,7 @@
       })
     );
     root.addEventListener("keydown", (e) => {
+      if (e.target.closest("video")) return; // ← → seek in the video
       if (e.key === "ArrowLeft") go(-1);
       if (e.key === "ArrowRight") go(1);
     });
@@ -164,6 +224,7 @@
     const stage = root.querySelector(".bp-stage");
     stage.addEventListener("pointerdown", (e) => {
       swiped = false;
+      if (e.target.closest("video")) return; // dragging the video's own controls
       if (e.pointerType !== "mouse") x0 = e.clientX;
     });
     stage.addEventListener("pointerup", (e) => {

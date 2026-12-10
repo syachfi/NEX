@@ -37,11 +37,12 @@
   };
 
   // Per section: its text fields, which of them is the title / second line
-  // in the list, the list picture's shape, and the "fill in" message.
+  // in the list, the list picture's shape, the "fill in" message, and
+  // whether it takes a video (Inspirational Stories) instead of a picture.
   const KINDS = {
     article:       { fields: ["title", "summary"], main: "title", sub: "summary", thumb: "article", missing: "Isi judul dan ringkasannya." },
     bestPractice:  { fields: ["caption"],          main: "caption",                thumb: "bp",      missing: "Isi caption-nya." },
-    inspirational: { fields: ["title", "author"],  main: "title", sub: "author",  thumb: "is",      missing: "Isi judul dan nama penulisnya." },
+    inspirational: { fields: ["title", "author"],  main: "title", sub: "author",  thumb: "is",      missing: "Isi judul dan nama penulisnya.", video: true },
   };
 
   // ---------- One panel per section ----------
@@ -57,7 +58,10 @@
     const list = panel.querySelector(".mc-list");
     const empty = panel.querySelector(".mc-empty");
     const count = panel.querySelector(".mc-count");
-    let image = null;
+    let image = null;    // picture, or the video's still frame
+    let video = null;    // video file (Inspirational Stories)
+    let duration = 0;
+    const MAX_MB = 300;
 
     form.elements.date.value = today();
 
@@ -68,17 +72,26 @@
 
     const usePicture = async (f) => {
       if (!f) return;
-      if (!f.type.startsWith("image/")) return say("File harus berupa gambar.", true);
-      say("Menyiapkan gambar…");
+      if (conf.video) {
+        if (!f.type.startsWith("video/")) return say("File harus berupa video (MP4, WebM, MOV).", true);
+        if (f.size > MAX_MB * 1024 * 1024) return say(`Video terlalu besar (maksimal ${MAX_MB} MB).`, true);
+      } else if (!f.type.startsWith("image/")) return say("File harus berupa gambar.", true);
+      say(conf.video ? "Menyiapkan video…" : "Menyiapkan gambar…");
       try {
-        image = await store.readImage(f);
+        if (conf.video) {
+          ({ image, duration } = await store.readVideo(f));
+          video = f;
+        } else {
+          image = await store.readImage(f);
+        }
         preview.src = image;
         preview.hidden = false;
         drop.classList.add("has-image");
+        drop.dataset.duration = conf.video ? store.formatDuration(duration) : "";
         say("");
       } catch (e) {
-        image = null;
-        say("Gambar tidak bisa dibaca. Coba file lain.", true);
+        image = video = null;
+        say(conf.video ? "Video tidak bisa dibaca. Coba file MP4." : "Gambar tidak bisa dibaca. Coba file lain.", true);
       }
     };
     file.addEventListener("change", () => usePicture(file.files[0]));
@@ -95,26 +108,34 @@
     const reset = () => {
       form.reset();
       form.elements.date.value = today();
-      image = null;
+      image = video = null;
+      duration = 0;
+      drop.dataset.duration = "";
       preview.hidden = true;
       preview.removeAttribute("src");
       drop.classList.remove("has-image");
     };
 
-    form.addEventListener("submit", (e) => {
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const text = Object.fromEntries(conf.fields.map((k) => [k, form.elements[k].value.trim()]));
-      if (!image) return say("Pilih gambar dulu.", true);
+      if (!image) return say(conf.video ? "Pilih video dulu." : "Pilih gambar dulu.", true);
       if (!form.elements.date.value) return say("Isi tanggalnya.", true);
       const missing = Object.entries(text).find(([, v]) => !v);
       if (missing) return say(conf.missing, true);
       submit.disabled = true;
+      let post = null;
       try {
-        store.add(kind, { date: form.elements.date.value, image, ...text });
+        post = store.add(kind, { date: form.elements.date.value, image, ...text, ...(conf.video ? { duration, video: true } : {}) });
+        if (conf.video) {
+          say("Menyimpan video…");
+          await store.putVideo(post.id, video);
+        }
         reset();
         render();
         say("Ter-upload. Sudah tampil di NEX Learning.");
       } catch (err) {
+        if (post) store.remove(kind, post.id);
         say("Penyimpanan browser penuh. Hapus beberapa post lalu coba lagi.", true);
       }
       submit.disabled = false;
@@ -134,6 +155,7 @@
         img.src = p.image;
         img.alt = "";
         thumb.appendChild(img);
+        if (p.video) thumb.dataset.duration = store.formatDuration(p.duration);
         const body = document.createElement("div");
         body.className = "mc-item-body";
         const date = document.createElement("p");

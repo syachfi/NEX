@@ -111,16 +111,16 @@
       </div>
     </section>
 
-    <!-- Inspirational Stories: picture (16:9 frame, shown whole on white), date, title, author -->
+    <!-- Inspirational Stories: video (16:9 player; its still frame is the cover), date, title, author -->
     <section class="mc-panel" id="panel-inspirational" role="tabpanel" aria-labelledby="tab-inspirational" data-kind="inspirational" hidden>
       <form class="mc-form" novalidate>
         <h2 class="mc-form-title">Upload Inspirational Story</h2>
         <label class="mc-drop mc-drop--is">
-          <input type="file" name="image" accept="image/*" />
+          <input type="file" name="image" accept="video/mp4,video/webm,video/quicktime,video/*" />
           <span class="mc-drop-hint">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" /></svg>
-            <strong>Pilih gambar</strong>
-            <span>atau tarik ke sini · bentuk apa saja</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" /><path d="m10 9 5 3-5 3z" /></svg>
+            <strong>Pilih video</strong>
+            <span>atau tarik ke sini · MP4, WebM, MOV · maks. 300 MB</span>
           </span>
           <img class="mc-drop-preview" alt="" hidden />
         </label>
