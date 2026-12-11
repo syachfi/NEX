@@ -25,9 +25,9 @@
   top: 50%;
   display: grid;
   place-items: center;
-  width: 56px;
-  height: 56px;
-  margin: -28px 0 0 -28px;
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
   border-radius: 50%;
   background: rgba(0, 0, 0, .38);
   color: #fff;
@@ -35,7 +35,7 @@
   backdrop-filter: blur(4px);
   transition: transform .2s ease, background .2s ease;
 }
-.iv-play svg { width: 24px; height: 24px; margin-left: 3px; fill: currentColor; }
+.iv-play svg { width: 19px; height: 19px; margin-left: 2px; fill: currentColor; }
 .iv-length {
   position: absolute;
   right: 10px;
@@ -70,10 +70,10 @@
   vertical-align: middle;
 }
 
-/* ---------- The newest video: cover on the left (up to 620px), text on the right ---------- */
+/* ---------- The newest video: cover on the left (up to 480px), text on the right ---------- */
 .iv-feature {
   display: grid;
-  grid-template-columns: minmax(0, 620px) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 480px) minmax(0, 1fr);
   align-items: center;
   gap: var(--gap);
   margin-top: 40px;
@@ -127,11 +127,11 @@
 }
 .iv-feature-btn svg { width: 18px; height: 18px; fill: currentColor; }
 
-/* ---------- The others: 3 a row ---------- */
+/* ---------- The others: 4 a row ---------- */
 .iv-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 48px var(--gap);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 40px 32px;
   margin-top: 56px;
 }
 .iv-grid:empty { display: none; }
@@ -143,8 +143,8 @@
   animation-delay: calc(var(--i, 0) * 50ms);
 }
 .iv-card-title {
-  margin-top: 14px;
-  font-size: 18px;
+  margin-top: 12px;
+  font-size: 16px;
   font-weight: 600;
   line-height: 1.4;
   display: -webkit-box;
@@ -190,19 +190,22 @@
   .iv-thumb img { transition: none; }
 }
 
-/* Tablets: the newest one above its text, 2 a row; phones: 1 a row */
+/* Tablets: the newest one above its text, 3 a row; phones: 2 a row */
 @media (max-width: 1000px) {
   .iv-feature { grid-template-columns: 1fr; gap: 20px; }
   .iv-feature-btn { margin-top: 20px; }
-  .iv-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 32px; }
+  .iv-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 24px; }
   .iv-view .bm-view-box { grid-template-columns: minmax(0, 1fr) 300px; }
   .iv-view .bm-view-next { right: 312px; }
 }
 @media (max-width: 640px) {
   .iv-feature { margin-top: 28px; }
   .iv-feature-btn { display: none; }
-  .iv-grid { grid-template-columns: 1fr; gap: 32px; margin-top: 40px; }
-  .iv-card-title { font-size: 16px; }
+  .iv-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 16px; margin-top: 40px; }
+  .iv-card-title { font-size: 14px; }
+  .iv-card .iv-meta { font-size: 11.5px; }
+  .iv-card .iv-date::before { width: 3px; height: 3px; margin: 0 5px; }
+  .iv-length { right: 6px; bottom: 6px; font-size: 11px; }
   /* Full screen: the video on top (16:9), the text below */
   .iv-view .bm-view-box { height: 100%; }
   .iv-view-media { height: auto; max-height: none; padding: 0; aspect-ratio: 16 / 9; margin-top: 48px; }

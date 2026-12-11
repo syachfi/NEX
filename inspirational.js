@@ -1,13 +1,13 @@
 /* Inspirational Stories list (inspirational.html): every video uploaded on
    Manage Content, newest first. The newest one large at the top (only with
-   no search and "Terbaru"), the others in a grid of 3, 9 at a time with
+   no search and "Terbaru"), the others in a grid of 4, 12 at a time with
    "Muat lebih banyak". The search filters on title and author. A card opens
    the video large and plays it; comments under the title, as on Best
    Practice. ?id=<post id> opens that video. */
 (() => {
   const store = window.NEXContent;
   if (!store) return;
-  const STEP = 9; // cards at first, and added by "Muat lebih banyak"
+  const STEP = 12; // cards at first, and added by "Muat lebih banyak"
   const all = store.list("inspirational");
 
   const slot = document.querySelector(".iv-feature-slot");
