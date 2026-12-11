@@ -188,7 +188,7 @@ html.scroll-page body {
   margin-top: 0;
   padding: 22px 64px 18px 24px;
   border-bottom: 1px solid rgba(0, 98, 152, .12);
-  font-size: 14px;
+  font-size: 13px;
 }
 /* Caption, then the description: 3 lines in view, the rest scrolls inside
    it; the comments below take the rest of the height */
@@ -200,12 +200,12 @@ html.scroll-page body {
 .bm-view-desc:focus,
 .bm-comments-scroll:focus,
 .bm-view-box:focus { outline: none; box-shadow: none; }
-.bm-view-info .bm-avatar { width: 34px; height: 34px; font-size: 12.5px; }
+.bm-view-info .bm-avatar { width: 30px; height: 30px; font-size: 11px; }
 /* Name on the first line, the date under it */
 .bm-view-info .bm-who { flex-wrap: wrap; gap: 0 12px; }
 .bm-view-info .bm-avatar { grid-row: span 2; }
-.bm-view-info .bm-byline { flex-basis: calc(100% - 46px); white-space: normal; }
-.bm-view-info .bm-date { flex-basis: 100%; padding-left: 46px; font-size: 13px; }
+.bm-view-info .bm-byline { flex-basis: calc(100% - 42px); white-space: normal; }
+.bm-view-info .bm-date { flex-basis: 100%; padding-left: 42px; font-size: 12px; }
 .bm-view-caption {
   margin-top: 18px;
   font-size: 16px;
@@ -336,8 +336,8 @@ html.scroll-page body {
 .bm-view-close {
   top: 16px;
   right: 16px;
-  width: 36px;
-  height: 36px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
   background: #f2f4f6;
   color: var(--nex-blue);
@@ -345,7 +345,7 @@ html.scroll-page body {
 }
 .bm-view-close:hover,
 .bm-view-close:focus-visible { background: #e3e8ed; outline: none; }
-.bm-view-close svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+.bm-view-close svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
 .bm-view-nav {
   top: 50%;
   width: 48px;
