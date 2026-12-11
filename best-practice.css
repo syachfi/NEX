@@ -196,10 +196,10 @@ html.scroll-page body {
   flex: none;
   padding: 2px 24px 16px;
 }
+/* These boxes only scroll: no focus ring, not even after the arrow keys */
 .bm-view-desc:focus,
-.bm-comments-scroll:focus { outline: none; }
-.bm-view-desc:focus-visible,
-.bm-comments-scroll:focus-visible { box-shadow: inset 0 0 0 2px rgba(0, 98, 152, .35); border-radius: 4px; }
+.bm-comments-scroll:focus,
+.bm-view-box:focus { outline: none; box-shadow: none; }
 .bm-view-info .bm-avatar { width: 34px; height: 34px; font-size: 12.5px; }
 /* Name on the first line, the date under it */
 .bm-view-info .bm-who { flex-wrap: wrap; gap: 0 12px; }
@@ -208,18 +208,18 @@ html.scroll-page body {
 .bm-view-info .bm-date { flex-basis: 100%; padding-left: 46px; font-size: 13px; }
 .bm-view-caption {
   margin-top: 18px;
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 700;
   line-height: 1.35;
   overflow-wrap: anywhere;
 }
 .bm-view-desc {
-  --lh: calc(14px * 1.65);
+  --lh: calc(13px * 1.65);
   margin-top: 10px;
   max-height: calc(3 * var(--lh) + 2px); /* 3 lines */
   padding-right: 6px;
   overflow-y: auto;
-  font-size: 14px;
+  font-size: 13px;
   line-height: var(--lh);
   color: #1f2d38;
   overflow-wrap: anywhere;
