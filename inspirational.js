@@ -73,12 +73,22 @@
       open(p);
     });
   };
+  // "Nama - Unit" (Manage Content's Penulis) → { name, unit }
+  const who = (p) => {
+    const a = (p.author || "").trim();
+    const m = a.match(/^(.*\S)\s+[-–—]\s+(\S[^-–—]*)$/);
+    return m ? { name: m[1], unit: m[2].trim() } : { name: a || "Tanpa nama", unit: "" };
+  };
+  // The name on top, "UNIT • date" under it (as on Best Practice)
   const meta = (p, cls) => {
-    const m = el("p", cls);
-    m.append(el("span", "iv-author", p.author || "Tanpa nama"));
+    const { name, unit } = who(p);
+    const m = el("div", cls);
+    const sub = el("p", "iv-sub");
+    if (unit) sub.append(el("span", "iv-unit", unit));
     const d = el("time", "iv-date", shortDate(p.date));
     d.dateTime = p.date;
-    m.append(d);
+    sub.append(d);
+    m.append(el("p", "iv-author", name), sub);
     return m;
   };
   const card = (p, k) => {
@@ -92,13 +102,10 @@
     const a = el("a", "iv-feature");
     opener(a, p);
     const text = el("div", "iv-feature-text");
-    const btn = el("span", "iv-feature-btn");
-    btn.innerHTML = PLAY + "<span>Putar video</span>";
     text.append(el("p", "iv-feature-label", "Terbaru"), el("h2", "iv-feature-title", p.title), meta(p, "iv-meta"));
     // The start of the description, 3 lines then …
     const d = (p.description || "").replace(/\s+/g, " ").trim();
     if (d) text.appendChild(el("p", "iv-feature-desc", d));
-    text.appendChild(btn);
     a.append(cover(p, "iv-thumb--large"), text);
     return a;
   };
@@ -202,12 +209,14 @@
     if (!p) return;
     stop();
     cur = p;
-    const who = view.querySelector(".bm-who");
-    const av = who.querySelector(".bm-avatar");
-    av.textContent = initials(p.author);
-    av.style.background = colour(p.author);
-    who.querySelector(".bm-byline").textContent = p.author || "Tanpa nama";
-    const d = who.querySelector(".bm-date");
+    const box = view.querySelector(".bm-who");
+    const av = box.querySelector(".bm-avatar");
+    const w = who(p);
+    av.textContent = initials(w.name);
+    av.style.background = colour(w.name);
+    box.querySelector(".bm-byline").textContent = w.name;
+    box.querySelector(".bm-unit").textContent = w.unit;
+    const d = box.querySelector(".bm-date");
     d.textContent = store.formatDate(p.date);
     d.dateTime = p.date;
     view.querySelector(".bm-view-caption").textContent = p.title || "";

@@ -45,7 +45,7 @@
   backdrop-filter: blur(4px);
   transition: transform .2s ease, background .2s ease;
 }
-.iv-play svg { width: 19px; height: 19px; margin-left: 2px; fill: currentColor; }
+.iv-play svg { width: 19px; height: 19px; fill: currentColor; }
 .iv-length {
   position: absolute;
   right: 10px;
@@ -59,17 +59,15 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Author · date under a title */
-.iv-meta {
-  display: flex;
-  align-items: center;
-  min-width: 0;
-  font-size: 13px;
-  white-space: nowrap;
-}
-.iv-author { font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
-.iv-date { flex: none; opacity: .6; }
-.iv-date::before {
+/* Under a title: the name, then "UNIT • date" (as on Best Practice) */
+.iv-meta { min-width: 0; font-size: 13px; }
+.iv-author,
+.iv-sub { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.iv-author { font-weight: 600; }
+.iv-sub { margin-top: 1px; font-size: .92em; }
+.iv-unit { font-weight: 600; opacity: .85; }
+.iv-date { opacity: .6; }
+.iv-unit + .iv-date::before {
   content: "";
   display: inline-block;
   width: 4px;
@@ -82,7 +80,7 @@
 
 /* ---------- The newest video: a soft panel, the cover on the left (up to
    480px), on the right the label, title, author • date, the start of the
-   description (3 lines) and "Putar video" ---------- */
+   description (3 lines); the cover plays it ---------- */
 .iv-feature {
   display: grid;
   grid-template-columns: minmax(0, 480px) minmax(0, 1fr);
@@ -138,21 +136,6 @@
   overflow: hidden;
   overflow-wrap: anywhere;
 }
-.iv-feature-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  height: 42px;
-  margin-top: 24px;
-  padding: 0 22px 0 18px;
-  border-radius: 21px;
-  background: #84bd00;
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--nex-blue);
-  transition: filter .2s ease;
-}
-.iv-feature-btn svg { width: 18px; height: 18px; fill: currentColor; }
 
 /* ---------- The others: 4 a row ---------- */
 .iv-grid {
@@ -194,7 +177,6 @@
   .iv-feature:hover .iv-play { transform: scale(1.08); background: var(--nex-blue); }
   .iv-card:hover .iv-card-title,
   .iv-feature:hover .iv-feature-title { text-decoration-color: currentColor; }
-  .iv-feature:hover .iv-feature-btn { filter: brightness(1.06); }
 }
 .iv-card:focus-visible,
 .iv-feature:focus-visible { outline: 2px solid var(--nex-blue); outline-offset: 8px; border-radius: 16px; }
@@ -220,18 +202,16 @@
 /* Tablets: the newest one above its text, 3 a row; phones: 2 a row */
 @media (max-width: 1000px) {
   .iv-feature { grid-template-columns: 1fr; gap: 20px; }
-  .iv-feature-btn { margin-top: 20px; }
   .iv-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 24px; }
   .iv-view .bm-view-box { grid-template-columns: minmax(0, 1fr) 300px; }
   .iv-view .bm-view-next { right: 312px; }
 }
 @media (max-width: 640px) {
   .iv-feature { margin-top: 28px; }
-  .iv-feature-btn { display: none; }
   .iv-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 16px; margin-top: 40px; }
   .iv-card-title { font-size: 14px; }
   .iv-card .iv-meta { font-size: 11.5px; }
-  .iv-card .iv-date::before { width: 3px; height: 3px; margin: 0 5px; }
+  .iv-card .iv-unit + .iv-date::before { width: 3px; height: 3px; margin: 0 5px; }
   .iv-length { right: 6px; bottom: 6px; font-size: 11px; }
   /* Full screen: the video on top (16:9), the text below */
   .iv-view .bm-view-box { height: 100%; }
