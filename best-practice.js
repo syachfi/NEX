@@ -30,11 +30,9 @@
     const av = box.querySelector(".bm-avatar");
     av.textContent = BP.initials(p);
     av.style.background = colour(p.name);
-    // The large view has the name on top and "UNIT · date" under it;
-    // the cards keep "Name · UNIT" on one line
-    const unit = box.querySelector(".bm-unit");
-    if (unit) unit.textContent = p.unit || "";
-    box.querySelector(".bm-byline").textContent = unit ? (p.name || "Tanpa nama") : BP.byline(p);
+    // The name on top, "UNIT • date" under it
+    box.querySelector(".bm-unit").textContent = p.unit || "";
+    box.querySelector(".bm-byline").textContent = p.name || "Tanpa nama";
     const t = box.querySelector(".bm-date");
     t.textContent = dateText;
     t.dateTime = p.date;
@@ -75,7 +73,9 @@
       thumb.style.aspectRatio = String(p.shape || 3 / 4);
     }
     const who = el("div", "bm-who");
-    who.append(el("span", "bm-avatar"), el("span", "bm-byline"), el("time", "bm-date"));
+    const sub = el("span", "bm-sub");
+    sub.append(el("span", "bm-unit"), el("time", "bm-date"));
+    who.append(el("span", "bm-avatar"), el("span", "bm-byline"), sub);
     who.querySelector(".bm-avatar").setAttribute("aria-hidden", "true");
     fillWho(who, p, shortDate(p.date));
     a.append(thumb, who, el("p", "bm-caption", p.caption));

@@ -62,16 +62,17 @@ html.scroll-page body {
 }
 .bm-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale .5s ease; }
 
-/* Who and when: initials circle, "Name · UNIT" (cut with …), date at the right */
+/* Who and when: initials circle, the name, and "UNIT • date" under it */
 .bm-who {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
-  gap: 8px;
+  column-gap: 10px;
   margin-top: 12px;
   font-size: 13px;
 }
 .bm-avatar {
-  flex: none;
+  grid-row: span 2;
   display: grid;
   place-items: center;
   width: 26px;
@@ -84,14 +85,15 @@ html.scroll-page body {
   color: #fff;
 }
 .bm-byline {
-  flex: 1 1 auto;
-  min-width: 0;
   font-weight: 600;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.bm-date { flex: none; opacity: .6; white-space: nowrap; }
+.bm-sub { font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bm-unit { font-weight: 600; opacity: .85; }
+.bm-unit:not(:empty)::after { content: ""; display: inline-block; width: 4px; height: 4px; margin: 0 8px; border-radius: 50%; background: currentColor; vertical-align: middle; opacity: .7; }
+.bm-date { opacity: .6; }
 /* Caption: 2 lines, then … */
 .bm-caption {
   margin-top: 6px;
@@ -201,14 +203,10 @@ html.scroll-page body {
 .bm-comments-scroll:focus,
 .bm-view-box:focus { outline: none; box-shadow: none; }
 .bm-view-info .bm-avatar { width: 30px; height: 30px; font-size: 11px; }
-/* Name on the first line, "UNIT · date" under it */
-.bm-view-info .bm-who { flex-wrap: wrap; gap: 0 12px; }
-.bm-view-info .bm-avatar { grid-row: span 2; }
-.bm-view-info .bm-byline { flex-basis: calc(100% - 42px); white-space: normal; }
-.bm-view-info .bm-sub { flex-basis: 100%; padding-left: 42px; font-size: 12px; }
-.bm-view-info .bm-unit { font-weight: 600; opacity: .85; }
-.bm-view-info .bm-date { padding: 0; font-size: inherit; }
-.bm-view-info .bm-unit:not(:empty)::after { content: ""; display: inline-block; width: 4px; height: 4px; margin: 0 8px; border-radius: 50%; background: currentColor; vertical-align: middle; opacity: .7; }
+.bm-view-info .bm-who { column-gap: 12px; }
+.bm-view-info .bm-byline { white-space: normal; }
+.bm-view-info .bm-sub { font-size: 12px; }
+.bm-view-info .bm-unit:not(:empty)::after { width: 4px; height: 4px; margin: 0 8px; }
 .bm-view-caption {
   margin-top: 18px;
   font-size: 16px;
@@ -384,11 +382,11 @@ html.scroll-page body {
   .bm { padding-top: calc(var(--hdr-h) + 24px); padding-bottom: 64px; }
   .bm-title { font-size: 40px; }
   .bm-grid { margin-top: 24px; }
-  /* Narrow columns: the date goes on its own line under the name */
-  .bm-who { flex-wrap: wrap; row-gap: 0; font-size: 12px; gap: 0 6px; }
+  /* Narrow columns: smaller circle and text */
+  .bm-who { font-size: 12px; column-gap: 6px; }
   .bm-avatar { width: 22px; height: 22px; font-size: 9px; }
-  .bm-byline { flex-basis: calc(100% - 28px); }
-  .bm-date { flex-basis: 100%; padding-left: 28px; font-size: 11.5px; }
+  .bm-sub { font-size: 11px; }
+  .bm-unit:not(:empty)::after { width: 3px; height: 3px; margin: 0 5px; }
   .bm-caption { font-size: 13px; }
   /* Full screen: picture on top, the text below; the whole box scrolls */
   .bm-view { width: 100vw; height: 100dvh; margin: 0; }
