@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-page">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEX – Inspirational Stories</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="components/header.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Top of the page, search, sort and "no result" from the Article list;
+       the large view and comments from Best Practice -->
+  <link rel="stylesheet" href="article.css" />
+  <link rel="stylesheet" href="best-practice.css" />
+  <link rel="stylesheet" href="inspirational.css" />
+</head>
+<body>
+  <!-- Inspirational Stories: "See All" of the Inspirational Stories section on
+       NEX Learning. No Figma design yet. The newest video large at the top,
+       the others in a grid of 3 (16:9 cover, length, title 2 lines, author
+       and date), 9 at a time with "Muat lebih banyak". A click opens the
+       video large and plays it, with comments (?id=<post id>). Videos are
+       the ones uploaded on Manage Content (this browser only). -->
+  <nex-header active="learning" sticky></nex-header>
+
+  <main class="ap iv">
+    <header class="ap-head">
+      <nav class="ap-crumbs" aria-label="Lokasi">
+        <a href="learning.html">NEX Learning</a>
+        <span aria-hidden="true">›</span>
+        <span aria-current="page">Inspirational Stories</span>
+      </nav>
+      <h1 class="ap-title">Inspirational Stories</h1>
+      <p class="ap-count" aria-live="polite"></p>
+    </header>
+
+    <div class="ap-tools">
+      <label class="ap-search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+        <input type="search" placeholder="Cari judul atau penulis…" aria-label="Cari video" />
+      </label>
+      <label class="ap-sort">
+        <span>Urutkan</span>
+        <select aria-label="Urutkan video">
+          <option value="new">Terbaru</option>
+          <option value="old">Terlama</option>
+        </select>
+      </label>
+    </div>
+
+    <!-- The newest video (only with no search and "Terbaru") -->
+    <div class="iv-feature-slot"></div>
+
+    <div class="iv-grid"></div>
+
+    <div class="ap-empty" hidden>
+      <p class="ap-empty-title">Tidak ada video yang cocok</p>
+      <p class="ap-empty-text">Coba kata lain, atau hapus pencarian.</p>
+      <button type="button" class="ap-empty-clear">Hapus pencarian</button>
+    </div>
+
+    <div class="iv-more-wrap">
+      <button type="button" class="bm-more iv-more" hidden>Muat lebih banyak</button>
+    </div>
+  </main>
+
+  <!-- One video, large: the video on the left (plays at once), on the right
+       who told the story and when, the title, then the comments and the
+       comment box. ‹ › go to the newer / older video. -->
+  <dialog class="bm-view iv-view" aria-labelledby="iv-view-title">
+    <div class="bm-view-box">
+      <div class="bm-view-media iv-view-media"></div>
+      <div class="bm-view-info">
+        <div class="bm-who">
+          <span class="bm-avatar" aria-hidden="true"></span>
+          <span class="bm-byline"></span>
+          <span class="bm-sub"><span class="bm-unit"></span><time class="bm-date"></time></span>
+        </div>
+        <div class="bm-view-text">
+          <h2 class="bm-view-caption" id="iv-view-title"></h2>
+          <p class="iv-view-length"></p>
+        </div>
+        <section class="bm-comments" aria-labelledby="iv-comments-title">
+          <h3 class="bm-comments-title" id="iv-comments-title">Komentar <span class="bm-comments-count"></span></h3>
+          <div class="bm-comments-scroll" tabindex="0" aria-label="Komentar">
+            <ul class="bm-comment-list"></ul>
+            <p class="bm-comment-empty">Belum ada komentar. Jadilah yang pertama.</p>
+          </div>
+        </section>
+        <form class="bm-comment-form" novalidate>
+          <div class="bm-comment-row">
+            <img class="bm-comment-me" src="assets/avatar.png" alt="" />
+            <textarea class="bm-comment-input" name="text" rows="1" maxlength="1000" placeholder="Tambahkan komentar…" aria-label="Tulis komentar"></textarea>
+            <button class="bm-comment-send" type="submit" disabled>Kirim</button>
+          </div>
+        </form>
+      </div>
+    </div>
+    <button type="button" class="bm-view-close" aria-label="Tutup">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+    </button>
+    <button type="button" class="bm-view-nav bm-view-prev" aria-label="Video lebih baru">
+      <svg viewBox="0 0 14 24" aria-hidden="true"><path d="M12 2 2 12l10 10" /></svg>
+    </button>
+    <button type="button" class="bm-view-nav bm-view-next" aria-label="Video lebih lama">
+      <svg viewBox="0 0 14 24" aria-hidden="true"><path d="M12 2 2 12l10 10" /></svg>
+    </button>
+  </dialog>
+
+  <script src="components/header.js"></script>
+  <script src="components/content-store.js"></script>
+  <script src="inspirational.js"></script>
+</body>
+</html>
