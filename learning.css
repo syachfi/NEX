@@ -451,31 +451,35 @@ html.scroll-page { scroll-behavior: smooth; }
   text-overflow: ellipsis;
 }
 
-/* ---------- A section with no post yet: a dashed box with a link to
-   Manage Content, in place of the posts ---------- */
-.lp-empty {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: calc(12 * var(--s));
-  min-height: calc(320 * var(--s));
-  margin-top: calc(36 * var(--s));
-  border: 1.5px dashed rgba(0, 98, 152, .25);
-  border-radius: calc(20 * var(--s));
-  text-align: center;
+/* ---------- A section with no post yet: its layout in grey (learning.js).
+   Grey pictures, grey bars for the text; nothing moves or opens ---------- */
+.lp-ghost-bar {
+  display: block;
+  height: .62em;
+  margin: calc((1lh - .62em) / 2) 0;
+  border-radius: 999px;
+  background: #e6e9ec;
 }
-.lp-empty-text { font-size: max(calc(20 * var(--s)), 15px); font-weight: 600; }
-.lp-empty-link {
-  font-size: max(calc(16 * var(--s)), 14px);
-  font-weight: 600;
-  color: inherit;
-  opacity: .75;
-  text-underline-offset: 3px;
+.bp-caption .lp-ghost-bar { margin-inline: auto; }
+.article-grid.ghost .article-thumb,
+.bp-carousel.ghost .bp-thumb { background: #e6e9ec; }
+.article-grid.ghost .article-card,
+.bp-carousel.ghost .bp-slide { pointer-events: none; }
+.article-grid.ghost .article-title,
+.article-grid.ghost .article-desc { display: block; }
+.bp-carousel.ghost .bp-arrow { display: none; }
+/* Caption bars: one for Best Practice, title and author for Inspirational */
+.bp-carousel.ghost .bp-caption:not(.is-caption)::before,
+.bp-carousel.ghost [data-field]::before {
+  content: "";
+  display: block;
+  width: 46%;
+  height: .62em;
+  margin: calc((1lh - .62em) / 2) auto;
+  border-radius: 999px;
+  background: #e6e9ec;
 }
-.lp-empty-link:hover,
-.lp-empty-link:focus-visible { opacity: 1; }
-.bp-carousel[hidden], .article-grid[hidden] { display: none; }
+.bp-carousel.ghost [data-field="author"]::before { width: 24%; }
 /* One post: nothing to move to */
 .bp-carousel.single .bp-arrow { display: none; }
 
@@ -585,5 +589,4 @@ html.scroll-page { scroll-behavior: smooth; }
   .is-author { margin-top: 6px; font-size: 13px; line-height: 18px; }
   .see-all { height: 34px; margin-top: 24px; padding: 0 12px 0 16px; gap: 6px; border-radius: 17px; font-size: 13px; line-height: 18px; }
   .see-all img { width: 14px; height: 14px; }
-  .lp-empty { min-height: 200px; margin-top: 24px; gap: 8px; border-radius: 16px; }
 }

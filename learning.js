@@ -20,7 +20,8 @@
 
   // Every post is uploaded on Manage Content (components/content-store.js),
   // newest first; there are no sample posts. A section with no post yet
-  // says so, with a link to Manage Content (emptyNote).
+  // shows its layout in grey (placeholder posts, bars for the text), so the
+  // page keeps its shape; See All pages say "Belum ada …" instead.
   const store = window.NEXContent;
   const uploads = (kind) => (store ? store.list(kind) : []);
   const el = (tag, cls, text) => {
@@ -36,12 +37,13 @@
     box.appendChild(img);
     return box;
   };
-  const emptyNote = (what, tab) => {
-    const box = el("div", "lp-empty");
-    box.append(el("p", "lp-empty-text", "Belum ada " + what + "."));
-    const a = el("a", "lp-empty-link", "Upload di Manage Content");
-    a.href = "manage.html?tab=" + tab;
-    box.appendChild(a);
+  // Grey bars standing in for lines of text (widths in %)
+  const bars = (box, widths) => {
+    widths.forEach((w) => {
+      const b = el("span", "lp-ghost-bar");
+      b.style.width = w + "%";
+      box.appendChild(b);
+    });
     return box;
   };
   // Newest date first (uploads are already newest first).
@@ -60,8 +62,19 @@
     if (!A) return;
     const list = A.all();
     if (!list.length) {
-      grid.hidden = true;
-      grid.after(emptyNote("article", "article"));
+      // Three grey cards: picture, date, 2-line title, 3-line text
+      grid.classList.add("ghost");
+      grid.setAttribute("aria-hidden", "true");
+      grid.replaceChildren(...[0, 1, 2].map(() => {
+        const card = el("div", "article-card");
+        card.append(
+          el("div", "article-thumb"),
+          bars(el("p", "article-date"), [30]),
+          bars(el("h3", "article-title"), [92, 58]),
+          bars(el("p", "article-desc"), [100, 96, 70])
+        );
+        return card;
+      }));
       return;
     }
     grid.replaceChildren(...list.slice(0, 3).map((p) => {
@@ -115,20 +128,28 @@
     });
     // Newest post first (data-date, YYYY-MM-DD): it starts in the middle and
     // › goes to older posts. Posts without a date keep their place at the end.
-    const slides = newestFirst([...root.querySelectorAll(".bp-slide")])
+    let slides = newestFirst([...root.querySelectorAll(".bp-slide")])
       .filter((s, i) => i < SLOTS || (s.remove(), false));
+    // No post yet: grey posts in the same places, and grey bars for the
+    // caption; it does not move and nothing can be clicked
+    const ghost = !slides.length;
+    if (ghost) {
+      root.classList.add("ghost");
+      root.setAttribute("aria-hidden", "true");
+      slides = Array.from({ length: SLOTS }, () => {
+        const s = el("article", "bp-slide");
+        s.appendChild(el("div", "bp-thumb"));
+        stage0.insertBefore(s, arrow);
+        return s;
+      });
+    }
     // Caption: its [data-field] children show the middle post's data-…
     // (title, author); without them it shows data-caption.
     const caption = root.querySelector(".bp-caption");
     const fields = [...caption.querySelectorAll("[data-field]")];
     const n = slides.length;
     let cur = 0;
-    // No post yet: the note in place of the carousel; one post: no arrows
-    if (!n) {
-      root.hidden = true;
-      root.after(kind === "bestPractice" ? emptyNote("best practice", "best-practice") : emptyNote("inspirational story", "inspirational"));
-      return;
-    }
+    // One post: no arrows
     root.classList.toggle("single", n < 2);
 
     // Dots under the caption, one per post: the current one is a short bar
@@ -149,12 +170,12 @@
       dots.appendChild(d);
       return d;
     });
-    if (n > 1) caption.after(dots);
+    if (n > 1 && !ghost) caption.after(dots);
 
     // Inspirational Stories are videos: each post gets a ▶ button and its
     // length; ▶ on the middle post plays the video right in its frame (on
     // black, with the browser's controls). Moving the carousel stops it.
-    const isVideo = kind === "inspirational";
+    const isVideo = kind === "inspirational" && !ghost;
     let playing = null; // { slide, video, url } while a video plays
     const stopVideo = () => {
       if (!playing) return;
@@ -266,7 +287,7 @@
     function autoplay() {
       clearTimeout(timer);
       root.classList.remove("ticking"); // the dot's bar starts again from empty
-      if (playing || keyFocus || !onScreen || document.hidden || still.matches || n < 2) return;
+      if (ghost || playing || keyFocus || !onScreen || document.hidden || still.matches || n < 2) return;
       void root.offsetWidth;
       root.classList.add("ticking");
       timer = setTimeout(() => go(1), AUTO_MS);
@@ -287,14 +308,14 @@
     root.querySelector(".bp-next").addEventListener("click", () => go(1));
     slides.forEach((s) =>
       s.addEventListener("click", () => {
-        if (swiped) return; // the swipe already moved it
+        if (swiped || ghost) return; // the swipe already moved it
         const p = s.dataset.pos;
         if (p === "0" && s.dataset.href) location.href = s.dataset.href; // open it on See All
         else if (p !== "0" && p !== "out") go(Number(p));
       })
     );
     root.addEventListener("keydown", (e) => {
-      if (e.target.closest("video")) return; // ← → seek in the video
+      if (ghost || e.target.closest("video")) return; // ← → seek in the video
       if (e.key === "ArrowLeft") go(-1);
       if (e.key === "ArrowRight") go(1);
     });
@@ -306,7 +327,7 @@
     stage.addEventListener("pointerdown", (e) => {
       swiped = false;
       if (e.target.closest("video")) return; // dragging the video's own controls
-      if (e.pointerType !== "mouse") x0 = e.clientX;
+      if (e.pointerType !== "mouse" && !ghost) x0 = e.clientX;
     });
     stage.addEventListener("pointerup", (e) => {
       if (x0 === null) return;
@@ -357,7 +378,7 @@
       });
     }, { rootMargin: "0px 0px -15% 0px" });
     document.querySelectorAll(".lp-section").forEach((sec) => {
-      const parts = sec.querySelectorAll(".lp-section-title, .article-card, .bp-carousel:not([hidden]), .lp-empty, .see-all");
+      const parts = sec.querySelectorAll(".lp-section-title, .article-card, .bp-carousel, .see-all");
       parts.forEach((p, i) => { p.classList.add("rv"); p.style.setProperty("--rv-i", i); });
       io.observe(sec);
     });
