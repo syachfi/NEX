@@ -237,6 +237,8 @@ html.scroll-page body {
 .mc-msg { margin-right: auto; font-size: 13px; color: #4c8a00; }
 .mc-msg.bad { color: #c0392b; }
 .mc-submit {
+  flex: none;
+  white-space: nowrap;
   height: 44px;
   padding: 0 28px;
   border: 0;
@@ -315,6 +317,41 @@ html.scroll-page body {
 }
 .mc-delete:hover,
 .mc-delete:focus-visible { background: #fdf0ee; outline: none; }
+/* Edit / Hapus on each uploaded post; the one being edited is outlined */
+.mc-item-actions { flex: none; display: flex; gap: 8px; }
+.mc-item { transition: border-color .2s ease, background .2s ease; }
+.mc-item.editing { border-color: var(--nex-blue); background: var(--soft); }
+.mc-edit {
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: #fff;
+  font: 600 13px var(--font);
+  color: var(--nex-blue);
+  cursor: pointer;
+}
+.mc-edit:hover,
+.mc-edit:focus-visible { border-color: var(--nex-blue); background: var(--soft); outline: none; }
+.mc-edit:disabled { border-color: transparent; background: none; opacity: .7; cursor: default; }
+/* While editing: the form gets a blue bar on its left, and "Batal" */
+.mc-form { scroll-margin-top: calc(var(--hdr-h) + 24px); } /* Edit scrolls to it, below the header */
+.mc-form.editing { padding-left: 16px; border-left: 3px solid var(--nex-blue); }
+.mc-cancel {
+  flex: none;
+  white-space: nowrap;
+  height: 44px;
+  padding: 0 22px;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  background: #fff;
+  font: 600 15px var(--font);
+  color: var(--nex-blue);
+  cursor: pointer;
+}
+.mc-cancel[hidden] { display: none; }
+.mc-cancel:hover,
+.mc-cancel:focus-visible { border-color: var(--nex-blue); outline: none; }
+.mc-cancel:disabled { opacity: .5; cursor: default; }
 .mc-empty {
   margin-top: 16px;
   padding: 32px 16px;

@@ -8,6 +8,7 @@
  *
  *   NEXContent.list("article" | "bestPractice" | "inspirational")  → newest first
  *   NEXContent.add(kind, { date, image, title, summary | caption | author })
+ *   NEXContent.update(kind, id, changes)        → the post after the change
  *   NEXContent.remove(kind, id)
  *   NEXContent.readImage(file)                   → Promise<data URL>
  *   NEXContent.formatDate("2026-12-04")          → "4 Desember 2026"
@@ -51,11 +52,24 @@
     return post;
   };
 
+  // Edit a post (Manage Content ▸ Edit). Throws if the storage is full.
+  const update = (kind, id, changes) => {
+    const data = load();
+    const post = data[kind].find((p) => p.id === id);
+    if (!post) return null;
+    Object.assign(post, changes, { edited: Date.now() });
+    save(data);
+    return post;
+  };
+
+  // A post's video is kept under videoKey (set when the video was replaced
+  // on Edit), or else under the post's id.
   const remove = (kind, id) => {
     const data = load();
+    const post = data[kind].find((p) => p.id === id);
     data[kind] = data[kind].filter((p) => p.id !== id);
     save(data);
-    deleteVideo(id).catch(() => {});
+    deleteVideo((post && post.videoKey) || id).catch(() => {});
   };
 
   // ---------- Video files (IndexedDB "nex-media", store "videos") ----------
@@ -180,5 +194,5 @@
     return y && m && d ? `${d} ${MONTHS[m - 1]} ${y}` : "";
   };
 
-  window.NEXContent = { list, add, remove, readImage, formatDate, readVideo, putVideo, getVideo, formatDuration };
+  window.NEXContent = { list, add, update, remove, readImage, formatDate, readVideo, putVideo, getVideo, deleteVideo, formatDuration };
 })();

@@ -96,7 +96,7 @@
       if (p.caption) s.dataset.caption = p.caption;
       if (p.title) s.dataset.title = p.title;
       if (p.author) s.dataset.author = p.author;
-      if (p.video) { s.dataset.videoId = p.id; s.dataset.duration = p.duration || 0; }
+      if (p.video) { s.dataset.videoId = p.videoKey || p.id; s.dataset.duration = p.duration || 0; }
       s.appendChild(picture(el("div", "bp-thumb"), p.image, p.caption || p.title));
       stage0.insertBefore(s, arrow);
     });

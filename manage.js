@@ -1,5 +1,7 @@
-/* Manage Content (manage.html): Article / Best Practice tabs, the upload
-   form of each, and the list of posts uploaded so far (with delete).
+/* Manage Content (manage.html): Article / Best Practice / Inspirational
+   Stories tabs, the upload form of each, and the list of posts uploaded so
+   far, each with Edit (the post opens in the form; a new picture or video
+   is optional) and Hapus.
    Storage: components/content-store.js. */
 (() => {
   const store = window.NEXContent;
@@ -66,7 +68,17 @@
     let image = null;    // picture, or the video's still frame
     let video = null;    // video file (Inspirational Stories)
     let duration = 0;
+    let editing = null;  // the post being edited, or null when uploading a new one
     const MAX_MB = 300;
+    const formTitle = form.querySelector(".mc-form-title");
+    const newTitle = formTitle.textContent;
+    const submitText = submit.textContent;
+    // "Batal" next to the button, only while editing
+    const cancel = el("button", "mc-cancel");
+    cancel.type = "button";
+    cancel.textContent = "Batal";
+    cancel.hidden = true;
+    submit.before(cancel);
 
     // Progress while uploading: a bar and "45% · 120 MB dari 270 MB"
     const prog = el("div", "mc-progress");
@@ -203,6 +215,7 @@
     });
 
     const reset = () => {
+      picking++; // a picture still being prepared is dropped
       form.reset();
       form.elements.date.value = today();
       image = video = null;
@@ -222,9 +235,15 @@
       if (!form.elements.date.value) return say("Isi tanggalnya.", true);
       const missing = Object.entries(text).find(([k, v]) => !v && !(conf.optional || []).includes(k));
       if (missing) return say(conf.missing, true);
-      submit.disabled = true;
+      submit.disabled = cancel.disabled = true;
       form.classList.add("busy");
       say("");
+      if (editing) {
+        await saveEdit(text);
+        form.classList.remove("busy");
+        submit.disabled = cancel.disabled = false;
+        return;
+      }
       let post = null;
       try {
         if (conf.video) {
@@ -247,8 +266,76 @@
         say("Penyimpanan browser penuh. Hapus beberapa post lalu coba lagi.", true);
       }
       form.classList.remove("busy");
-      submit.disabled = false;
+      submit.disabled = cancel.disabled = false;
     });
+
+    // ---------- Edit ----------
+    // The post fills the form (its picture or video still frame in the drop
+    // area); "Simpan perubahan" keeps the new text, date and, if one was
+    // picked, the new picture or video. "Batal" goes back to a new upload.
+    const startEdit = (p) => {
+      reset();
+      editing = p;
+      form.elements.date.value = p.date;
+      conf.fields.forEach((k) => {
+        form.elements[k].value = (k === "body" ? p.body || p.summary : p[k]) || "";
+      });
+      image = p.image;
+      duration = p.duration || 0;
+      preview.src = image;
+      preview.hidden = false;
+      drop.classList.add("has-image");
+      drop.dataset.duration = conf.video ? store.formatDuration(duration) : "";
+      formTitle.textContent = "Edit " + newTitle.replace(/^Upload /, "");
+      submit.textContent = "Simpan perubahan";
+      cancel.hidden = false;
+      form.classList.add("editing");
+      say(conf.video ? "Pilih video baru hanya kalau mau mengganti videonya." : "Pilih gambar baru hanya kalau mau menggantinya.");
+      render();
+      form.scrollIntoView({ behavior: "smooth", block: "start" });
+      form.elements[conf.fields[0]].focus({ preventScroll: true });
+    };
+    const stopEdit = () => {
+      editing = null;
+      reset();
+      formTitle.textContent = newTitle;
+      submit.textContent = submitText;
+      cancel.hidden = true;
+      form.classList.remove("editing");
+      render();
+    };
+    cancel.addEventListener("click", () => { stopEdit(); say(""); });
+    const saveEdit = async (text) => {
+      const id = editing.id;
+      const changes = { date: form.elements.date.value, image, ...text };
+      try {
+        if (conf.video && video) {
+          // New video: saved under a new key first, the old one removed after
+          const oldKey = editing.videoKey || id;
+          const key = id + "-" + Date.now().toString(36);
+          const size = video.size;
+          progress("Mengunggah video baru…", 0, size);
+          try {
+            await store.putVideo(key, video, (done) => progress("Mengunggah video baru…", done, size));
+          } catch (e) {
+            store.deleteVideo(key).catch(() => {});
+            throw e;
+          }
+          store.update(kind, id, { ...changes, duration, videoKey: key });
+          store.deleteVideo(oldKey).catch(() => {});
+        } else {
+          progress("Menyimpan…", 0, 1);
+          store.update(kind, id, changes);
+        }
+        progress("Selesai", 1, 1);
+        hideProgress(true);
+        stopEdit();
+        say("Perubahan disimpan. Sudah tampil di NEX Learning.");
+      } catch (err) {
+        hideProgress();
+        say("Penyimpanan browser penuh. Hapus beberapa post lalu coba lagi.", true);
+      }
+    };
 
     const render = () => {
       const posts = store.list(kind);
@@ -257,7 +344,7 @@
       empty.hidden = posts.length > 0;
       posts.forEach((p) => {
         const li = document.createElement("li");
-        li.className = "mc-item";
+        li.className = "mc-item" + (editing && editing.id === p.id ? " editing" : "");
         const thumb = document.createElement("div");
         thumb.className = "mc-item-thumb mc-item-thumb--" + conf.thumb;
         const img = document.createElement("img");
@@ -290,10 +377,21 @@
         del.addEventListener("click", () => {
           if (!confirm("Hapus post ini dari NEX Learning?")) return;
           store.remove(kind, p.id);
+          if (editing && editing.id === p.id) stopEdit();
           render();
           say("");
         });
-        li.append(thumb, body, del);
+        const edit = document.createElement("button");
+        edit.type = "button";
+        edit.className = "mc-edit";
+        edit.textContent = editing && editing.id === p.id ? "Sedang diedit" : "Edit";
+        edit.disabled = !!(editing && editing.id === p.id);
+        edit.setAttribute("aria-label", "Edit " + title.textContent);
+        edit.addEventListener("click", () => startEdit(p));
+        const actions = document.createElement("div");
+        actions.className = "mc-item-actions";
+        actions.append(edit, del);
+        li.append(thumb, body, actions);
         list.appendChild(li);
       });
     };
