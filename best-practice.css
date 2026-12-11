@@ -190,7 +190,7 @@ html.scroll-page body {
   border-bottom: 1px solid rgba(0, 98, 152, .12);
   font-size: 14px;
 }
-/* Caption, then the description: 4 lines in view, the rest scrolls inside
+/* Caption, then the description: 3 lines in view, the rest scrolls inside
    it; the comments below take the rest of the height */
 .bm-view-text {
   flex: none;
@@ -216,7 +216,7 @@ html.scroll-page body {
 .bm-view-desc {
   --lh: calc(14px * 1.65);
   margin-top: 10px;
-  max-height: calc(4 * var(--lh) + 2px); /* 4 lines */
+  max-height: calc(3 * var(--lh) + 2px); /* 3 lines */
   padding-right: 6px;
   overflow-y: auto;
   font-size: 14px;
