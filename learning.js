@@ -130,12 +130,12 @@
     // › goes to older posts. Posts without a date keep their place at the end.
     let slides = newestFirst([...root.querySelectorAll(".bp-slide")])
       .filter((s, i) => i < SLOTS || (s.remove(), false));
-    // No post yet: grey posts in the same places, and grey bars for the
-    // caption; it does not move and nothing can be clicked
+    // No post yet: grey posts in the same places and grey bars for the
+    // caption. It still moves like a real one (on its own, arrows, dots,
+    // swipe), so its motion can be seen; nothing opens.
     const ghost = !slides.length;
     if (ghost) {
       root.classList.add("ghost");
-      root.setAttribute("aria-hidden", "true");
       slides = Array.from({ length: SLOTS }, () => {
         const s = el("article", "bp-slide");
         s.appendChild(el("div", "bp-thumb"));
@@ -170,7 +170,7 @@
       dots.appendChild(d);
       return d;
     });
-    if (n > 1 && !ghost) caption.after(dots);
+    if (n > 1) caption.after(dots);
 
     // Inspirational Stories are videos: each post gets a ▶ button and its
     // length; ▶ on the middle post plays the video right in its frame (on
@@ -287,7 +287,7 @@
     function autoplay() {
       clearTimeout(timer);
       root.classList.remove("ticking"); // the dot's bar starts again from empty
-      if (ghost || playing || keyFocus || !onScreen || document.hidden || still.matches || n < 2) return;
+      if (playing || keyFocus || !onScreen || document.hidden || still.matches || n < 2) return;
       void root.offsetWidth;
       root.classList.add("ticking");
       timer = setTimeout(() => go(1), AUTO_MS);
@@ -308,14 +308,14 @@
     root.querySelector(".bp-next").addEventListener("click", () => go(1));
     slides.forEach((s) =>
       s.addEventListener("click", () => {
-        if (swiped || ghost) return; // the swipe already moved it
+        if (swiped) return; // the swipe already moved it
         const p = s.dataset.pos;
         if (p === "0" && s.dataset.href) location.href = s.dataset.href; // open it on See All
         else if (p !== "0" && p !== "out") go(Number(p));
       })
     );
     root.addEventListener("keydown", (e) => {
-      if (ghost || e.target.closest("video")) return; // ← → seek in the video
+      if (e.target.closest("video")) return; // ← → seek in the video
       if (e.key === "ArrowLeft") go(-1);
       if (e.key === "ArrowRight") go(1);
     });
@@ -327,7 +327,7 @@
     stage.addEventListener("pointerdown", (e) => {
       swiped = false;
       if (e.target.closest("video")) return; // dragging the video's own controls
-      if (e.pointerType !== "mouse" && !ghost) x0 = e.clientX;
+      if (e.pointerType !== "mouse") x0 = e.clientX;
     });
     stage.addEventListener("pointerup", (e) => {
       if (x0 === null) return;

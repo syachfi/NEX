@@ -452,7 +452,8 @@ html.scroll-page { scroll-behavior: smooth; }
 }
 
 /* ---------- A section with no post yet: its layout in grey (learning.js).
-   Grey pictures, grey bars for the text; nothing moves or opens ---------- */
+   Grey pictures, grey bars for the text. The grey carousels still move
+   (on their own, arrows, dots); nothing opens ---------- */
 .lp-ghost-bar {
   display: block;
   height: .62em;
@@ -463,11 +464,9 @@ html.scroll-page { scroll-behavior: smooth; }
 .bp-caption .lp-ghost-bar { margin-inline: auto; }
 .article-grid.ghost .article-thumb,
 .bp-carousel.ghost .bp-thumb { background: #e6e9ec; }
-.article-grid.ghost .article-card,
-.bp-carousel.ghost .bp-slide { pointer-events: none; }
+.article-grid.ghost .article-card { pointer-events: none; }
 .article-grid.ghost .article-title,
 .article-grid.ghost .article-desc { display: block; }
-.bp-carousel.ghost .bp-arrow { display: none; }
 /* Caption bars: one for Best Practice, title and author for Inspirational */
 .bp-carousel.ghost .bp-caption:not(.is-caption)::before,
 .bp-carousel.ghost [data-field]::before {
