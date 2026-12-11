@@ -16,7 +16,8 @@
  *   NEXContent.comments(postId)                 → [{ id, name, text, at }]
  *   NEXContent.addComment(postId, name, text)   → the new comment
  *   NEXContent.removeComment(postId, commentId)
- *   NEXContent.userName() / setUserName(name)   → the name comments are signed with
+ *   NEXContent.account                          → who is signed in: { name, unit }
+ *   NEXContent.userName()                       → the name comments are signed with
  *   NEXContent.readImage(file)                   → Promise<data URL>
  *   NEXContent.formatDate("2026-12-04")          → "4 Desember 2026"
  *
@@ -102,8 +103,10 @@
     if (!c[postId].length) delete c[postId];
     saveComments(c);
   };
-  const userName = () => localStorage.getItem("nex-user-name") || "";
-  const setUserName = (name) => localStorage.setItem("nex-user-name", name);
+  // The signed-in account. There is no login page yet: for now every
+  // upload and comment is made as this person.
+  const account = Object.freeze({ name: "Muhammad Ja'far Ashshiddiqi", unit: "THB" });
+  const userName = () => account.name;
 
   // ---------- Video files (IndexedDB "nex-media", store "videos") ----------
   let dbp = null;
@@ -227,5 +230,5 @@
     return y && m && d ? `${d} ${MONTHS[m - 1]} ${y}` : "";
   };
 
-  window.NEXContent = { list, add, update, remove, comments, addComment, removeComment, userName, setUserName, readImage, formatDate, readVideo, putVideo, getVideo, deleteVideo, formatDuration };
+  window.NEXContent = { list, add, update, remove, comments, addComment, removeComment, account, userName, readImage, formatDate, readVideo, putVideo, getVideo, deleteVideo, formatDuration };
 })();

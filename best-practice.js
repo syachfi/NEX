@@ -197,7 +197,6 @@
   const cEmpty = view.querySelector(".bm-comment-empty");
   const cCount = view.querySelector(".bm-comments-count");
   const cForm = view.querySelector(".bm-comment-form");
-  const cName = cForm.querySelector(".bm-comment-name");
   const cText = cForm.querySelector(".bm-comment-input");
   const cSend = cForm.querySelector(".bm-comment-send");
   const ago = (t) => {
@@ -220,14 +219,18 @@
     const meta = el("p", "bm-comment-meta");
     const when = el("time", "", ago(c.at));
     when.dateTime = new Date(c.at).toISOString();
-    const del = el("button", "bm-comment-del", "Hapus");
-    del.type = "button";
-    del.addEventListener("click", () => {
-      if (!confirm("Hapus komentar ini?")) return;
-      store.removeComment(postId, c.id);
-      showComments();
-    });
-    meta.append(when, del);
+    meta.append(when);
+    // Only your own comments can be removed
+    if (c.name === store.userName()) {
+      const del = el("button", "bm-comment-del", "Hapus");
+      del.type = "button";
+      del.addEventListener("click", () => {
+        if (!confirm("Hapus komentar ini?")) return;
+        store.removeComment(postId, c.id);
+        showComments();
+      });
+      meta.append(del);
+    }
     body.append(text, meta);
     li.append(av, body);
     return li;
@@ -239,7 +242,6 @@
     cList.replaceChildren(...list.map((c) => commentEl(p.id, c)));
     cCount.textContent = list.length ? "(" + list.length + ")" : "";
     cEmpty.hidden = list.length > 0;
-    cName.hidden = !!store.userName();
     cText.value = "";
     sizeBox();
     if (scrollToEnd) {
@@ -252,10 +254,9 @@
     cText.style.height = "auto";
     // (0 while the view is still closed: then the box keeps its own height)
     cText.style.height = cText.scrollHeight ? Math.min(cText.scrollHeight, 120) + "px" : "";
-    cSend.disabled = !cText.value.trim() || (!cName.hidden && !cName.value.trim());
+    cSend.disabled = !cText.value.trim();
   };
   cText.addEventListener("input", sizeBox);
-  cName.addEventListener("input", sizeBox);
   cText.addEventListener("keydown", (e) => {
     e.stopPropagation(); // ← → move the cursor, not to another post
     if (e.key === "Enter" && !e.shiftKey && !e.isComposing) {
@@ -263,12 +264,10 @@
       cForm.requestSubmit();
     }
   });
-  cName.addEventListener("keydown", (e) => e.stopPropagation());
   cForm.addEventListener("submit", (e) => {
     e.preventDefault();
     const p = all[cur];
     const text = cText.value.trim();
-    if (!cName.hidden && cName.value.trim()) store.setUserName(cName.value.trim());
     const name = store.userName();
     if (!p || !text || !name) return;
     try {

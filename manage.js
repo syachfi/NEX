@@ -48,7 +48,7 @@
   // whether it takes a video (Inspirational Stories) instead of a picture.
   const KINDS = {
     article:       { fields: ["title", "body"],    main: "title", sub: "body",    thumb: "article", missing: "Isi judul dan isi artikelnya." },
-    bestPractice:  { fields: ["name", "unit", "caption", "description"], optional: ["description"], main: "caption", sub: "byline", thumb: "bp", missing: "Isi nama, unit dan caption-nya." },
+    bestPractice:  { fields: ["caption", "description"], optional: ["description"], main: "caption", sub: "byline", thumb: "bp", missing: "Isi caption-nya.", byAccount: true },
     inspirational: { fields: ["title", "author"],  main: "title", sub: "author",  thumb: "is",      missing: "Isi judul dan nama penulisnya.", video: true },
   };
 
@@ -250,7 +250,9 @@
           await store.putVideo(post.id, video, (done) => progress("Mengunggah video…", done, size));
         } else {
           progress("Mengunggah gambar…", 0, 1);
-          post = store.add(kind, { date: today(), image, ...text });
+          // Best Practice: name and unit come from the signed-in account
+          const who = conf.byAccount ? { name: store.account.name, unit: store.account.unit } : {};
+          post = store.add(kind, { date: today(), image, ...who, ...text });
         }
         progress("Selesai", 1, 1);
         reset();

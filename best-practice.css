@@ -274,15 +274,6 @@ html.scroll-page body {
   border-top: 1px solid rgba(0, 98, 152, .12);
   background: #fff;
 }
-.bm-comment-name {
-  height: 34px;
-  padding: 0 12px;
-  border: 1px solid rgba(0, 98, 152, .2);
-  border-radius: 10px;
-  font: 500 13px var(--font);
-  color: var(--nex-blue);
-}
-.bm-comment-name[hidden] { display: none; }
 .bm-comment-row { display: flex; align-items: flex-end; gap: 10px; }
 .bm-comment-me {
   flex: none;
@@ -306,9 +297,7 @@ html.scroll-page body {
   color: #1f2d38;
 }
 .bm-comment-input::placeholder { color: rgba(31, 45, 56, .5); }
-.bm-comment-input:focus,
-.bm-comment-name:focus { outline: none; }
-.bm-comment-name:focus { border-color: var(--nex-blue); }
+.bm-comment-input:focus { outline: none; }
 .bm-comment-send {
   flex: none;
   height: 36px;
