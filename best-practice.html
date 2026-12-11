@@ -48,11 +48,12 @@
           <span class="bm-byline"></span>
           <time class="bm-date"></time>
         </div>
-        <!-- Two parts, each scrolling on its own: caption + description, then
-             the comments (their title stays put); the comment box at the bottom -->
-        <div class="bm-view-text bm-view-scroll" tabindex="0" aria-label="Caption dan deskripsi">
+        <!-- Caption, then the description in 4 lines (scrolls for the rest),
+             then the comments, which take the rest of the height and scroll
+             on their own (their title stays put); the comment box at the bottom -->
+        <div class="bm-view-text">
           <h2 class="bm-view-caption" id="bm-view-caption"></h2>
-          <div class="bm-view-desc"></div>
+          <div class="bm-view-desc" tabindex="0" aria-label="Deskripsi"></div>
         </div>
         <section class="bm-comments" aria-labelledby="bm-comments-title">
           <h3 class="bm-comments-title" id="bm-comments-title">Komentar <span class="bm-comments-count"></span></h3>

@@ -159,7 +159,8 @@
       });
       return para;
     }));
-    view.querySelector(".bm-view-text").scrollTop = 0;
+    desc.scrollTop = 0;
+    desc.hidden = !desc.childElementCount; // no description: only the caption
     showComments();
     prev.disabled = k === 0;
     next.disabled = k === all.length - 1;
