@@ -175,12 +175,27 @@ html.scroll-page body {
   border-radius: 8px;
 }
 .bm-view-ph { height: 100%; max-width: 100%; border-radius: 12px; background: #d9d9d9; }
+/* Right side, like Instagram on desktop: who / when at the top, then the
+   part that scrolls (caption, description, comments), the comment box at
+   the bottom */
 .bm-view-info {
+  display: flex;
+  flex-direction: column;
   min-height: 0;
-  padding: 32px 32px 36px;
+}
+.bm-view-info .bm-who {
+  flex: none;
+  margin-top: 0;
+  padding: 22px 64px 18px 24px;
+  border-bottom: 1px solid rgba(0, 98, 152, .12);
+  font-size: 14px;
+}
+.bm-view-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 4px 24px 24px;
   overflow-y: auto;
 }
-.bm-view-info .bm-who { margin-top: 0; padding-right: 32px; font-size: 14px; }
 .bm-view-info .bm-avatar { width: 34px; height: 34px; font-size: 12.5px; }
 /* Name on the first line, the date under it */
 .bm-view-info .bm-who { flex-wrap: wrap; gap: 0 12px; }
@@ -202,6 +217,93 @@ html.scroll-page body {
   overflow-wrap: anywhere;
 }
 .bm-view-desc p + p { margin-top: 1em; }
+
+/* Comments */
+.bm-comments { margin-top: 28px; padding-top: 20px; border-top: 1px solid rgba(0, 98, 152, .12); }
+.bm-comments-title { font-size: 15px; font-weight: 700; }
+.bm-comments-count { font-weight: 500; opacity: .6; }
+.bm-comment-list { list-style: none; margin: 0; padding: 0; }
+.bm-comment { display: flex; gap: 10px; margin-top: 16px; }
+.bm-comment .bm-avatar { width: 30px; height: 30px; font-size: 11px; }
+.bm-comment-body { min-width: 0; flex: 1; }
+.bm-comment-text { font-size: 14px; line-height: 1.5; color: #1f2d38; overflow-wrap: anywhere; white-space: pre-line; }
+.bm-comment-name-txt { color: var(--nex-blue); font-weight: 700; }
+.bm-comment-meta { display: flex; gap: 14px; margin-top: 4px; font-size: 12px; color: rgba(31, 45, 56, .55); }
+.bm-comment-del {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: 600 12px var(--font);
+  color: inherit;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity .15s ease, color .15s ease;
+}
+.bm-comment:hover .bm-comment-del,
+.bm-comment-del:focus-visible { opacity: 1; }
+.bm-comment-del:hover,
+.bm-comment-del:focus-visible { color: #c0392b; outline: none; }
+@media (hover: none) { .bm-comment-del { opacity: 1; } }
+.bm-comment-empty { margin-top: 10px; font-size: 14px; color: rgba(31, 45, 56, .55); }
+.bm-comment-empty[hidden] { display: none; }
+
+/* The comment box: (name, once) then my photo, the text, "Kirim" */
+.bm-comment-form {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 16px 14px 24px;
+  border-top: 1px solid rgba(0, 98, 152, .12);
+  background: #fff;
+}
+.bm-comment-name {
+  height: 34px;
+  padding: 0 12px;
+  border: 1px solid rgba(0, 98, 152, .2);
+  border-radius: 10px;
+  font: 500 13px var(--font);
+  color: var(--nex-blue);
+}
+.bm-comment-name[hidden] { display: none; }
+.bm-comment-row { display: flex; align-items: flex-end; gap: 10px; }
+.bm-comment-me {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  margin-bottom: 3px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 18%;
+  background: #eef2f5;
+}
+.bm-comment-input {
+  flex: 1;
+  min-width: 0;
+  max-height: 120px;
+  padding: 8px 0;
+  border: 0;
+  resize: none;
+  background: none;
+  font: 400 14px/1.45 var(--font);
+  color: #1f2d38;
+}
+.bm-comment-input::placeholder { color: rgba(31, 45, 56, .5); }
+.bm-comment-input:focus,
+.bm-comment-name:focus { outline: none; }
+.bm-comment-name:focus { border-color: var(--nex-blue); }
+.bm-comment-send {
+  flex: none;
+  height: 36px;
+  padding: 0 4px 0 8px;
+  border: 0;
+  background: none;
+  font: 700 14px var(--font);
+  color: var(--nex-blue);
+  cursor: pointer;
+}
+.bm-comment-send:disabled { opacity: .35; cursor: default; }
+.bm-comment-send:not(:disabled):hover { text-decoration: underline; text-underline-offset: 3px; }
 
 .bm-view-close,
 .bm-view-nav {
@@ -275,8 +377,11 @@ html.scroll-page body {
   .bm-view-media { height: auto; max-height: 60vh; padding: 56px 16px 16px; }
   .bm-view-media img { max-height: calc(60vh - 72px); }
   .bm-view-ph { height: auto; width: 60%; }
-  .bm-view-info { overflow: visible; padding: 20px 20px 32px; }
-  .bm-view-info .bm-who { padding-right: 0; }
+  .bm-view-info { display: block; }
+  .bm-view-info .bm-who { padding: 18px 20px 14px; }
+  .bm-view-scroll { overflow: visible; padding: 4px 20px 20px; }
+  /* The comment box stays at the bottom of the screen */
+  .bm-comment-form { position: sticky; bottom: 0; padding: 10px 12px 12px 16px; }
   .bm-view-nav { top: calc(30vh + 20px); }
   .bm-view-prev { left: 8px; }
   .bm-view-next { right: 8px; }

@@ -35,8 +35,10 @@
     <p class="bm-more-wrap"><button type="button" class="bm-more" hidden>Muat lebih banyak</button></p>
   </main>
 
-  <!-- One post, large: picture on the left, who / when / caption / full
-       description on the right; ‹ › go to the newer / older post -->
+  <!-- One post, large (like Instagram on desktop): picture on the left; on
+       the right who / when, then caption, full description and comments,
+       and the comment box at the bottom. ‹ › go to the newer / older post.
+       Comments are kept in this browser (components/content-store.js). -->
   <dialog class="bm-view" aria-labelledby="bm-view-caption">
     <div class="bm-view-box">
       <div class="bm-view-media"></div>
@@ -46,8 +48,24 @@
           <span class="bm-byline"></span>
           <time class="bm-date"></time>
         </div>
-        <h2 class="bm-view-caption" id="bm-view-caption"></h2>
-        <div class="bm-view-desc"></div>
+        <!-- Caption, description and comments scroll; the comment box stays at the bottom -->
+        <div class="bm-view-scroll">
+          <h2 class="bm-view-caption" id="bm-view-caption"></h2>
+          <div class="bm-view-desc"></div>
+          <section class="bm-comments" aria-labelledby="bm-comments-title">
+            <h3 class="bm-comments-title" id="bm-comments-title">Komentar <span class="bm-comments-count"></span></h3>
+            <ul class="bm-comment-list"></ul>
+            <p class="bm-comment-empty">Belum ada komentar. Jadilah yang pertama.</p>
+          </section>
+        </div>
+        <form class="bm-comment-form" novalidate>
+          <input class="bm-comment-name" type="text" name="name" maxlength="40" placeholder="Nama kamu (sekali saja)" autocomplete="name" aria-label="Nama kamu" />
+          <div class="bm-comment-row">
+            <img class="bm-comment-me" src="assets/avatar.png" alt="" />
+            <textarea class="bm-comment-input" name="text" rows="1" maxlength="1000" placeholder="Tambahkan komentar…" aria-label="Tulis komentar"></textarea>
+            <button class="bm-comment-send" type="submit" disabled>Kirim</button>
+          </div>
+        </form>
       </div>
     </div>
     <button type="button" class="bm-view-close" aria-label="Tutup">

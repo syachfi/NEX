@@ -9,7 +9,14 @@
  *   NEXContent.list("article" | "bestPractice" | "inspirational")  → newest first
  *   NEXContent.add(kind, { date, image, title, summary | caption | author })
  *   NEXContent.update(kind, id, changes)        → the post after the change
- *   NEXContent.remove(kind, id)
+ *   NEXContent.remove(kind, id)                 (also removes its comments)
+ *
+ * Comments on a post (Best Practice, opened large), oldest first, kept in
+ * this browser too (localStorage "nex-comments-v1"):
+ *   NEXContent.comments(postId)                 → [{ id, name, text, at }]
+ *   NEXContent.addComment(postId, name, text)   → the new comment
+ *   NEXContent.removeComment(postId, commentId)
+ *   NEXContent.userName() / setUserName(name)   → the name comments are signed with
  *   NEXContent.readImage(file)                   → Promise<data URL>
  *   NEXContent.formatDate("2026-12-04")          → "4 Desember 2026"
  *
@@ -70,7 +77,33 @@
     data[kind] = data[kind].filter((p) => p.id !== id);
     save(data);
     deleteVideo((post && post.videoKey) || id).catch(() => {});
+    const c = loadComments();
+    if (c[id]) { delete c[id]; saveComments(c); }
   };
+
+  // ---------- Comments ----------
+  const CKEY = "nex-comments-v1";
+  const loadComments = () => {
+    try { return JSON.parse(localStorage.getItem(CKEY)) || {}; } catch (e) { return {}; }
+  };
+  const saveComments = (c) => localStorage.setItem(CKEY, JSON.stringify(c));
+  const comments = (postId) => (loadComments()[postId] || []).slice();
+  // Throws if the browser's storage is full.
+  const addComment = (postId, name, text) => {
+    const c = loadComments();
+    const item = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name, text, at: Date.now() };
+    (c[postId] = c[postId] || []).push(item);
+    saveComments(c);
+    return item;
+  };
+  const removeComment = (postId, commentId) => {
+    const c = loadComments();
+    c[postId] = (c[postId] || []).filter((x) => x.id !== commentId);
+    if (!c[postId].length) delete c[postId];
+    saveComments(c);
+  };
+  const userName = () => localStorage.getItem("nex-user-name") || "";
+  const setUserName = (name) => localStorage.setItem("nex-user-name", name);
 
   // ---------- Video files (IndexedDB "nex-media", store "videos") ----------
   let dbp = null;
@@ -194,5 +227,5 @@
     return y && m && d ? `${d} ${MONTHS[m - 1]} ${y}` : "";
   };
 
-  window.NEXContent = { list, add, update, remove, readImage, formatDate, readVideo, putVideo, getVideo, deleteVideo, formatDuration };
+  window.NEXContent = { list, add, update, remove, comments, addComment, removeComment, userName, setUserName, readImage, formatDate, readVideo, putVideo, getVideo, deleteVideo, formatDuration };
 })();
