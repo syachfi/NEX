@@ -208,7 +208,7 @@ html.scroll-page body {
 .bm-view-info .bm-sub { flex-basis: 100%; padding-left: 42px; font-size: 12px; }
 .bm-view-info .bm-unit { font-weight: 600; opacity: .85; }
 .bm-view-info .bm-date { padding: 0; font-size: inherit; }
-.bm-view-info .bm-unit:not(:empty)::after { content: " · "; font-weight: 400; opacity: .6; }
+.bm-view-info .bm-unit:not(:empty)::after { content: "·"; margin: 0 8px; font-weight: 400; opacity: .6; }
 .bm-view-caption {
   margin-top: 18px;
   font-size: 16px;
