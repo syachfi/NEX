@@ -49,7 +49,7 @@
   const KINDS = {
     article:       { fields: ["title", "body"],    main: "title", sub: "body",    thumb: "article", missing: "Isi judul dan isi artikelnya." },
     bestPractice:  { fields: ["caption", "description"], optional: ["description"], main: "caption", sub: "byline", thumb: "bp", missing: "Isi caption-nya.", byAccount: true },
-    inspirational: { fields: ["title", "author", "description"], optional: ["description"], main: "title", sub: "author",  thumb: "is",      missing: "Isi judul dan nama penulisnya.", video: true },
+    inspirational: { fields: ["title", "description"], optional: ["description"], main: "title", sub: "byline", thumb: "is", missing: "Isi judulnya.", video: true, byAccount: true },
   };
 
   // ---------- One panel per section ----------
@@ -243,15 +243,16 @@
       }
       let post = null;
       try {
+        // Best Practice and Inspirational Stories: name and unit come from
+        // the signed-in account
+        const who = conf.byAccount ? { name: store.account.name, unit: store.account.unit } : {};
         if (conf.video) {
           const size = video.size;
           progress("Mengunggah video…", 0, size);
-          post = store.add(kind, { date: today(), image, ...text, duration, video: true });
+          post = store.add(kind, { date: today(), image, ...who, ...text, duration, video: true });
           await store.putVideo(post.id, video, (done) => progress("Mengunggah video…", done, size));
         } else {
           progress("Mengunggah gambar…", 0, 1);
-          // Best Practice: name and unit come from the signed-in account
-          const who = conf.byAccount ? { name: store.account.name, unit: store.account.unit } : {};
           post = store.add(kind, { date: today(), image, ...who, ...text });
         }
         progress("Selesai", 1, 1);
@@ -362,8 +363,9 @@
         if (conf.sub) {
           const sub = document.createElement("p");
           sub.className = "mc-item-desc";
-          // "byline": name · unit (Best Practice); older articles kept a "summary"
-          const byline = [p.name, p.unit].filter(Boolean).join(" · ") || "Tanpa nama";
+          // "byline": name · unit (older videos kept a typed "author");
+          // older articles kept a "summary"
+          const byline = [p.name, p.unit].filter(Boolean).join(" · ") || p.author || "Tanpa nama";
           sub.textContent = (conf.sub === "byline" ? byline : p[conf.sub] || p.summary || "").replace(/\s+/g, " "); // older articles kept a "summary"
           body.appendChild(sub);
         }

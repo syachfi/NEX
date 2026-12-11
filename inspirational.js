@@ -1,7 +1,7 @@
 /* Inspirational Stories list (inspirational.html): every video uploaded on
    Manage Content, newest first. The newest one large at the top (only with
    no search and "Terbaru"), the others in a grid of 4, 12 at a time with
-   "Muat lebih banyak". The search filters on title and author. A card opens
+   "Muat lebih banyak". The search filters on title, name, unit and description. A card opens
    the video large and plays it; comments under the title, as on Best
    Practice. ?id=<post id> opens that video. */
 (() => {
@@ -73,8 +73,10 @@
       open(p);
     });
   };
-  // "Nama - Unit" (Manage Content's Penulis) → { name, unit }
+  // Who posted it: the account's name and unit, saved with the post.
+  // Older videos kept a typed "Nama - Unit" instead.
   const who = (p) => {
+    if (p.name) return { name: p.name, unit: p.unit || "" };
     const a = (p.author || "").trim();
     const m = a.match(/^(.*\S)\s+[-–—]\s+(\S[^-–—]*)$/);
     return m ? { name: m[1], unit: m[2].trim() } : { name: a || "Tanpa nama", unit: "" };
@@ -116,7 +118,7 @@
   let featured = null;
   function show() {
     const q = search.value.trim().toLowerCase();
-    list = q ? all.filter((p) => ((p.title || "") + " " + (p.author || "") + " " + (p.description || "")).toLowerCase().includes(q)) : all.slice();
+    list = q ? all.filter((p) => ([p.title, p.name, p.unit, p.author, p.description].filter(Boolean).join(" ")).toLowerCase().includes(q)) : all.slice();
     if (sort.value === "old") list.reverse();
     // The newest at the top, large, only when the list starts from it
     featured = !q && sort.value === "new" && list.length ? list[0] : null;
