@@ -30,7 +30,11 @@
     const av = box.querySelector(".bm-avatar");
     av.textContent = BP.initials(p);
     av.style.background = colour(p.name);
-    box.querySelector(".bm-byline").textContent = BP.byline(p);
+    // The large view has the name on top and "UNIT · date" under it;
+    // the cards keep "Name · UNIT" on one line
+    const unit = box.querySelector(".bm-unit");
+    if (unit) unit.textContent = p.unit || "";
+    box.querySelector(".bm-byline").textContent = unit ? (p.name || "Tanpa nama") : BP.byline(p);
     const t = box.querySelector(".bm-date");
     t.textContent = dateText;
     t.dateTime = p.date;

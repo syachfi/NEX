@@ -201,11 +201,14 @@ html.scroll-page body {
 .bm-comments-scroll:focus,
 .bm-view-box:focus { outline: none; box-shadow: none; }
 .bm-view-info .bm-avatar { width: 30px; height: 30px; font-size: 11px; }
-/* Name on the first line, the date under it */
+/* Name on the first line, "UNIT · date" under it */
 .bm-view-info .bm-who { flex-wrap: wrap; gap: 0 12px; }
 .bm-view-info .bm-avatar { grid-row: span 2; }
 .bm-view-info .bm-byline { flex-basis: calc(100% - 42px); white-space: normal; }
-.bm-view-info .bm-date { flex-basis: 100%; padding-left: 42px; font-size: 12px; }
+.bm-view-info .bm-sub { flex-basis: 100%; padding-left: 42px; font-size: 12px; }
+.bm-view-info .bm-unit { font-weight: 600; opacity: .85; }
+.bm-view-info .bm-date { padding: 0; font-size: inherit; }
+.bm-view-info .bm-unit:not(:empty)::after { content: " · "; font-weight: 400; opacity: .6; }
 .bm-view-caption {
   margin-top: 18px;
   font-size: 16px;
