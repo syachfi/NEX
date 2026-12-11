@@ -7,7 +7,7 @@
 (() => {
   const PER_PAGE = 9;
   const store = window.NEXContent;
-  const A = window.NEXArticles; // samples + uploads (components/articles.js)
+  const A = window.NEXArticles; // uploads (components/articles.js)
   const all = A.all();
 
   const grid = document.querySelector(".ap-grid");
@@ -103,4 +103,16 @@
     search.focus();
   });
   show(page);
+
+  // No article yet: no search or sort, a note with a link to Manage Content
+  if (!all.length) {
+    document.querySelector(".ap-tools").hidden = true;
+    empty.querySelector(".ap-empty-title").textContent = "Belum ada article";
+    empty.querySelector(".ap-empty-text").textContent = "Article yang di-upload di Manage Content akan tampil di sini.";
+    const link = document.createElement("a");
+    link.className = "ap-empty-clear";
+    link.href = "manage.html?tab=article";
+    link.textContent = "Upload di Manage Content";
+    empty.querySelector(".ap-empty-clear").replaceWith(link);
+  }
 })();

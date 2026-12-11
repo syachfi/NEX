@@ -110,6 +110,12 @@ html.scroll-page body {
 }
 .bm-card:focus-visible { outline: 2px solid var(--nex-blue); outline-offset: 6px; border-radius: 16px; }
 
+/* No post yet */
+.bm-empty { margin-top: 64px; text-align: center; }
+.bm-empty-title { font-size: 22px; font-weight: 600; }
+.bm-empty-text { margin-top: 6px; margin-bottom: 20px; font-size: 15px; opacity: .7; }
+.bm-empty .bm-more { display: inline-flex; align-items: center; text-decoration: none; }
+
 /* "Muat lebih banyak" */
 .bm-more-wrap { margin-top: 56px; text-align: center; }
 .bm-more {

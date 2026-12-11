@@ -451,6 +451,34 @@ html.scroll-page { scroll-behavior: smooth; }
   text-overflow: ellipsis;
 }
 
+/* ---------- A section with no post yet: a dashed box with a link to
+   Manage Content, in place of the posts ---------- */
+.lp-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(12 * var(--s));
+  min-height: calc(320 * var(--s));
+  margin-top: calc(36 * var(--s));
+  border: 1.5px dashed rgba(0, 98, 152, .25);
+  border-radius: calc(20 * var(--s));
+  text-align: center;
+}
+.lp-empty-text { font-size: max(calc(20 * var(--s)), 15px); font-weight: 600; }
+.lp-empty-link {
+  font-size: max(calc(16 * var(--s)), 14px);
+  font-weight: 600;
+  color: inherit;
+  opacity: .75;
+  text-underline-offset: 3px;
+}
+.lp-empty-link:hover,
+.lp-empty-link:focus-visible { opacity: 1; }
+.bp-carousel[hidden], .article-grid[hidden] { display: none; }
+/* One post: nothing to move to */
+.bp-carousel.single .bp-arrow { display: none; }
+
 /* ---------- Hover: the picture grows a little inside its frame (Article
    and the middle carousel post); an Article title gets a thin underline.
    Only with a mouse (touch screens have no hover). ---------- */
@@ -557,4 +585,5 @@ html.scroll-page { scroll-behavior: smooth; }
   .is-author { margin-top: 6px; font-size: 13px; line-height: 18px; }
   .see-all { height: 34px; margin-top: 24px; padding: 0 12px 0 16px; gap: 6px; border-radius: 17px; font-size: 13px; line-height: 18px; }
   .see-all img { width: 14px; height: 14px; }
+  .lp-empty { min-height: 200px; margin-top: 24px; gap: 8px; border-radius: 16px; }
 }

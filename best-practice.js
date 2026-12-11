@@ -2,7 +2,7 @@
    Each post goes into the shortest column, in order, so the newest posts
    fill the top row from left to right and the rest follow below. 4 columns
    on wide screens, 3 on tablets, 2 on phones. Pictures keep their own
-   shape (samples: their "shape"). A click opens the post large. */
+   shape. A click opens the post large. */
 (() => {
   const BP = window.NEXBestPractice;
   const store = window.NEXContent;
@@ -37,6 +37,16 @@
   };
 
   document.querySelector(".bm-count").textContent = `${all.length} post`;
+  // No post yet: a note with a link to Manage Content
+  if (!all.length) {
+    const box = el("div", "bm-empty");
+    box.append(el("p", "bm-empty-title", "Belum ada best practice"), el("p", "bm-empty-text", "Best practice yang di-upload di Manage Content akan tampil di sini."));
+    const link = el("a", "bm-more", "Upload di Manage Content");
+    link.href = "manage.html?tab=best-practice";
+    box.appendChild(link);
+    grid.replaceWith(box);
+    return;
+  }
 
   // ---------- Cards (made once, then moved between columns) ----------
   const cards = new Map();

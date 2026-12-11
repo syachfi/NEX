@@ -160,7 +160,11 @@ html.scroll-page body {
 .ap-empty[hidden] { display: none; }
 .ap-empty-title { font-size: 22px; font-weight: 600; }
 .ap-empty-text { margin-top: 6px; font-size: 15px; opacity: .7; }
+.ap-tools[hidden] { display: none; }
 .ap-empty-clear {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
   margin-top: 20px;
   height: 44px;
   padding: 0 24px;

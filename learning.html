@@ -35,26 +35,8 @@
     <section class="lp-section" id="article" data-nav-section="Article">
       <h2 class="lp-section-title" data-node-id="2555:82">Article</h2>
 
-      <div class="article-grid">
-        <article class="article-card" data-date="2026-12-04">
-          <div class="article-thumb" data-node-id="2503:82"></div>
-          <p class="article-date" data-node-id="2503:101">4 Desember 2026</p>
-          <h3 class="article-title" data-node-id="2503:93">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi...</h3>
-          <p class="article-desc" data-node-id="2503:94">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi vitae pharetra nisl. Proin condimentum, est eu placerat tempor, lorem nisi bibendum turpis, aliquam laoreet sapien massa ut odio. Duis congue lacinia libero, id congue dolor efficitur quis.</p>
-        </article>
-        <article class="article-card" data-date="2026-12-03">
-          <div class="article-thumb" data-node-id="2503:83"></div>
-          <p class="article-date">3 Desember 2026</p>
-          <h3 class="article-title" data-node-id="2503:95">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi...</h3>
-          <p class="article-desc" data-node-id="2503:96">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi vitae pharetra nisl. Proin condimentum, est eu placerat tempor, lorem nisi bibendum turpis, aliquam laoreet sapien massa ut odio. Duis congue lacinia libero, id congue dolor efficitur quis.</p>
-        </article>
-        <article class="article-card" data-date="2026-12-02">
-          <div class="article-thumb" data-node-id="2503:85"></div>
-          <p class="article-date">2 Desember 2026</p>
-          <h3 class="article-title" data-node-id="2503:98">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi...</h3>
-          <p class="article-desc" data-node-id="2503:99">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi vitae pharetra nisl. Proin condimentum, est eu placerat tempor, lorem nisi bibendum turpis, aliquam laoreet sapien massa ut odio. Duis congue lacinia libero, id congue dolor efficitur quis.</p>
-        </article>
-      </div>
+      <!-- The newest three articles (components/articles.js), filled by learning.js -->
+      <div class="article-grid"></div>
 
       <a class="see-all" href="article.html" data-node-id="2503:102">
         <span>See All</span>
@@ -68,17 +50,13 @@
          The newest post (data-date, YYYY-MM-DD) starts in the middle; › goes
          to older posts. Every frame is 3:4 (portrait 4:3): an uploaded picture
          of any shape (9:16, 2:3, 19:6, …) is shown whole inside it, on white.
-         Put a picture in a slot as <div class="bp-thumb"><img src="…" alt="…" /></div>. -->
+         Posts are uploaded on Manage Content (components/best-practices.js);
+         with none yet the section says so. -->
     <section class="lp-section" id="best-practice" data-nav-section="Best Practice">
       <h2 class="lp-section-title">Best Practice</h2>
 
       <div class="bp-carousel" data-carousel="best-practice" aria-roledescription="carousel" aria-label="Best Practice">
         <div class="bp-stage">
-          <article class="bp-slide" data-date="2026-12-04" data-caption="Best Practice 1 · Lorem ipsum dolor sit amet, consectetur adipiscing"><div class="bp-thumb"></div></article>
-          <article class="bp-slide" data-date="2026-12-03" data-caption="Best Practice 2 · Lorem ipsum dolor sit amet, consectetur adipiscing"><div class="bp-thumb"></div></article>
-          <article class="bp-slide" data-date="2026-12-02" data-caption="Best Practice 3 · Lorem ipsum dolor sit amet, consectetur adipiscing"><div class="bp-thumb"></div></article>
-          <article class="bp-slide" data-date="2026-12-01" data-caption="Best Practice 4 · Lorem ipsum dolor sit amet, consectetur adipiscing"><div class="bp-thumb"></div></article>
-          <article class="bp-slide" data-date="2026-11-30" data-caption="Best Practice 5 · Lorem ipsum dolor sit amet, consectetur adipiscing"><div class="bp-thumb"></div></article>
 
           <button class="bp-arrow bp-prev" type="button" aria-label="Sebelumnya">
             <svg viewBox="0 0 14 24" aria-hidden="true"><path d="M12 2 2 12l10 10" /></svg>
@@ -101,17 +79,13 @@
          title (data-title) and author (data-author). 5 slots, newest first.
          The posts are videos: every frame is 16:9 like a video player, with
          ▶ and the length; the video (any shape) plays in the middle frame,
-         on black. Uploaded on Manage Content (video kept in IndexedDB). -->
+         on black. Uploaded on Manage Content (video kept in IndexedDB); with
+         none yet the section says so. -->
     <section class="lp-section" id="inspirational-stories" data-nav-section="Inspirational Stories">
       <h2 class="lp-section-title" data-node-id="2555:88">Inspirational Stories</h2>
 
       <div class="bp-carousel is-carousel" data-carousel="inspirational" aria-roledescription="carousel" aria-label="Inspirational Stories">
         <div class="bp-stage">
-          <article class="bp-slide" data-date="2026-12-04" data-title="Inspirational Story 1 - Aircraft Maintenance Planner Heroes - Hajj Project 2025 Report" data-author="Muhammad Ja’far Ashshidiqi - JKTTHB"><div class="bp-thumb"></div></article>
-          <article class="bp-slide" data-date="2026-12-03" data-title="Inspirational Story 2 - Aircraft Maintenance Planner Heroes - Hajj Project 2025 Report" data-author="Muhammad Ja’far Ashshidiqi - JKTTHB"><div class="bp-thumb"></div></article>
-          <article class="bp-slide" data-date="2026-12-02" data-title="Inspirational Story 3 - Aircraft Maintenance Planner Heroes - Hajj Project 2025 Report" data-author="Muhammad Ja’far Ashshidiqi - JKTTHB"><div class="bp-thumb"></div></article>
-          <article class="bp-slide" data-date="2026-12-01" data-title="Inspirational Story 4 - Aircraft Maintenance Planner Heroes - Hajj Project 2025 Report" data-author="Muhammad Ja’far Ashshidiqi - JKTTHB"><div class="bp-thumb"></div></article>
-          <article class="bp-slide" data-date="2026-11-30" data-title="Inspirational Story 5 - Aircraft Maintenance Planner Heroes - Hajj Project 2025 Report" data-author="Muhammad Ja’far Ashshidiqi - JKTTHB"><div class="bp-thumb"></div></article>
 
           <button class="bp-arrow bp-prev" type="button" aria-label="Sebelumnya">
             <svg viewBox="0 0 14 24" aria-hidden="true"><path d="M12 2 2 12l10 10" /></svg>

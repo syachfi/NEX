@@ -18,9 +18,9 @@
     "inspirational": { X: [0, 1.4265, 2.3], K: [1, 0.5906, 0.5906], kind: "inspirational" },
   };
 
-  // Posts uploaded on Manage Content (components/content-store.js), newest
-  // first. They join the sample posts below; on the same date an upload
-  // comes before a sample.
+  // Every post is uploaded on Manage Content (components/content-store.js),
+  // newest first; there are no sample posts. A section with no post yet
+  // says so, with a link to Manage Content (emptyNote).
   const store = window.NEXContent;
   const uploads = (kind) => (store ? store.list(kind) : []);
   const el = (tag, cls, text) => {
@@ -36,21 +36,35 @@
     box.appendChild(img);
     return box;
   };
-  // Newest date first; uploads (already newest first) before samples.
+  const emptyNote = (what, tab) => {
+    const box = el("div", "lp-empty");
+    box.append(el("p", "lp-empty-text", "Belum ada " + what + "."));
+    const a = el("a", "lp-empty-link", "Upload di Manage Content");
+    a.href = "manage.html?tab=" + tab;
+    box.appendChild(a);
+    return box;
+  };
+  // Newest date first (uploads are already newest first).
   const newestFirst = (items) =>
     items
       .map((x, i) => ({ x, i, d: x.dataset.date || "", u: x.dataset.uploaded ? 0 : 1 }))
       .sort((a, b) => (b.d > a.d ? 1 : b.d < a.d ? -1 : a.u - b.u || a.i - b.i))
       .map((o) => o.x);
 
-  // Article: the newest three (samples + uploads, components/articles.js),
+  // Article: the newest three (components/articles.js),
   // each a link to the full article. The card shows the start of its text,
   // cut at 3 lines with "…" and the title at 2 (learning.css). Phones show
   // only the first one; desktop shows all three.
   const A = window.NEXArticles;
   document.querySelectorAll(".article-grid").forEach((grid) => {
-    if (!A) return; // keeps the sample cards in the page
-    grid.replaceChildren(...A.all().slice(0, 3).map((p) => {
+    if (!A) return;
+    const list = A.all();
+    if (!list.length) {
+      grid.hidden = true;
+      grid.after(emptyNote("article", "article"));
+      return;
+    }
+    grid.replaceChildren(...list.slice(0, 3).map((p) => {
       const card = el("a", "article-card");
       card.href = A.href(p.id);
       const thumb = el("div", "article-thumb");
@@ -69,12 +83,11 @@
     const { X, K, kind } = LAYOUTS[root.dataset.carousel] || LAYOUTS["best-practice"];
     const vis = X.length - 2; // positions in view on each side
 
-    // Uploaded posts join the samples; the newest fill the SLOTS slots.
+    // The newest uploaded posts fill the SLOTS slots.
     const stage0 = root.querySelector(".bp-stage");
     const arrow = root.querySelector(".bp-prev");
     // Best Practice: the newest posts of components/best-practices.js
-    // (samples + uploads, the same as on See All) in place of the samples
-    // in the page; the middle post opens on See All.
+    // (the same as on See All); the middle post opens on See All.
     const BP = kind === "bestPractice" && window.NEXBestPractice;
     if (BP) {
       root.querySelectorAll(".bp-slide").forEach((x) => x.remove());
@@ -110,6 +123,13 @@
     const fields = [...caption.querySelectorAll("[data-field]")];
     const n = slides.length;
     let cur = 0;
+    // No post yet: the note in place of the carousel; one post: no arrows
+    if (!n) {
+      root.hidden = true;
+      root.after(kind === "bestPractice" ? emptyNote("best practice", "best-practice") : emptyNote("inspirational story", "inspirational"));
+      return;
+    }
+    root.classList.toggle("single", n < 2);
 
     // Dots under the caption, one per post: the current one is a short bar
     // that fills up while it waits for the next post (AUTO_MS); a click on
@@ -337,7 +357,7 @@
       });
     }, { rootMargin: "0px 0px -15% 0px" });
     document.querySelectorAll(".lp-section").forEach((sec) => {
-      const parts = sec.querySelectorAll(".lp-section-title, .article-card, .bp-carousel, .see-all");
+      const parts = sec.querySelectorAll(".lp-section-title, .article-card, .bp-carousel:not([hidden]), .lp-empty, .see-all");
       parts.forEach((p, i) => { p.classList.add("rv"); p.style.setProperty("--rv-i", i); });
       io.observe(sec);
     });
