@@ -48,16 +48,19 @@
           <span class="bm-byline"></span>
           <time class="bm-date"></time>
         </div>
-        <!-- Caption, description and comments scroll; the comment box stays at the bottom -->
-        <div class="bm-view-scroll">
+        <!-- Two parts, each scrolling on its own: caption + description, then
+             the comments (their title stays put); the comment box at the bottom -->
+        <div class="bm-view-text bm-view-scroll" tabindex="0" aria-label="Caption dan deskripsi">
           <h2 class="bm-view-caption" id="bm-view-caption"></h2>
           <div class="bm-view-desc"></div>
-          <section class="bm-comments" aria-labelledby="bm-comments-title">
-            <h3 class="bm-comments-title" id="bm-comments-title">Komentar <span class="bm-comments-count"></span></h3>
+        </div>
+        <section class="bm-comments" aria-labelledby="bm-comments-title">
+          <h3 class="bm-comments-title" id="bm-comments-title">Komentar <span class="bm-comments-count"></span></h3>
+          <div class="bm-comments-scroll" tabindex="0" aria-label="Komentar">
             <ul class="bm-comment-list"></ul>
             <p class="bm-comment-empty">Belum ada komentar. Jadilah yang pertama.</p>
-          </section>
-        </div>
+          </div>
+        </section>
         <form class="bm-comment-form" novalidate>
           <input class="bm-comment-name" type="text" name="name" maxlength="40" placeholder="Nama kamu (sekali saja)" autocomplete="name" aria-label="Nama kamu" />
           <div class="bm-comment-row">

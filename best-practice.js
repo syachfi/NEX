@@ -159,7 +159,7 @@
       });
       return para;
     }));
-    view.querySelector(".bm-view-scroll").scrollTop = 0;
+    view.querySelector(".bm-view-text").scrollTop = 0;
     showComments();
     prev.disabled = k === 0;
     next.disabled = k === all.length - 1;
@@ -238,7 +238,7 @@
     cText.value = "";
     sizeBox();
     if (scrollToEnd) {
-      const sc = view.querySelector(".bm-view-scroll");
+      const sc = view.querySelector(".bm-comments-scroll");
       sc.scrollTo({ top: sc.scrollHeight, behavior: "smooth" });
     }
   }
