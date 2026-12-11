@@ -46,7 +46,7 @@
   // whether it takes a video (Inspirational Stories) instead of a picture.
   const KINDS = {
     article:       { fields: ["title", "body"],    main: "title", sub: "body",    thumb: "article", missing: "Isi judul dan isi artikelnya." },
-    bestPractice:  { fields: ["caption"],          main: "caption",                thumb: "bp",      missing: "Isi caption-nya." },
+    bestPractice:  { fields: ["name", "unit", "caption", "description"], optional: ["description"], main: "caption", sub: "byline", thumb: "bp", missing: "Isi nama, unit dan caption-nya." },
     inspirational: { fields: ["title", "author"],  main: "title", sub: "author",  thumb: "is",      missing: "Isi judul dan nama penulisnya.", video: true },
   };
 
@@ -220,7 +220,7 @@
       if (drop.classList.contains("loading")) return say(conf.video ? "Tunggu, video sedang disiapkan." : "Tunggu, gambar sedang disiapkan.", true);
       if (!image) return say(conf.video ? "Pilih video dulu." : "Pilih gambar dulu.", true);
       if (!form.elements.date.value) return say("Isi tanggalnya.", true);
-      const missing = Object.entries(text).find(([, v]) => !v);
+      const missing = Object.entries(text).find(([k, v]) => !v && !(conf.optional || []).includes(k));
       if (missing) return say(conf.missing, true);
       submit.disabled = true;
       form.classList.add("busy");
@@ -277,7 +277,9 @@
         if (conf.sub) {
           const sub = document.createElement("p");
           sub.className = "mc-item-desc";
-          sub.textContent = (p[conf.sub] || p.summary || "").replace(/\s+/g, " "); // older articles kept a "summary"
+          // "byline": name · unit (Best Practice); older articles kept a "summary"
+          const byline = [p.name, p.unit].filter(Boolean).join(" · ") || "Tanpa nama";
+          sub.textContent = (conf.sub === "byline" ? byline : p[conf.sub] || p.summary || "").replace(/\s+/g, " "); // older articles kept a "summary"
           body.appendChild(sub);
         }
         const del = document.createElement("button");

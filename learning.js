@@ -72,7 +72,24 @@
     // Uploaded posts join the samples; the newest fill the SLOTS slots.
     const stage0 = root.querySelector(".bp-stage");
     const arrow = root.querySelector(".bp-prev");
-    uploads(kind).forEach((p) => {
+    // Best Practice: the newest posts of components/best-practices.js
+    // (samples + uploads, the same as on See All) in place of the samples
+    // in the page; the middle post opens on See All.
+    const BP = kind === "bestPractice" && window.NEXBestPractice;
+    if (BP) {
+      root.querySelectorAll(".bp-slide").forEach((x) => x.remove());
+      BP.all().slice(0, SLOTS).forEach((p) => {
+        const s = el("article", "bp-slide");
+        s.dataset.date = p.date;
+        s.dataset.caption = p.caption || "";
+        s.dataset.href = BP.href(p.id);
+        const t = el("div", "bp-thumb");
+        if (p.image) picture(t, p.image, p.caption);
+        s.appendChild(t);
+        stage0.insertBefore(s, arrow);
+      });
+    }
+    if (!BP) uploads(kind).forEach((p) => {
       const s = el("article", "bp-slide");
       s.dataset.date = p.date;
       s.dataset.uploaded = "true";
@@ -252,7 +269,8 @@
       s.addEventListener("click", () => {
         if (swiped) return; // the swipe already moved it
         const p = s.dataset.pos;
-        if (p !== "0" && p !== "out") go(Number(p));
+        if (p === "0" && s.dataset.href) location.href = s.dataset.href; // open it on See All
+        else if (p !== "0" && p !== "out") go(Number(p));
       })
     );
     root.addEventListener("keydown", (e) => {

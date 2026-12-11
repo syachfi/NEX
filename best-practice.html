@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-page">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEX – Best Practice</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="components/header.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="best-practice.css" />
+</head>
+<body>
+  <!-- Best Practice: "See All" of the Best Practice section on NEX Learning.
+       No Figma design yet. A masonry wall: every picture in its own shape,
+       newest first from left to right, then down. Under each: who uploaded
+       it, the date and the caption (2 lines). A click opens the post large
+       with its full description (?id=<post id>). 12 posts, then "Muat lebih
+       banyak". Posts: components/best-practices.js (samples + uploads). -->
+  <nex-header active="learning" sticky></nex-header>
+
+  <main class="bm">
+    <header class="bm-head">
+      <nav class="bm-crumbs" aria-label="Lokasi">
+        <a href="learning.html">NEX Learning</a>
+        <span aria-hidden="true">›</span>
+        <span aria-current="page">Best Practice</span>
+      </nav>
+      <h1 class="bm-title">Best Practice</h1>
+      <p class="bm-count"></p>
+    </header>
+
+    <div class="bm-grid"></div>
+    <p class="bm-more-wrap"><button type="button" class="bm-more" hidden>Muat lebih banyak</button></p>
+  </main>
+
+  <!-- One post, large: picture on the left, who / when / caption / full
+       description on the right; ‹ › go to the newer / older post -->
+  <dialog class="bm-view" aria-labelledby="bm-view-caption">
+    <div class="bm-view-box">
+      <div class="bm-view-media"></div>
+      <div class="bm-view-info">
+        <div class="bm-who">
+          <span class="bm-avatar" aria-hidden="true"></span>
+          <span class="bm-byline"></span>
+          <time class="bm-date"></time>
+        </div>
+        <h2 class="bm-view-caption" id="bm-view-caption"></h2>
+        <div class="bm-view-desc"></div>
+      </div>
+    </div>
+    <button type="button" class="bm-view-close" aria-label="Tutup">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+    </button>
+    <button type="button" class="bm-view-nav bm-view-prev" aria-label="Post lebih baru">
+      <svg viewBox="0 0 14 24" aria-hidden="true"><path d="M12 2 2 12l10 10" /></svg>
+    </button>
+    <button type="button" class="bm-view-nav bm-view-next" aria-label="Post lebih lama">
+      <svg viewBox="0 0 14 24" aria-hidden="true"><path d="M12 2 2 12l10 10" /></svg>
+    </button>
+  </dialog>
+
+  <script src="components/header.js"></script>
+  <script src="components/content-store.js"></script>
+  <script src="components/best-practices.js"></script>
+  <script src="best-practice.js"></script>
+</body>
+</html>

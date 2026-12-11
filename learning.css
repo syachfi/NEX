@@ -232,6 +232,7 @@ html.scroll-page { scroll-behavior: smooth; }
   cursor: pointer;
 }
 .bp-slide[data-pos="0"] { cursor: default; }
+.bp-slide[data-pos="0"][data-href] { cursor: pointer; } /* opens on See All */
 .bp-slide[data-pos="out"] { opacity: 0; pointer-events: none; }
 /* Wrapping round to the other end: hidden while it moves, then fades in */
 .bp-slide.jump,
