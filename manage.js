@@ -49,7 +49,7 @@
   const KINDS = {
     article:       { fields: ["title", "body"],    main: "title", sub: "body",    thumb: "article", missing: "Isi judul dan isi artikelnya." },
     bestPractice:  { fields: ["caption", "description"], optional: ["description"], main: "caption", sub: "byline", thumb: "bp", missing: "Isi caption-nya.", byAccount: true },
-    inspirational: { fields: ["title", "author"],  main: "title", sub: "author",  thumb: "is",      missing: "Isi judul dan nama penulisnya.", video: true },
+    inspirational: { fields: ["title", "author", "description"], optional: ["description"], main: "title", sub: "author",  thumb: "is",      missing: "Isi judul dan nama penulisnya.", video: true },
   };
 
   // ---------- One panel per section ----------

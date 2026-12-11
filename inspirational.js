@@ -36,12 +36,24 @@
   const colour = (name) => COLOURS[[...(name || "")].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7) % COLOURS.length];
   const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg>';
   const href = (p) => "inspirational.html?id=" + encodeURIComponent(p.id);
+  // Description: paragraphs at empty lines, each a list of lines
+  const paragraphs = (p) =>
+    (p.description || "").replace(/\r\n?/g, "\n").split(/\n\s*\n/)
+      .map((t) => t.split("\n").map((l) => l.trim()).filter(Boolean))
+      .filter((lines) => lines.length);
 
-  // Cover (the video's still frame), ▶ in the middle, its length at the corner
+  // Cover (the video's still frame, whole), ▶ in the middle, its length at
+  // the corner. Behind it the same still, blurred, fills the 16:9 frame
+  // where the video's own shape leaves room.
   const cover = (p, cls) => {
     const t = el("div", "iv-thumb" + (cls ? " " + cls : ""));
     if (p.image) {
-      const img = el("img");
+      const bg = el("img", "iv-thumb-bg");
+      bg.src = p.image;
+      bg.alt = "";
+      bg.setAttribute("aria-hidden", "true");
+      t.appendChild(bg);
+      const img = el("img", "iv-thumb-img");
       img.src = p.image;
       img.alt = "";
       img.loading = "lazy";
@@ -82,7 +94,11 @@
     const text = el("div", "iv-feature-text");
     const btn = el("span", "iv-feature-btn");
     btn.innerHTML = PLAY + "<span>Putar video</span>";
-    text.append(el("p", "iv-feature-label", "Terbaru"), el("h2", "iv-feature-title", p.title), meta(p, "iv-meta"), btn);
+    text.append(el("p", "iv-feature-label", "Terbaru"), el("h2", "iv-feature-title", p.title), meta(p, "iv-meta"));
+    // The start of the description, 3 lines then …
+    const d = (p.description || "").replace(/\s+/g, " ").trim();
+    if (d) text.appendChild(el("p", "iv-feature-desc", d));
+    text.appendChild(btn);
     a.append(cover(p, "iv-thumb--large"), text);
     return a;
   };
@@ -93,7 +109,7 @@
   let featured = null;
   function show() {
     const q = search.value.trim().toLowerCase();
-    list = q ? all.filter((p) => ((p.title || "") + " " + (p.author || "")).toLowerCase().includes(q)) : all.slice();
+    list = q ? all.filter((p) => ((p.title || "") + " " + (p.author || "") + " " + (p.description || "")).toLowerCase().includes(q)) : all.slice();
     if (sort.value === "old") list.reverse();
     // The newest at the top, large, only when the list starts from it
     featured = !q && sort.value === "new" && list.length ? list[0] : null;
@@ -196,6 +212,17 @@
     d.dateTime = p.date;
     view.querySelector(".bm-view-caption").textContent = p.title || "";
     view.querySelector(".iv-view-length").textContent = p.duration > 0 ? "Durasi " + store.formatDuration(p.duration) : "";
+    const desc = view.querySelector(".bm-view-desc");
+    desc.replaceChildren(...paragraphs(p).map((lines) => {
+      const para = el("p");
+      lines.forEach((l, i) => {
+        if (i) para.appendChild(el("br"));
+        para.appendChild(document.createTextNode(l));
+      });
+      return para;
+    }));
+    desc.scrollTop = 0;
+    desc.hidden = !desc.childElementCount; // no description: only the title
     const o = order();
     const k = o.indexOf(p);
     prev.disabled = k <= 0;

@@ -18,7 +18,7 @@
 <body>
   <!-- Inspirational Stories: "See All" of the Inspirational Stories section on
        NEX Learning. No Figma design yet. The newest video large at the top,
-       the others in a grid of 4 (16:9 cover, length, title 2 lines, author
+       with the start of its description, the others in a grid of 4 (16:9 cover, length, title 2 lines, author
        and date), 12 at a time with "Muat lebih banyak". A click opens the
        video large and plays it, with comments (?id=<post id>). Videos are
        the ones uploaded on Manage Content (this browser only). -->
@@ -66,8 +66,8 @@
   </main>
 
   <!-- One video, large: the video on the left (plays at once), on the right
-       who told the story and when, the title, then the comments and the
-       comment box. ‹ › go to the newer / older video. -->
+       who told the story and when, the title and length, the description
+       (3 lines, scrolls for the rest), then the comments and the comment box. ‹ › go to the newer / older video. -->
   <dialog class="bm-view iv-view" aria-labelledby="iv-view-title">
     <div class="bm-view-box">
       <div class="bm-view-media iv-view-media"></div>
@@ -80,6 +80,7 @@
         <div class="bm-view-text">
           <h2 class="bm-view-caption" id="iv-view-title"></h2>
           <p class="iv-view-length"></p>
+          <div class="bm-view-desc" tabindex="0" aria-label="Deskripsi"></div>
         </div>
         <section class="bm-comments" aria-labelledby="iv-comments-title">
           <h3 class="bm-comments-title" id="iv-comments-title">Komentar <span class="bm-comments-count"></span></h3>

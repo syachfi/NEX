@@ -18,7 +18,17 @@
   transition: filter .3s ease;
 }
 .iv-thumb:has(img) { background: #000; }
-.iv-thumb img { display: block; width: 100%; height: 100%; object-fit: contain; transition: scale .5s ease; }
+.iv-thumb-img { position: relative; display: block; width: 100%; height: 100%; object-fit: contain; transition: scale .5s ease; }
+/* The same still behind, blurred and darkened, instead of plain black */
+.iv-thumb-bg {
+  position: absolute;
+  inset: -10%;
+  width: 120%;
+  height: 120%;
+  object-fit: cover;
+  filter: blur(18px) brightness(.55) saturate(1.2);
+  pointer-events: none;
+}
 .iv-play {
   position: absolute;
   left: 50%;
@@ -70,13 +80,18 @@
   vertical-align: middle;
 }
 
-/* ---------- The newest video: cover on the left (up to 480px), text on the right ---------- */
+/* ---------- The newest video: a soft panel, the cover on the left (up to
+   480px), on the right the label, title, author • date, the start of the
+   description (3 lines) and "Putar video" ---------- */
 .iv-feature {
   display: grid;
   grid-template-columns: minmax(0, 480px) minmax(0, 1fr);
   align-items: center;
-  gap: var(--gap);
+  gap: clamp(24px, 3.5vw, 48px);
   margin-top: 40px;
+  padding: clamp(16px, 1.8vw, 24px);
+  border-radius: 28px;
+  background: linear-gradient(135deg, #f1f7fa 0%, #f5f9ee 100%);
   color: inherit;
   text-decoration: none;
   animation: ap-in .5s ease both;
@@ -110,7 +125,19 @@
   text-underline-offset: 5px;
   transition: text-decoration-color .25s ease;
 }
+.iv-feature-text { padding-right: clamp(0px, 2vw, 24px); }
 .iv-feature .iv-meta { margin-top: 10px; font-size: 14px; }
+.iv-feature-desc {
+  margin-top: 14px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: #1f2d38;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
 .iv-feature-btn {
   display: inline-flex;
   align-items: center;
@@ -159,8 +186,8 @@
 .iv-card .iv-meta { margin-top: 6px; }
 
 @media (hover: hover) {
-  .iv-card:hover .iv-thumb img,
-  .iv-feature:hover .iv-thumb img { scale: 1.04; }
+  .iv-card:hover .iv-thumb-img,
+  .iv-feature:hover .iv-thumb-img { scale: 1.04; }
   .iv-card:hover .iv-thumb:not(:has(img)),
   .iv-feature:hover .iv-thumb:not(:has(img)) { filter: brightness(.96); }
   .iv-card:hover .iv-play,
@@ -187,7 +214,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .iv-card, .iv-feature { animation: none; }
-  .iv-thumb img { transition: none; }
+  .iv-thumb-img { transition: none; }
 }
 
 /* Tablets: the newest one above its text, 3 a row; phones: 2 a row */
