@@ -203,7 +203,6 @@ html.scroll-page body {
 @media (prefers-reduced-motion: reduce) { .mc-spinner { animation-duration: 2.4s; } }
 
 .mc-field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; }
-.mc-field--date { width: 200px; }
 .mc-row--2 { display: grid; grid-template-columns: 2fr 1fr; gap: 14px; }
 .mc-optional { font-style: normal; font-weight: 400; opacity: .6; }
 .mc-field-help { font-size: 12px; font-weight: 400; line-height: 1.5; opacity: .7; }
@@ -372,7 +371,6 @@ html.scroll-page body {
   .mc-tab { font-size: 15px; }
   .mc-panel { grid-template-columns: 1fr; gap: 40px; margin-top: 24px; }
   .mc-drop--bp { width: min(100%, 240px); }
-  .mc-field--date { width: 100%; }
   .mc-item-thumb--article { width: 84px; }
   .mc-item-thumb--bp { width: 48px; }
   .mc-item-thumb--is { width: 84px; }

@@ -29,7 +29,7 @@
       <button class="mc-tab" role="tab" type="button" id="tab-inspirational" aria-controls="panel-inspirational" data-tab="inspirational">Inspirational Stories</button>
     </div>
 
-    <!-- Article: picture (420:262, filled), date, title and the full text
+    <!-- Article: picture (420:262, filled), title and the full text
          (no length limit; the cards show its first 3 lines, then "…") -->
     <section class="mc-panel" id="panel-article" role="tabpanel" aria-labelledby="tab-article" data-kind="article">
       <form class="mc-form" novalidate>
@@ -43,12 +43,6 @@
           </span>
           <img class="mc-drop-preview" alt="" hidden />
         </label>
-        <div class="mc-row">
-          <label class="mc-field mc-field--date">
-            <span>Tanggal</span>
-            <input type="date" name="date" required />
-          </label>
-        </div>
         <label class="mc-field">
           <span>Judul</span>
           <input type="text" name="title" maxlength="140" placeholder="Judul article" required />
@@ -74,7 +68,7 @@
       </div>
     </section>
 
-    <!-- Best Practice: picture (3:4 frame, shown whole on white), date, caption -->
+    <!-- Best Practice: picture (3:4 frame, shown whole on white), caption -->
     <section class="mc-panel" id="panel-best-practice" role="tabpanel" aria-labelledby="tab-best-practice" data-kind="bestPractice" hidden>
       <form class="mc-form" novalidate>
         <h2 class="mc-form-title">Upload Best Practice</h2>
@@ -87,12 +81,6 @@
           </span>
           <img class="mc-drop-preview" alt="" hidden />
         </label>
-        <div class="mc-row">
-          <label class="mc-field mc-field--date">
-            <span>Tanggal</span>
-            <input type="date" name="date" required />
-          </label>
-        </div>
         <div class="mc-row mc-row--2">
           <label class="mc-field">
             <span>Nama</span>
@@ -128,7 +116,7 @@
       </div>
     </section>
 
-    <!-- Inspirational Stories: video (16:9 player; its still frame is the cover), date, title, author -->
+    <!-- Inspirational Stories: video (16:9 player; its still frame is the cover), title, author -->
     <section class="mc-panel" id="panel-inspirational" role="tabpanel" aria-labelledby="tab-inspirational" data-kind="inspirational" hidden>
       <form class="mc-form" novalidate>
         <h2 class="mc-form-title">Upload Inspirational Story</h2>
@@ -141,12 +129,6 @@
           </span>
           <img class="mc-drop-preview" alt="" hidden />
         </label>
-        <div class="mc-row">
-          <label class="mc-field mc-field--date">
-            <span>Tanggal</span>
-            <input type="date" name="date" required />
-          </label>
-        </div>
         <label class="mc-field">
           <span>Judul</span>
           <input type="text" name="title" maxlength="140" placeholder="Judul cerita (tampil 2 baris)" required />

@@ -100,8 +100,7 @@
     };
     const hideProgress = (later) => setTimeout(() => { prog.hidden = true; }, later ? 2500 : 0);
 
-    form.elements.date.value = today();
-
+    // The post's date is the day it is uploaded: no date field
     const say = (text, bad) => {
       msg.textContent = text;
       msg.classList.toggle("bad", !!bad);
@@ -217,7 +216,6 @@
     const reset = () => {
       picking++; // a picture still being prepared is dropped
       form.reset();
-      form.elements.date.value = today();
       image = video = null;
       duration = 0;
       drop.dataset.duration = "";
@@ -232,7 +230,6 @@
       const text = Object.fromEntries(conf.fields.map((k) => [k, form.elements[k].value.trim()]));
       if (drop.classList.contains("loading")) return say(conf.video ? "Tunggu, video sedang disiapkan." : "Tunggu, gambar sedang disiapkan.", true);
       if (!image) return say(conf.video ? "Pilih video dulu." : "Pilih gambar dulu.", true);
-      if (!form.elements.date.value) return say("Isi tanggalnya.", true);
       const missing = Object.entries(text).find(([k, v]) => !v && !(conf.optional || []).includes(k));
       if (missing) return say(conf.missing, true);
       submit.disabled = cancel.disabled = true;
@@ -249,11 +246,11 @@
         if (conf.video) {
           const size = video.size;
           progress("Mengunggah video…", 0, size);
-          post = store.add(kind, { date: form.elements.date.value, image, ...text, duration, video: true });
+          post = store.add(kind, { date: today(), image, ...text, duration, video: true });
           await store.putVideo(post.id, video, (done) => progress("Mengunggah video…", done, size));
         } else {
           progress("Mengunggah gambar…", 0, 1);
-          post = store.add(kind, { date: form.elements.date.value, image, ...text });
+          post = store.add(kind, { date: today(), image, ...text });
         }
         progress("Selesai", 1, 1);
         reset();
@@ -271,12 +268,11 @@
 
     // ---------- Edit ----------
     // The post fills the form (its picture or video still frame in the drop
-    // area); "Simpan perubahan" keeps the new text, date and, if one was
+    // area); "Simpan perubahan" keeps the new text (the upload date stays) and, if one was
     // picked, the new picture or video. "Batal" goes back to a new upload.
     const startEdit = (p) => {
       reset();
       editing = p;
-      form.elements.date.value = p.date;
       conf.fields.forEach((k) => {
         form.elements[k].value = (k === "body" ? p.body || p.summary : p[k]) || "";
       });
@@ -307,7 +303,7 @@
     cancel.addEventListener("click", () => { stopEdit(); say(""); });
     const saveEdit = async (text) => {
       const id = editing.id;
-      const changes = { date: form.elements.date.value, image, ...text };
+      const changes = { image, ...text };
       try {
         if (conf.video && video) {
           // New video: saved under a new key first, the old one removed after
