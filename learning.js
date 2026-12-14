@@ -127,6 +127,7 @@
       // Who posted it: "Name · UNIT" (older videos kept a typed author)
       const by = p.uploader || [p.name, p.unit].filter(Boolean).join(" · ") || p.author;
       if (by) s.dataset.author = byLabel + by;
+      s.post = p; // opened large on a click (video carousels)
       if (p.video) { s.dataset.videoId = p.videoKey || p.id; s.dataset.duration = p.duration || 0; }
       s.appendChild(picture(el("div", "bp-thumb"), p.image, p.caption || p.title));
       stage0.insertBefore(s, arrow);
@@ -177,44 +178,23 @@
     });
     if (n > 1) caption.after(dots);
 
-    // Inspirational Stories are videos: each post gets a ▶ button and its
-    // length; ▶ on the middle post plays the video right in its frame (on
-    // black, with the browser's controls). Moving the carousel stops it.
+    // Video carousels (Inspirational and Retirement Stories): each post gets
+    // a ▶ button and its length. A click on the middle video opens it large
+    // right here (components/video-view.js: plays at once, description and
+    // comments; ‹ › go through this carousel's videos). The carousel waits
+    // while it is open.
     const isVideo = videos && !ghost;
-    let playing = null; // { slide, video, url } while a video plays
-    const stopVideo = () => {
-      if (!playing) return;
-      playing.video.pause();
-      playing.video.remove();
-      URL.revokeObjectURL(playing.url);
-      playing.slide.classList.remove("playing");
-      playing = null;
+    const viewDlg = document.querySelector(".iv-view");
+    const viewer = isVideo && viewDlg && window.NEXVideoView
+      ? (viewDlg.viewer = viewDlg.viewer || NEXVideoView.create(viewDlg))
+      : null;
+    const openVideo = (s) => {
+      if (!viewer || !s.post) return;
+      clearTimeout(timer);
+      root.classList.remove("ticking");
+      viewer.open(s.post, { by: byLabel.trim(), list: () => slides.map((x) => x.post) });
     };
-    const note = (s, text) => {
-      const t = s.querySelector(".bp-thumb");
-      t.dataset.note = text;
-      clearTimeout(t.noteTimer);
-      t.noteTimer = setTimeout(() => { t.dataset.note = ""; }, 2200);
-    };
-    const playVideo = async (s) => {
-      if (!s.dataset.videoId || !store) return note(s, "Contoh: belum ada video");
-      const blob = await store.getVideo(s.dataset.videoId).catch(() => null);
-      if (!blob) return note(s, "Video tidak ditemukan di browser ini");
-      if (s.dataset.pos !== "0") return; // moved on while loading
-      stopVideo();
-      const url = URL.createObjectURL(blob);
-      const video = el("video", "is-video");
-      video.src = url;
-      video.controls = true;
-      video.autoplay = true;
-      video.playsInline = true;
-      video.addEventListener("ended", () => { stopVideo(); autoplay(); });
-      s.querySelector(".bp-thumb").appendChild(video);
-      s.classList.add("playing");
-      playing = { slide: s, video, url };
-      autoplay(); // holds while playing
-      video.play().catch(() => {});
-    };
+    if (viewDlg) viewDlg.addEventListener("close", () => autoplay());
     if (isVideo) {
       slides.forEach((s) => {
         const t = s.querySelector(".bp-thumb");
@@ -226,7 +206,7 @@
           e.stopPropagation();
           if (swiped) return;
           const p = s.dataset.pos;
-          if (p === "0") playVideo(s);
+          if (p === "0") openVideo(s);
           else if (p !== "out") go(Number(p));
         });
         t.appendChild(btn);
@@ -272,7 +252,6 @@
       }, shown ? 180 : 0);
     };
     const go = (step) => {
-      stopVideo();
       cur = (((cur + step) % n) + n) % n;
       render();
       autoplay(); // a move by hand restarts the count
@@ -292,7 +271,7 @@
     function autoplay() {
       clearTimeout(timer);
       root.classList.remove("ticking"); // the dot's bar starts again from empty
-      if (playing || keyFocus || !onScreen || document.hidden || still.matches || n < 2) return;
+      if ((viewer && viewer.isOpen) || keyFocus || !onScreen || document.hidden || still.matches || n < 2) return;
       void root.offsetWidth;
       root.classList.add("ticking");
       timer = setTimeout(() => go(1), AUTO_MS);
@@ -316,11 +295,11 @@
         if (swiped) return; // the swipe already moved it
         const p = s.dataset.pos;
         if (p === "0" && s.dataset.href) location.href = s.dataset.href; // open it on See All
+        else if (p === "0" && isVideo) openVideo(s); // the video, large, here
         else if (p !== "0" && p !== "out") go(Number(p));
       })
     );
     root.addEventListener("keydown", (e) => {
-      if (e.target.closest("video")) return; // ← → seek in the video
       if (e.key === "ArrowLeft") go(-1);
       if (e.key === "ArrowRight") go(1);
     });
