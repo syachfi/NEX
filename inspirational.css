@@ -176,7 +176,7 @@
   .iv-card:hover .iv-play,
   .iv-feature:hover .iv-play { transform: scale(1.08); background: var(--nex-blue); }
   .iv-card:hover .iv-card-title,
-  .iv-feature:hover .iv-feature-title { text-decoration-color: currentColor; }
+  .iv-feature:hover .iv-feature-title { text-decoration-color: #84bd00; } /* green, as the header menu underline */
 }
 .iv-card:focus-visible,
 .iv-feature:focus-visible { outline: 2px solid var(--nex-blue); outline-offset: 8px; border-radius: 16px; }

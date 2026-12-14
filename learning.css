@@ -461,7 +461,7 @@ html.scroll-page { scroll-behavior: smooth; }
   .article-card:hover .article-thumb img,
   .bp-slide[data-pos="0"]:hover .bp-thumb img { scale: 1.04; }
   .article-card:hover .article-thumb:not(:has(img)) { filter: brightness(.96); }
-  .article-card:hover .article-title { text-decoration-color: currentColor; }
+  .article-card:hover .article-title { text-decoration-color: #84bd00; } /* green, as the header menu underline */
 }
 .article-card:focus-visible { outline: 2px solid var(--nex-blue); outline-offset: 8px; border-radius: 12px; }
 

@@ -162,7 +162,7 @@ html.scroll-page body {
 @media (hover: hover) {
   .ap-card:hover .ap-thumb img { scale: 1.04; }
   .ap-card:hover .ap-thumb:not(:has(img)) { filter: brightness(.96); }
-  .ap-card:hover .ap-card-title { text-decoration-color: currentColor; }
+  .ap-card:hover .ap-card-title { text-decoration-color: #84bd00; } /* green, as the header menu underline */
 }
 .ap-card:focus-visible { outline: 2px solid var(--nex-blue); outline-offset: 8px; border-radius: 12px; }
 
