@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="components/header.css" />
   <link rel="stylesheet" href="styles.css" />
-  <!-- The large video view (Inspirational and Retirement Stories), as on their See All pages -->
+  <!-- The large views (Best Practice post; Inspirational and Retirement Stories video), as on their See All pages -->
   <link rel="stylesheet" href="best-practice.css" />
   <link rel="stylesheet" href="inspirational.css" />
   <link rel="stylesheet" href="learning.css" />
@@ -140,6 +140,52 @@
     </section>
   </main>
 
+  <!-- A click on the middle Best Practice post opens it here, large
+       (components/post-view.js): picture, caption, description and
+       comments; ‹ › go through the carousel's posts. As on its See All page. -->
+  <dialog class="bm-view" aria-labelledby="bm-view-caption">
+    <div class="bm-view-box">
+      <div class="bm-view-media"></div>
+      <div class="bm-view-info">
+        <div class="bm-who">
+          <span class="bm-avatar" aria-hidden="true"></span>
+          <span class="bm-byline"></span>
+          <span class="bm-sub"><span class="bm-unit"></span><time class="bm-date"></time></span>
+        </div>
+        <!-- Caption, then the description in 3 lines (scrolls for the rest),
+             then the comments, which take the rest of the height and scroll
+             on their own (their title stays put); the comment box at the bottom -->
+        <div class="bm-view-text">
+          <h2 class="bm-view-caption" id="bm-view-caption"></h2>
+          <div class="bm-view-desc" tabindex="0" aria-label="Deskripsi"></div>
+        </div>
+        <section class="bm-comments" aria-labelledby="bm-comments-title">
+          <h3 class="bm-comments-title" id="bm-comments-title">Komentar <span class="bm-comments-count"></span></h3>
+          <div class="bm-comments-scroll" tabindex="0" aria-label="Komentar">
+            <ul class="bm-comment-list"></ul>
+            <p class="bm-comment-empty">Belum ada komentar. Jadilah yang pertama.</p>
+          </div>
+        </section>
+        <form class="bm-comment-form" novalidate>
+          <div class="bm-comment-row">
+            <img class="bm-comment-me" src="assets/avatar.png" alt="" />
+            <textarea class="bm-comment-input" name="text" rows="1" maxlength="1000" placeholder="Tambahkan komentar…" aria-label="Tulis komentar"></textarea>
+            <button class="bm-comment-send" type="submit" disabled>Kirim</button>
+          </div>
+        </form>
+      </div>
+    </div>
+    <button type="button" class="bm-view-close" aria-label="Tutup">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+    </button>
+    <button type="button" class="bm-view-nav bm-view-prev" aria-label="Post lebih baru">
+      <svg viewBox="0 0 14 24" aria-hidden="true"><path d="M12 2 2 12l10 10" /></svg>
+    </button>
+    <button type="button" class="bm-view-nav bm-view-next" aria-label="Post lebih lama">
+      <svg viewBox="0 0 14 24" aria-hidden="true"><path d="M12 2 2 12l10 10" /></svg>
+    </button>
+  </dialog>
+
   <!-- A click on a video in the Inspirational or Retirement Stories
        carousel opens it here, large (components/video-view.js): the video
        plays at once, with its description and comments; ‹ › go through that
@@ -189,6 +235,7 @@
   <script src="components/content-store.js"></script>
   <script src="components/articles.js"></script>
   <script src="components/best-practices.js"></script>
+  <script src="components/post-view.js"></script>
   <script src="components/video-view.js"></script>
   <script src="learning.js"></script>
 </body>

@@ -111,7 +111,8 @@
         const s = el("article", "bp-slide");
         s.dataset.date = p.date;
         s.dataset.caption = p.caption || "";
-        s.dataset.href = BP.href(p.id);
+        s.dataset.href = BP.href(p.id); // fallback: open it on See All
+        s.post = p;
         const t = el("div", "bp-thumb");
         if (p.image) picture(t, p.image, p.caption);
         s.appendChild(t);
@@ -195,6 +196,18 @@
       viewer.open(s.post, { by: byLabel.trim(), list: () => slides.map((x) => x.post) });
     };
     if (viewDlg) viewDlg.addEventListener("close", () => autoplay());
+    // Best Practice: a click on the middle post opens it large right here
+    // (components/post-view.js), as the videos do; the carousel waits.
+    const postDlg = BP && document.querySelector(".bm-view:not(.iv-view)");
+    const postViewer = postDlg && window.NEXPostView
+      ? (postDlg.viewer = postDlg.viewer || NEXPostView.create(postDlg))
+      : null;
+    const openPost = (s) => {
+      clearTimeout(timer);
+      root.classList.remove("ticking");
+      postViewer.open(s.post, { list: () => slides.map((x) => x.post) });
+    };
+    if (postDlg) postDlg.addEventListener("close", () => autoplay());
     if (isVideo) {
       slides.forEach((s) => {
         const t = s.querySelector(".bp-thumb");
@@ -271,7 +284,7 @@
     function autoplay() {
       clearTimeout(timer);
       root.classList.remove("ticking"); // the dot's bar starts again from empty
-      if ((viewer && viewer.isOpen) || keyFocus || !onScreen || document.hidden || still.matches || n < 2) return;
+      if ((viewer && viewer.isOpen) || (postViewer && postViewer.isOpen) || keyFocus || !onScreen || document.hidden || still.matches || n < 2) return;
       void root.offsetWidth;
       root.classList.add("ticking");
       timer = setTimeout(() => go(1), AUTO_MS);
@@ -294,7 +307,8 @@
       s.addEventListener("click", () => {
         if (swiped) return; // the swipe already moved it
         const p = s.dataset.pos;
-        if (p === "0" && s.dataset.href) location.href = s.dataset.href; // open it on See All
+        if (p === "0" && postViewer && s.post) openPost(s); // the post, large, here
+        else if (p === "0" && s.dataset.href) location.href = s.dataset.href; // open it on See All
         else if (p === "0" && isVideo) openVideo(s); // the video, large, here
         else if (p !== "0" && p !== "out") go(Number(p));
       })
