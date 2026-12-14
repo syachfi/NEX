@@ -373,7 +373,7 @@ html.scroll-page body {
 }
 @media (max-width: 640px) {
   .bm { padding-top: calc(var(--hdr-h) + 24px); padding-bottom: 64px; }
-  .bm-title { font-size: 40px; }
+
   .bm-grid { margin-top: 24px; }
   /* Narrow columns: smaller circle and text */
   .bm-who { font-size: 12px; column-gap: 6px; }
@@ -403,3 +403,6 @@ html.scroll-page body {
   .bm-view-prev { left: 8px; }
   .bm-view-next { right: 8px; }
 }
+
+/* Phones and tablets: 40px, as the section titles on NEX Learning (900px and below) */
+@media (max-width: 900px) { .bm-title { font-size: 40px; } }

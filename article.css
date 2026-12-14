@@ -232,3 +232,6 @@ html.scroll-page body {
   .ap-grid { grid-template-columns: 1fr; gap: 40px; margin-top: 28px; }
   .ap-pages { margin-top: 48px; gap: 4px; }
 }
+
+/* Phones and tablets: 40px, as the section titles on NEX Learning (900px and below) */
+@media (max-width: 900px) { .ap-title { font-size: 40px; } }
