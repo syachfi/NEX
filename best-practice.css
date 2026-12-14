@@ -28,7 +28,11 @@ html.scroll-page body {
 .bm-crumbs a:hover,
 .bm-crumbs a:focus-visible { opacity: 1; text-decoration: underline; text-underline-offset: 3px; }
 .bm-crumbs span[aria-hidden] { opacity: .4; }
-.bm-title { margin-top: 8px; font-size: clamp(40px, 5vw, 64px); font-weight: 700; line-height: 1.26; }
+.bm-title { margin-top: 8px; font-weight: 700; line-height: 1.26;
+  /* The same size as the section titles on NEX Learning (learning.css: 64 at
+     1280 wide, smaller on shorter or narrower screens) */
+  font-size: calc(64 * min(100vw / 1280, (100vh - var(--hdr-h)) / 840));
+ }
 .bm-count { margin-top: 4px; font-size: 16px; opacity: .7; }
 
 /* ---------- The wall ---------- */

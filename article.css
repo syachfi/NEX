@@ -37,7 +37,9 @@ html.scroll-page body {
 .ap-crumbs span[aria-hidden] { opacity: .4; }
 .ap-title {
   margin-top: 8px;
-  font-size: clamp(40px, 5vw, 64px);
+  /* The same size as the section titles on NEX Learning (learning.css: 64 at
+     1280 wide, smaller on shorter or narrower screens) */
+  font-size: calc(64 * min(100vw / 1280, (100vh - var(--hdr-h)) / 840));
   font-weight: 700;
   line-height: 1.26;
 }
