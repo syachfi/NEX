@@ -193,9 +193,22 @@
       if (!viewer || !s.post) return;
       clearTimeout(timer);
       root.classList.remove("ticking");
+      openedHere = viewer;
       viewer.open(s.post, { by: byLabel.trim(), list: () => slides.map((x) => x.post) });
     };
-    if (viewDlg) viewDlg.addEventListener("close", () => autoplay());
+    // Closed: the carousel stops at the post last seen in the large view
+    // (‹ › there may have gone to another one), then moves on as before.
+    let openedHere = null;
+    const backFrom = () => {
+      const v = openedHere;
+      openedHere = null;
+      if (v) {
+        const k = slides.findIndex((x) => x.post === v.current);
+        if (k >= 0 && k !== cur) { cur = k; render(); }
+      }
+      autoplay();
+    };
+    if (viewDlg) viewDlg.addEventListener("close", backFrom);
     // Best Practice: a click on the middle post opens it large right here
     // (components/post-view.js), as the videos do; the carousel waits.
     const postDlg = BP && document.querySelector(".bm-view:not(.iv-view)");
@@ -205,9 +218,10 @@
     const openPost = (s) => {
       clearTimeout(timer);
       root.classList.remove("ticking");
+      openedHere = postViewer;
       postViewer.open(s.post, { list: () => slides.map((x) => x.post) });
     };
-    if (postDlg) postDlg.addEventListener("close", () => autoplay());
+    if (postDlg) postDlg.addEventListener("close", backFrom);
     if (isVideo) {
       slides.forEach((s) => {
         const t = s.querySelector(".bp-thumb");

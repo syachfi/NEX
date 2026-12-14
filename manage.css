@@ -364,10 +364,13 @@ html.scroll-page body {
 @media (max-width: 900px) {
   .mc { padding-top: calc(var(--hdr-h) + 28px); padding-bottom: 48px; }
   .mc-title { font-size: 30px; }
-  .mc-tabs { gap: 24px; margin-top: 20px; overflow-x: auto; scrollbar-width: none; }
-  .mc-tab { flex: none; white-space: nowrap; }
-  .mc-tab { font-size: 15px; }
-  .mc-panel { grid-template-columns: 1fr; gap: 40px; margin-top: 24px; }
+  /* All tabs in view: they wrap to a second row instead of scrolling
+     sideways (the last tab was hidden off the screen) */
+  .mc-tabs { flex-wrap: wrap; gap: 0 24px; margin-top: 20px; }
+  .mc-tab { flex: none; white-space: nowrap; font-size: 15px; }
+  /* minmax(0, …): a long one-line summary in the list must not widen the
+     column (it pushed the form far off the screen) */
+  .mc-panel { grid-template-columns: minmax(0, 1fr); gap: 40px; margin-top: 24px; }
   .mc-drop--bp { width: min(100%, 240px); }
   .mc-item-thumb--article { width: 84px; }
   .mc-item-thumb--bp { width: 48px; }

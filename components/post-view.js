@@ -203,6 +203,7 @@
         open(k);
       },
       get isOpen() { return view.open; },
+      get current() { return all[cur]; }, // the post shown (or last shown)
     };
   }
 

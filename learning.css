@@ -395,35 +395,6 @@ html.scroll-page { scroll-behavior: smooth; }
   line-height: 1.4;
   color: #fff;
 }
-.is-video {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  background: #000;
-}
-.bp-slide.playing .is-play,
-.bp-slide.playing .is-duration { display: none; }
-/* Short note over a post (e.g. a sample without a video) */
-.is-carousel .bp-thumb::after {
-  content: attr(data-note);
-  position: absolute;
-  left: 50%;
-  bottom: calc(0.06 * var(--bp-u));
-  translate: -50% 0;
-  padding: 6px 12px;
-  border-radius: 8px;
-  background: rgba(0, 0, 0, .7);
-  font-size: 13px;
-  font-weight: 500;
-  color: #fff;
-  white-space: nowrap;
-  opacity: 0;
-  transition: opacity .2s ease;
-  pointer-events: none;
-}
-.is-carousel .bp-thumb[data-note]:not([data-note=""])::after { opacity: 1; }
 /* Middle post: title 24/32 SemiBold (2 lines), then author 20/24 */
 .is-caption {
   display: block;

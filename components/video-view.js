@@ -247,6 +247,7 @@
         show(p);
       },
       get isOpen() { return view.open; },
+      get current() { return cur; }, // the video shown (or last shown)
     };
   }
 

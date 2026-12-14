@@ -141,6 +141,15 @@ html.scroll-page body {
   text-underline-offset: 4px;
   transition: text-decoration-color .25s ease;
 }
+/* Under the text: who wrote it */
+.ap-by {
+  margin-top: calc(10 * var(--t));
+  font-size: max(calc(13 * var(--t)), 12px);
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 .ap-desc {
   margin-top: calc(6 * var(--t));
   font-size: max(calc(14 * var(--t)), 12px);

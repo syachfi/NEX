@@ -42,6 +42,9 @@
     const date = el("time", "ap-date", fmt(p.date));
     date.dateTime = p.date;
     a.append(thumb, date, el("h2", "ap-card-title", p.title), el("p", "ap-desc", A.excerpt(p)));
+    // Who wrote it: "Name · UNIT" (older articles kept no name)
+    const by = [p.name, p.unit].filter(Boolean).join(" · ");
+    if (by) a.append(el("p", "ap-by", by));
     return a;
   };
 
@@ -66,7 +69,7 @@
 
   function show(to, scroll) {
     const q = search.value.trim().toLowerCase();
-    let list = q ? all.filter((p) => (p.title + " " + p.body).toLowerCase().includes(q)) : all.slice();
+    let list = q ? all.filter((p) => [p.title, p.body, p.name, p.unit].filter(Boolean).join(" ").toLowerCase().includes(q)) : all.slice();
     if (sort.value === "old") list.reverse();
     const last = Math.max(1, Math.ceil(list.length / PER_PAGE));
     page = Math.min(Math.max(1, to), last);

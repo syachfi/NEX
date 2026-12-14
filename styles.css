@@ -166,3 +166,7 @@ html.home-page .page { background: transparent; }
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+/* While a post or video is open large (<dialog>), the page behind it does
+   not scroll; the scrollbar's room stays, so nothing shifts sideways. */
+html:has(dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }

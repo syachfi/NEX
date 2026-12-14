@@ -281,7 +281,10 @@
       reset();
       editing = p;
       conf.fields.forEach((k) => {
-        form.elements[k].value = (k === "body" ? p.body || p.summary : p[k]) || "";
+        // Older Retirement posts showed the account instead of a typed
+        // "Diunggah oleh": that is filled in, so Edit can save them
+        const old = k === "uploader" ? [p.name, p.unit].filter(Boolean).join(" · ") : "";
+        form.elements[k].value = (k === "body" ? p.body || p.summary : p[k]) || old || "";
       });
       image = p.image;
       duration = p.duration || 0;
