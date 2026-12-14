@@ -28,6 +28,7 @@
       <button class="mc-tab" role="tab" type="button" id="tab-article" aria-controls="panel-article" data-tab="article">Article</button>
       <button class="mc-tab" role="tab" type="button" id="tab-best-practice" aria-controls="panel-best-practice" data-tab="best-practice">Best Practice</button>
       <button class="mc-tab" role="tab" type="button" id="tab-inspirational" aria-controls="panel-inspirational" data-tab="inspirational">Inspirational Stories</button>
+      <button class="mc-tab" role="tab" type="button" id="tab-retirement" aria-controls="panel-retirement" data-tab="retirement">Retirement Stories</button>
     </div>
 
     <!-- Article: picture (420:262, filled), title and the full text
@@ -139,6 +140,43 @@
         </div>
         <ul class="mc-list"></ul>
         <p class="mc-empty">Belum ada inspirational story yang di-upload.</p>
+      </div>
+    </section>
+
+    <!-- Retirement Stories: video only (the farewell is in the video), title, description; the signed-in account is shown as "Diunggah oleh" -->
+    <section class="mc-panel" id="panel-retirement" role="tabpanel" aria-labelledby="tab-retirement" data-kind="retirement" hidden>
+      <form class="mc-form" novalidate>
+        <h2 class="mc-form-title">Upload Retirement Story</h2>
+        <label class="mc-drop mc-drop--is">
+          <input type="file" name="image" accept="video/mp4,video/webm,video/quicktime,video/*" />
+          <span class="mc-drop-hint">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" /><path d="m10 9 5 3-5 3z" /></svg>
+            <strong>Pilih video</strong>
+            <span>atau tarik ke sini · MP4, WebM, MOV · maks. 300 MB</span>
+          </span>
+          <img class="mc-drop-preview" alt="" hidden />
+        </label>
+        <label class="mc-field">
+          <span>Judul</span>
+          <input type="text" name="title" maxlength="140" placeholder="Mis. Purna Bakti Bapak/Ibu … – Unit … (tampil 2 baris)" required />
+        </label>
+        <label class="mc-field">
+          <span>Deskripsi <em class="mc-optional">(boleh dikosongkan)</em></span>
+          <textarea name="description" rows="6" placeholder="Cerita singkat tentang beliau dan video ini. Untuk paragraf baru, beri satu baris kosong."></textarea>
+        </label>
+        <div class="mc-actions">
+          <p class="mc-msg" aria-live="polite"></p>
+          <button class="mc-submit" type="submit">Upload</button>
+        </div>
+      </form>
+
+      <div class="mc-uploads">
+        <div class="mc-uploads-head">
+          <h2 class="mc-form-title">Sudah di-upload <span class="mc-count"></span></h2>
+          <a class="mc-view" href="learning.html">Lihat di NEX Learning</a>
+        </div>
+        <ul class="mc-list"></ul>
+        <p class="mc-empty">Belum ada retirement story yang di-upload.</p>
       </div>
     </section>
   </main>

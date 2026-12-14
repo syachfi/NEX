@@ -223,3 +223,6 @@
   .iv-view .bm-view-nav svg { width: 9px; height: 15px; }
   .iv-view .bm-view-close { top: 9px; right: 10px; }
 }
+
+/* Retirement Stories: "Diunggah oleh" before the uploader's name, lighter */
+.iv-by { font-weight: 400; opacity: .6; }

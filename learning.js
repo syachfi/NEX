@@ -15,7 +15,10 @@
     // 5 in view: middle, 0.8× and 0.654× on each side
     "best-practice": { X: [0, 1.497, 2.729, 3.849], K: [1, 0.8, 0.654, 0.654], kind: "bestPractice" },
     // 3 in view: middle 530 wide, sides 313 (Figma), 25 apart
-    "inspirational": { X: [0, 1.4265, 2.3], K: [1, 0.5906, 0.5906], kind: "inspirational" },
+    "inspirational": { X: [0, 1.4265, 2.3], K: [1, 0.5906, 0.5906], kind: "inspirational", video: true },
+    // Retirement Stories: the same as Inspirational; the name under the
+    // video is the uploader's
+    "retirement": { X: [0, 1.4265, 2.3], K: [1, 0.5906, 0.5906], kind: "retirement", video: true, by: "Diunggah oleh " },
   };
 
   // Every post is uploaded on Manage Content (components/content-store.js),
@@ -93,7 +96,7 @@
   });
 
   document.querySelectorAll("[data-carousel]").forEach((root) => {
-    const { X, K, kind } = LAYOUTS[root.dataset.carousel] || LAYOUTS["best-practice"];
+    const { X, K, kind, video: videos, by: byLabel = "" } = LAYOUTS[root.dataset.carousel] || LAYOUTS["best-practice"];
     const vis = X.length - 2; // positions in view on each side
 
     // The newest uploaded posts fill the SLOTS slots.
@@ -123,7 +126,7 @@
       if (p.title) s.dataset.title = p.title;
       // Who posted it: "Name · UNIT" (older videos kept a typed author)
       const by = [p.name, p.unit].filter(Boolean).join(" · ") || p.author;
-      if (by) s.dataset.author = by;
+      if (by) s.dataset.author = byLabel + by;
       if (p.video) { s.dataset.videoId = p.videoKey || p.id; s.dataset.duration = p.duration || 0; }
       s.appendChild(picture(el("div", "bp-thumb"), p.image, p.caption || p.title));
       stage0.insertBefore(s, arrow);
@@ -177,7 +180,7 @@
     // Inspirational Stories are videos: each post gets a ▶ button and its
     // length; ▶ on the middle post plays the video right in its frame (on
     // black, with the browser's controls). Moving the carousel stops it.
-    const isVideo = kind === "inspirational" && !ghost;
+    const isVideo = videos && !ghost;
     let playing = null; // { slide, video, url } while a video plays
     const stopVideo = () => {
       if (!playing) return;

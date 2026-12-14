@@ -1,5 +1,11 @@
-/* Inspirational Stories list (inspirational.html): every video uploaded on
-   Manage Content, newest first. The newest one large at the top (only with
+/* Video list pages: Inspirational Stories (inspirational.html) and
+   Retirement Stories (retirement.html). Settings come from <main>:
+     data-kind      the kind of post on Manage Content (default inspirational)
+     data-feature   "false": no large newest video at the top, only the grid
+     data-by        a label over who posted it, e.g. "Diunggah oleh"
+                    (Retirement Stories: anyone in the retiree's unit uploads)
+     data-empty     the "Belum ada …" title when nothing is uploaded yet
+   Every video uploaded on Manage Content, newest first. The newest one large at the top (only with
    no search and "Terbaru"), the others in a grid of 4, 12 at a time with
    "Muat lebih banyak". The search filters on title, name, unit and description. A card opens
    the video large and plays it; comments under the title, as on Best
@@ -8,7 +14,12 @@
   const store = window.NEXContent;
   if (!store) return;
   const STEP = 12; // cards at first, and added by "Muat lebih banyak"
-  const all = store.list("inspirational");
+  const cfg = document.querySelector("main").dataset;
+  const KIND = cfg.kind || "inspirational";
+  const PAGE = KIND === "inspirational" ? "inspirational.html" : KIND + ".html";
+  const FEATURE = cfg.feature !== "false";
+  const BY = cfg.by || "";
+  const all = store.list(KIND);
 
   const slot = document.querySelector(".iv-feature-slot");
   const grid = document.querySelector(".iv-grid");
@@ -35,7 +46,7 @@
   const COLOURS = ["#006298", "#5f8f00", "#0089a8", "#4a5fc1", "#c0612b", "#7a4bb3"];
   const colour = (name) => COLOURS[[...(name || "")].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7) % COLOURS.length];
   const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg>';
-  const href = (p) => "inspirational.html?id=" + encodeURIComponent(p.id);
+  const href = (p) => PAGE + "?id=" + encodeURIComponent(p.id);
   // Description: paragraphs at empty lines, each a list of lines
   const paragraphs = (p) =>
     (p.description || "").replace(/\r\n?/g, "\n").split(/\n\s*\n/)
@@ -90,7 +101,10 @@
     const d = el("time", "iv-date", shortDate(p.date));
     d.dateTime = p.date;
     sub.append(d);
-    m.append(el("p", "iv-author", name), sub);
+    const n = el("p", "iv-author");
+    if (BY) n.append(el("span", "iv-by", BY + " "));
+    n.append(name);
+    m.append(n, sub);
     return m;
   };
   const card = (p, k) => {
@@ -121,7 +135,7 @@
     list = q ? all.filter((p) => ([p.title, p.name, p.unit, p.author, p.description].filter(Boolean).join(" ")).toLowerCase().includes(q)) : all.slice();
     if (sort.value === "old") list.reverse();
     // The newest at the top, large, only when the list starts from it
-    featured = !q && sort.value === "new" && list.length ? list[0] : null;
+    featured = FEATURE && !q && sort.value === "new" && list.length ? list[0] : null;
     slot.replaceChildren(...(featured ? [feature(featured)] : []));
     grid.replaceChildren();
     shown = 0;
@@ -149,10 +163,10 @@
   // No video yet: no search or sort, a note with a link to Manage Content
   if (!all.length) {
     document.querySelector(".ap-tools").hidden = true;
-    empty.querySelector(".ap-empty-title").textContent = "Belum ada inspirational story";
+    empty.querySelector(".ap-empty-title").textContent = cfg.empty || "Belum ada inspirational story";
     empty.querySelector(".ap-empty-text").textContent = "Video yang di-upload di Manage Content akan tampil di sini.";
     const link = el("a", "ap-empty-clear", "Upload di Manage Content");
-    link.href = "manage.html?tab=inspirational";
+    link.href = "manage.html?tab=" + KIND;
     empty.querySelector(".ap-empty-clear").replaceWith(link);
     return;
   }
@@ -216,7 +230,8 @@
     const w = who(p);
     av.textContent = initials(w.name);
     av.style.background = colour(w.name);
-    box.querySelector(".bm-byline").textContent = w.name;
+    const by = box.querySelector(".bm-byline");
+    by.replaceChildren(...(BY ? [el("span", "iv-by", BY + " ")] : []), w.name);
     box.querySelector(".bm-unit").textContent = w.unit;
     const d = box.querySelector(".bm-date");
     d.textContent = store.formatDate(p.date);

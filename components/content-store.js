@@ -6,7 +6,7 @@
  * only (not on other devices), and clearing the browser's data removes them.
  * Pictures are shrunk to at most 1600px on their long side before saving.
  *
- *   NEXContent.list("article" | "bestPractice" | "inspirational")  → newest first
+ *   NEXContent.list("article" | "bestPractice" | "inspirational" | "retirement")  → newest first
  *   NEXContent.add(kind, { date, image, title, summary | caption | author })
  *   NEXContent.update(kind, id, changes)        → the post after the change
  *   NEXContent.remove(kind, id)                 (also removes its comments)
@@ -21,7 +21,7 @@
  *   NEXContent.readImage(file)                   → Promise<data URL>
  *   NEXContent.formatDate("2026-12-04")          → "4 Desember 2026"
  *
- * Videos (Inspirational Stories) are too big for localStorage: the file goes
+ * Videos (Inspirational and Retirement Stories) are too big for localStorage: the file goes
  * to this browser's IndexedDB (kept by post id), the post keeps a still frame
  * (image) and the length in seconds (duration).
  *   NEXContent.readVideo(file)        → Promise<{ image, duration }>
@@ -32,7 +32,7 @@
  */
 (function () {
   const KEY = "nex-content-v1";
-  const KINDS = ["article", "bestPractice", "inspirational"];
+  const KINDS = ["article", "bestPractice", "inspirational", "retirement"];
 
   const load = () => {
     try {
@@ -40,7 +40,7 @@
       KINDS.forEach((k) => { if (!Array.isArray(data[k])) data[k] = []; });
       return data;
     } catch (e) {
-      return { article: [], bestPractice: [], inspirational: [] };
+      return { article: [], bestPractice: [], inspirational: [], retirement: [] };
     }
   };
   const save = (data) => localStorage.setItem(KEY, JSON.stringify(data));

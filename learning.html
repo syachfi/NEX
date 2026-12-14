@@ -13,8 +13,9 @@
 </head>
 <body>
   <!-- Figma: NEW NEX KM › Home › "Page - Nex Learning" (node 2453:127), 1440 wide.
-       Built so far: hero, Article, Best Practice and Inspirational Stories.
-       Retirement Stories follows later.
+       Hero, Article, Best Practice, Inspirational Stories and Retirement
+       Stories (Figma has only a rough start of that one: built like
+       Inspirational Stories).
        Every <section data-nav-section="…"> is listed in the header's dropdown
        under "NEX Learning" and scrolled to when picked. -->
 
@@ -101,6 +102,34 @@
       </div>
 
       <a class="see-all" href="inspirational.html" data-node-id="2537:82">
+        <span>See All</span>
+        <img src="assets/icon-arrow-right.png" alt="" />
+      </a>
+    </section>
+    <!-- Retirement Stories (Figma 2569:128 … 2569:124, not finished there):
+         videos only, the same carousel as Inspirational Stories, newest
+         first. Under the middle video: its title and "Diunggah oleh" with the
+         uploader's name and unit (anyone in the retiree's unit may upload). -->
+    <section class="lp-section" id="retirement-stories" data-nav-section="Retirement Stories">
+      <h2 class="lp-section-title" data-node-id="2569:128">Retirement Stories</h2>
+
+      <div class="bp-carousel is-carousel" data-carousel="retirement" aria-roledescription="carousel" aria-label="Retirement Stories">
+        <div class="bp-stage">
+
+          <button class="bp-arrow bp-prev" type="button" aria-label="Sebelumnya">
+            <svg viewBox="0 0 14 24" aria-hidden="true"><path d="M12 2 2 12l10 10" /></svg>
+          </button>
+          <button class="bp-arrow bp-next" type="button" aria-label="Berikutnya">
+            <svg viewBox="0 0 14 24" aria-hidden="true"><path d="M12 2 2 12l10 10" /></svg>
+          </button>
+        </div>
+        <div class="bp-caption is-caption" aria-live="polite">
+          <p class="is-title" data-field="title"></p>
+          <p class="is-author" data-field="author"></p>
+        </div>
+      </div>
+
+      <a class="see-all" href="retirement.html" data-node-id="2569:124">
         <span>See All</span>
         <img src="assets/icon-arrow-right.png" alt="" />
       </a>
