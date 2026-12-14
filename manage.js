@@ -50,9 +50,10 @@
     article:       { fields: ["title", "body"],    main: "title", sub: "body",    thumb: "article", missing: "Isi judul dan isi artikelnya." },
     bestPractice:  { fields: ["caption", "description"], optional: ["description"], main: "caption", sub: "byline", thumb: "bp", missing: "Isi caption-nya.", byAccount: true },
     inspirational: { fields: ["title", "description"], optional: ["description"], main: "title", sub: "byline", thumb: "is", missing: "Isi judulnya.", video: true, byAccount: true },
-    // Retirement Stories: videos like Inspirational; the account is shown as
-    // the uploader (anyone in the retiree's unit may upload)
-    retirement: { fields: ["title", "description"], optional: ["description"], main: "title", sub: "byline", thumb: "is", missing: "Isi judulnya.", video: true, byAccount: true },
+    // Retirement Stories: videos like Inspirational. "Diunggah oleh" is typed
+    // (free text, not the account), so it can be in the name of a unit or
+    // division
+    retirement: { fields: ["title", "uploader", "description"], optional: ["description"], main: "title", sub: "byline", thumb: "is", missing: "Isi judul dan Diunggah oleh.", video: true },
   };
 
   // ---------- One panel per section ----------
@@ -368,7 +369,7 @@
           sub.className = "mc-item-desc";
           // "byline": name · unit (older videos kept a typed "author");
           // older articles kept a "summary"
-          const byline = [p.name, p.unit].filter(Boolean).join(" · ") || p.author || "Tanpa nama";
+          const byline = p.uploader ? "Diunggah oleh " + p.uploader : [p.name, p.unit].filter(Boolean).join(" · ") || p.author || "Tanpa nama";
           sub.textContent = (conf.sub === "byline" ? byline : p[conf.sub] || p.summary || "").replace(/\s+/g, " "); // older articles kept a "summary"
           body.appendChild(sub);
         }

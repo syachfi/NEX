@@ -143,7 +143,7 @@
       </div>
     </section>
 
-    <!-- Retirement Stories: video only (the farewell is in the video), title, description; the signed-in account is shown as "Diunggah oleh" -->
+    <!-- Retirement Stories: video only (the farewell is in the video), title, description; "Diunggah oleh" is typed (free text: a name, unit or division) -->
     <section class="mc-panel" id="panel-retirement" role="tabpanel" aria-labelledby="tab-retirement" data-kind="retirement" hidden>
       <form class="mc-form" novalidate>
         <h2 class="mc-form-title">Upload Retirement Story</h2>
@@ -159,6 +159,10 @@
         <label class="mc-field">
           <span>Judul</span>
           <input type="text" name="title" maxlength="140" placeholder="Mis. Purna Bakti Bapak/Ibu … – Unit … (tampil 2 baris)" required />
+        </label>
+        <label class="mc-field">
+          <span>Diunggah oleh</span>
+          <input type="text" name="uploader" maxlength="80" placeholder="Mis. Unit THB, Divisi Base Maintenance, atau nama Anda" required />
         </label>
         <label class="mc-field">
           <span>Deskripsi <em class="mc-optional">(boleh dikosongkan)</em></span>

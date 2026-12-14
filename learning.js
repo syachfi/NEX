@@ -16,8 +16,8 @@
     "best-practice": { X: [0, 1.497, 2.729, 3.849], K: [1, 0.8, 0.654, 0.654], kind: "bestPractice" },
     // 3 in view: middle 530 wide, sides 313 (Figma), 25 apart
     "inspirational": { X: [0, 1.4265, 2.3], K: [1, 0.5906, 0.5906], kind: "inspirational", video: true },
-    // Retirement Stories: the same as Inspirational; the name under the
-    // video is the uploader's
+    // Retirement Stories: the same as Inspirational; under the video
+    // "Diunggah oleh" and the typed uploader (a name, unit or division)
     "retirement": { X: [0, 1.4265, 2.3], K: [1, 0.5906, 0.5906], kind: "retirement", video: true, by: "Diunggah oleh " },
   };
 
@@ -125,7 +125,7 @@
       if (p.caption) s.dataset.caption = p.caption;
       if (p.title) s.dataset.title = p.title;
       // Who posted it: "Name · UNIT" (older videos kept a typed author)
-      const by = [p.name, p.unit].filter(Boolean).join(" · ") || p.author;
+      const by = p.uploader || [p.name, p.unit].filter(Boolean).join(" · ") || p.author;
       if (by) s.dataset.author = byLabel + by;
       if (p.video) { s.dataset.videoId = p.videoKey || p.id; s.dataset.duration = p.duration || 0; }
       s.appendChild(picture(el("div", "bp-thumb"), p.image, p.caption || p.title));

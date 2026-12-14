@@ -3,7 +3,7 @@
      data-kind      the kind of post on Manage Content (default inspirational)
      data-feature   "false": no large newest video at the top, only the grid
      data-by        a label over who posted it, e.g. "Diunggah oleh"
-                    (Retirement Stories: anyone in the retiree's unit uploads)
+                    (Retirement Stories: typed on Manage Content, free text)
      data-empty     the "Belum ada …" title when nothing is uploaded yet
    Every video uploaded on Manage Content, newest first. The newest one large at the top (only with
    no search and "Terbaru"), the others in a grid of 4, 12 at a time with
@@ -86,7 +86,9 @@
   };
   // Who posted it: the account's name and unit, saved with the post.
   // Older videos kept a typed "Nama - Unit" instead.
+  // Retirement Stories: "Diunggah oleh" is typed as one free text.
   const who = (p) => {
+    if (p.uploader) return { name: p.uploader, unit: "" };
     if (p.name) return { name: p.name, unit: p.unit || "" };
     const a = (p.author || "").trim();
     const m = a.match(/^(.*\S)\s+[-–—]\s+(\S[^-–—]*)$/);
@@ -132,7 +134,7 @@
   let featured = null;
   function show() {
     const q = search.value.trim().toLowerCase();
-    list = q ? all.filter((p) => ([p.title, p.name, p.unit, p.author, p.description].filter(Boolean).join(" ")).toLowerCase().includes(q)) : all.slice();
+    list = q ? all.filter((p) => ([p.title, p.uploader, p.name, p.unit, p.author, p.description].filter(Boolean).join(" ")).toLowerCase().includes(q)) : all.slice();
     if (sort.value === "old") list.reverse();
     // The newest at the top, large, only when the list starts from it
     featured = FEATURE && !q && sort.value === "new" && list.length ? list[0] : null;
