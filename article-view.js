@@ -1,4 +1,5 @@
-/* One article in full (article-view.html?id=…): date, title, picture and
+/* One article in full (article-view.html?id=…): title, who posted it and
+   the upload date, picture and
    the whole text, then links to the next newer and older articles. */
 (() => {
   const A = window.NEXArticles;
@@ -21,6 +22,21 @@
   date.textContent = store ? store.formatDate(a.date) : a.date;
   date.dateTime = a.date;
   $(".av-title").textContent = a.title;
+
+  // Who posted it: initials in a colour (the same per name, as on Best
+  // Practice), the name, then "UNIT • date". Articles saved before this
+  // kept no name: only the date shows.
+  const name = a.name || "";
+  const av = $(".av-avatar");
+  if (name) {
+    const COLOURS = ["#006298", "#5f8f00", "#0089a8", "#4a5fc1", "#c0612b", "#7a4bb3"];
+    av.textContent = name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
+    av.style.background = COLOURS[[...name].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7) % COLOURS.length];
+    $(".av-name").textContent = name;
+    $(".av-unit").textContent = a.unit || "";
+  } else {
+    $(".av-who").classList.add("no-name");
+  }
 
   const cover = $(".av-cover");
   if (a.image) {

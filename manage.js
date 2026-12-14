@@ -47,7 +47,7 @@
   // in the list, the list picture's shape, the "fill in" message, and
   // whether it takes a video (Inspirational Stories) instead of a picture.
   const KINDS = {
-    article:       { fields: ["title", "body"],    main: "title", sub: "body",    thumb: "article", missing: "Isi judul dan isi artikelnya." },
+    article:       { fields: ["title", "body"],    main: "title", sub: "body",    thumb: "article", missing: "Isi judul dan isi artikelnya.", byAccount: true },
     bestPractice:  { fields: ["caption", "description"], optional: ["description"], main: "caption", sub: "byline", thumb: "bp", missing: "Isi caption-nya.", byAccount: true },
     inspirational: { fields: ["title", "description"], optional: ["description"], main: "title", sub: "byline", thumb: "is", missing: "Isi judulnya.", video: true, byAccount: true },
     // Retirement Stories: videos like Inspirational. "Diunggah oleh" is typed
@@ -247,8 +247,8 @@
       }
       let post = null;
       try {
-        // Best Practice and Inspirational Stories: name and unit come from
-        // the signed-in account
+        // Article, Best Practice and Inspirational Stories: name and unit
+        // come from the signed-in account
         const who = conf.byAccount ? { name: store.account.name, unit: store.account.unit } : {};
         if (conf.video) {
           const size = video.size;
@@ -311,6 +311,8 @@
     const saveEdit = async (text) => {
       const id = editing.id;
       const changes = { image, ...text };
+      // A post saved before it kept who posted it gets the account's
+      if (conf.byAccount && !editing.name && !editing.author) Object.assign(changes, { name: store.account.name, unit: store.account.unit });
       try {
         if (conf.video && video) {
           // New video: saved under a new key first, the old one removed after

@@ -14,7 +14,8 @@
 <body>
   <!-- One article in full: article-view.html?id=<article id>. Opened from an
        Article card on NEX Learning or on the Article list. No Figma design
-       yet. The text is the writer's full text (components/articles.js):
+       yet. Title, who posted it and the upload date, the picture, then the
+       text: the writer's full text (components/articles.js):
        paragraphs where the writer left an empty line. -->
   <nex-header active="learning" sticky></nex-header>
 
@@ -28,8 +29,13 @@
     </nav>
 
     <article class="av-article" hidden>
-      <time class="av-date"></time>
       <h1 class="av-title"></h1>
+      <!-- Who posted it (the account it was uploaded with), then the upload date -->
+      <div class="av-who">
+        <span class="av-avatar" aria-hidden="true"></span>
+        <span class="av-name"></span>
+        <span class="av-sub"><span class="av-unit"></span><time class="av-date"></time></span>
+      </div>
       <div class="av-cover"></div>
       <div class="av-body"></div>
     </article>

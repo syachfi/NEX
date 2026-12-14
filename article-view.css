@@ -40,14 +40,51 @@ html.scroll-page body {
 
 .av-article { margin-top: 32px; animation: av-in .5s ease both; }
 @keyframes av-in { from { opacity: 0; translate: 0 16px; } }
-.av-date { display: block; font-size: 15px; opacity: .75; }
 .av-title {
-  margin-top: 8px;
-  font-size: clamp(28px, 3.4vw, 44px);
+  font-size: clamp(22px, 2vw, 28px);
   font-weight: 700;
-  line-height: 1.25;
+  line-height: 1.3;
   overflow-wrap: anywhere;
 }
+/* Under the title: initials, the name, then "UNIT • date" (as on Best Practice) */
+.av-who {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 10px;
+  align-items: center;
+  margin-top: 16px;
+}
+.av-avatar {
+  grid-row: 1 / 3;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+}
+.av-name { font-size: 14px; font-weight: 600; line-height: 1.35; }
+.av-sub { font-size: 12.5px; line-height: 1.4; }
+.av-unit { font-weight: 600; opacity: .85; }
+.av-unit:empty { display: none; }
+.av-date { opacity: .6; }
+.av-unit:not(:empty) + .av-date::before {
+  content: "";
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  margin: 0 8px;
+  border-radius: 50%;
+  background: currentColor;
+  vertical-align: middle;
+}
+/* No name kept (older articles): only the date */
+.av-who.no-name { display: block; }
+.av-who.no-name .av-avatar,
+.av-who.no-name .av-name { display: none; }
 /* Picture: shown whole, in the photo's own shape (nothing cut off at the
    sides or top), at most 720 wide and never taller than 80% of the screen,
    centred in the column. Without a picture: a grey 420:262 frame, like the
@@ -73,11 +110,11 @@ html.scroll-page body {
   height: auto;
   max-height: 80vh;
 }
-/* The text: dark for easy reading, 18/32 */
+/* The text: dark for easy reading, 15/26 */
 .av-body {
-  margin-top: 40px;
-  font-size: 18px;
-  line-height: 1.78;
+  margin-top: 32px;
+  font-size: 15px;
+  line-height: 1.75;
   color: #1f2d38;
   overflow-wrap: anywhere;
 }
@@ -105,7 +142,7 @@ html.scroll-page body {
 }
 .av-near small { font-size: 13px; font-weight: 600; opacity: .65; }
 .av-near span {
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 600;
   line-height: 1.4;
   display: -webkit-box;
@@ -143,7 +180,8 @@ html.scroll-page body {
   .av { --av-x: var(--hdr-pad-x); padding-top: calc(var(--hdr-h) + 24px); padding-bottom: 64px; }
   .av-article { margin-top: 24px; }
   .av-cover { margin-top: 24px; border-radius: 14px; }
-  .av-body { margin-top: 28px; font-size: 16px; }
+  .av-title { font-size: 20px; }
+  .av-body { margin-top: 24px; font-size: 14.5px; }
   .av-more { grid-template-columns: 1fr; gap: 12px; margin-top: 48px; }
   .av-older { grid-column: auto; }
 }
