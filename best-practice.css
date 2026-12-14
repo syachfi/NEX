@@ -352,7 +352,12 @@ html.scroll-page body {
 }
 .bm-view-prev { left: -68px; }
 .bm-view-next { right: -68px; }
-.bm-view-nav:hover:not(:disabled),
+/* Hover only with a mouse: on touch screens the last tapped arrow keeps
+   :hover, which made it look greyed out (like a disabled one) while it
+   still worked. Grey (.25) only at the first or last post. */
+@media (hover: hover) {
+  .bm-view-nav:hover:not(:disabled) { background: rgba(255, 255, 255, .28); }
+}
 .bm-view-nav:focus-visible { background: rgba(255, 255, 255, .28); outline: none; }
 .bm-view-nav:disabled { opacity: .25; cursor: default; }
 .bm-view-nav svg { width: 11px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
