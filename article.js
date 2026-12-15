@@ -7,7 +7,12 @@
 (() => {
   const PER_PAGE = 9;
   const store = window.NEXContent;
-  const A = window.NEXArticles; // uploads (components/articles.js)
+  // Article (article.html) or Recent Activities (activity.html): <main
+  // data-kind data-noun data-empty> say which, and the words to use
+  const cfg = document.querySelector("main").dataset;
+  const KIND = cfg.kind || "article";
+  const NOUN = cfg.noun || "artikel";
+  const A = window.NEXTextPosts[KIND]; // uploads (components/articles.js)
   const all = A.all();
 
   const grid = document.querySelector(".ap-grid");
@@ -76,8 +81,8 @@
 
     grid.replaceChildren(...list.slice((page - 1) * PER_PAGE, page * PER_PAGE).map(card));
     count.textContent = q
-      ? `${list.length} dari ${all.length} artikel`
-      : `${all.length} artikel`;
+      ? `${list.length} dari ${all.length} ${NOUN}`
+      : `${all.length} ${NOUN}`;
     empty.hidden = list.length > 0;
 
     pages.replaceChildren();
@@ -110,11 +115,11 @@
   // No article yet: no search or sort, a note with a link to Manage Content
   if (!all.length) {
     document.querySelector(".ap-tools").hidden = true;
-    empty.querySelector(".ap-empty-title").textContent = "Belum ada article";
-    empty.querySelector(".ap-empty-text").textContent = "Article yang di-upload di Manage Content akan tampil di sini.";
+    empty.querySelector(".ap-empty-title").textContent = cfg.empty || "Belum ada article";
+    empty.querySelector(".ap-empty-text").textContent = (cfg.label || "Article") + " yang di-upload di Manage Content akan tampil di sini.";
     const link = document.createElement("a");
     link.className = "ap-empty-clear";
-    link.href = "manage.html?tab=article";
+    link.href = "manage.html?tab=" + KIND;
     link.textContent = "Upload di Manage Content";
     empty.querySelector(".ap-empty-clear").replaceWith(link);
   }

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-page">
+<head>
+  <meta charset="UTF-8" />
+  <!-- maximum-scale=1: iPhones would otherwise zoom the page in when a text box under 16px is tapped (pinching still zooms) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+  <title>NEX – Recent Activities</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="components/header.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="article.css" />
+</head>
+<body>
+  <!-- Recent Activities list: "See All" of the Recent Activities section on
+       NEX Community. Built like the Article list (article.html, same script
+       and styles): 9 a page, newest first, search, sort and page numbers
+       (?page=N). A card opens the activity (activity-view.html). Uploaded
+       on Manage Content (this browser only). -->
+  <nex-header active="community" sticky></nex-header>
+
+  <main class="ap" data-kind="activity" data-noun="aktivitas" data-label="Recent activity" data-empty="Belum ada recent activity">
+    <header class="ap-head">
+      <nav class="ap-crumbs" aria-label="Lokasi">
+        <a href="community.html">NEX Community</a>
+        <span aria-hidden="true">›</span>
+        <span aria-current="page">Recent Activities</span>
+      </nav>
+      <h1 class="ap-title">Recent Activities</h1>
+      <p class="ap-count" aria-live="polite"></p>
+    </header>
+
+    <div class="ap-tools">
+      <label class="ap-search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+        <input type="search" placeholder="Cari judul, isi, atau penulis…" aria-label="Cari aktivitas" />
+      </label>
+      <label class="ap-sort">
+        <span>Urutkan</span>
+        <select aria-label="Urutkan aktivitas">
+          <option value="new">Terbaru</option>
+          <option value="old">Terlama</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="ap-grid"></div>
+
+    <div class="ap-empty" hidden>
+      <p class="ap-empty-title">Tidak ada aktivitas yang cocok</p>
+      <p class="ap-empty-text">Coba kata lain, atau hapus pencarian.</p>
+      <button type="button" class="ap-empty-clear">Hapus pencarian</button>
+    </div>
+
+    <nav class="ap-pages" aria-label="Halaman"></nav>
+  </main>
+
+  <script src="components/header.js"></script>
+  <script src="components/content-store.js"></script>
+  <script src="components/articles.js"></script>
+  <script src="article.js"></script>
+</body>
+</html>

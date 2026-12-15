@@ -17,9 +17,9 @@
        older style; the page is built step by step. So far: the first screen,
        the NEX logo with "Community" and a tagline, centred below the header,
        the same size as on NEX Learning. The tagline is placeholder text, as
-       on NEX Learning, until the real one is given. Sections follow later, each a
-       <section class="lp-section" data-nav-section="…" id="…"> (then the
-       header's dropdown lists them). -->
+       on NEX Learning, until the real one is given. Then the sections, built
+       like NEX Learning's (learning.css, learning.js); each one is listed in
+       the header's dropdown. So far: Recent Activities. -->
   <nex-header active="community" sticky></nex-header>
 
   <main data-node-id="2646:1550">
@@ -30,8 +30,24 @@
       </div>
       <p class="lp-hero-tagline">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi...</p>
     </section>
+
+    <!-- Recent Activities: the same as the Article section on NEX Learning:
+         the newest three (picture, date, title 2 lines, text 3 lines),
+         each opening the activity in full; grey cards while none is
+         uploaded; See All opens the list (activity.html). -->
+    <section class="lp-section" id="recent-activities" data-nav-section="Recent Activities">
+      <h2 class="lp-section-title">Recent Activities</h2>
+      <div class="article-grid" data-kind="activity"></div>
+      <a class="see-all" href="activity.html">
+        <span>See All</span>
+        <img src="assets/icon-arrow-right.png" alt="" />
+      </a>
+    </section>
   </main>
 
   <script src="components/header.js"></script>
+  <script src="components/content-store.js"></script>
+  <script src="components/articles.js"></script>
+  <script src="learning.js"></script>
 </body>
 </html>

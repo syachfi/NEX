@@ -29,6 +29,7 @@
       <button class="mc-tab" role="tab" type="button" id="tab-best-practice" aria-controls="panel-best-practice" data-tab="best-practice">Best Practice</button>
       <button class="mc-tab" role="tab" type="button" id="tab-inspirational" aria-controls="panel-inspirational" data-tab="inspirational">Inspirational Stories</button>
       <button class="mc-tab" role="tab" type="button" id="tab-retirement" aria-controls="panel-retirement" data-tab="retirement">Retirement Stories</button>
+      <button class="mc-tab" role="tab" type="button" id="tab-activity" aria-controls="panel-activity" data-tab="activity">Recent Activities</button>
     </div>
 
     <!-- Article: picture (420:262, filled), title and the full text
@@ -181,6 +182,43 @@
         </div>
         <ul class="mc-list"></ul>
         <p class="mc-empty">Belum ada retirement story yang di-upload.</p>
+      </div>
+    </section>
+
+    <!-- Recent Activities (NEX Community): the same as Article: picture, title and the full text -->
+    <section class="mc-panel" id="panel-activity" role="tabpanel" aria-labelledby="tab-activity" data-kind="activity" hidden>
+      <form class="mc-form" novalidate>
+        <h2 class="mc-form-title">Upload Recent Activity</h2>
+        <label class="mc-drop mc-drop--article">
+          <input type="file" name="image" accept="image/*" />
+          <span class="mc-drop-hint">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" /></svg>
+            <strong>Pilih gambar</strong>
+            <span>atau tarik ke sini · JPG, PNG, WebP</span>
+          </span>
+          <img class="mc-drop-preview" alt="" hidden />
+        </label>
+        <label class="mc-field">
+          <span>Judul</span>
+          <input type="text" name="title" maxlength="140" placeholder="Judul aktivitas" required />
+        </label>
+        <label class="mc-field">
+          <span>Isi</span>
+          <textarea name="body" rows="12" placeholder="Ceritakan aktivitasnya. Untuk paragraf baru, beri satu baris kosong." required></textarea>
+        </label>
+        <div class="mc-actions">
+          <p class="mc-msg" aria-live="polite"></p>
+          <button class="mc-submit" type="submit">Upload</button>
+        </div>
+      </form>
+
+      <div class="mc-uploads">
+        <div class="mc-uploads-head">
+          <h2 class="mc-form-title">Sudah di-upload <span class="mc-count"></span></h2>
+          <a class="mc-view" href="community.html">Lihat di NEX Community</a>
+        </div>
+        <ul class="mc-list"></ul>
+        <p class="mc-empty">Belum ada recent activity yang di-upload.</p>
       </div>
     </section>
   </main>

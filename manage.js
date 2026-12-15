@@ -48,6 +48,8 @@
   // whether it takes a video (Inspirational Stories) instead of a picture.
   const KINDS = {
     article:       { fields: ["title", "body"],    main: "title", sub: "body",    thumb: "article", missing: "Isi judul dan isi artikelnya.", byAccount: true },
+    // Recent Activities (NEX Community): the same as Article
+    activity:      { fields: ["title", "body"],    main: "title", sub: "body",    thumb: "article", missing: "Isi judul dan isinya.", byAccount: true },
     bestPractice:  { fields: ["caption", "description"], optional: ["description"], main: "caption", sub: "byline", thumb: "bp", missing: "Isi caption-nya.", byAccount: true },
     inspirational: { fields: ["title", "description"], optional: ["description"], main: "title", sub: "byline", thumb: "is", missing: "Isi judulnya.", video: true, byAccount: true },
     // Retirement Stories: videos like Inspirational. "Diunggah oleh" is typed
@@ -60,6 +62,8 @@
   panels.forEach((panel) => {
     const kind = panel.dataset.kind; // a key of KINDS
     const conf = KINDS[kind];
+    // Where the posts show: NEX Community for Recent Activities, else NEX Learning
+    const PAGE = kind === "activity" ? "NEX Community" : "NEX Learning";
     const form = panel.querySelector(".mc-form");
     const drop = form.querySelector(".mc-drop");
     const file = form.querySelector('input[type="file"]');
@@ -262,7 +266,7 @@
         progress("Selesai", 1, 1);
         reset();
         render();
-        say("Ter-upload. Sudah tampil di NEX Learning.");
+        say("Ter-upload. Sudah tampil di " + PAGE + ".");
         hideProgress(true);
       } catch (err) {
         if (post) store.remove(kind, post.id);
@@ -338,7 +342,7 @@
         progress("Selesai", 1, 1);
         hideProgress(true);
         stopEdit();
-        say("Perubahan disimpan. Sudah tampil di NEX Learning.");
+        say("Perubahan disimpan. Sudah tampil di " + PAGE + ".");
       } catch (err) {
         hideProgress();
         say("Penyimpanan browser penuh. Hapus beberapa post lalu coba lagi.", true);
@@ -384,7 +388,7 @@
         del.textContent = "Hapus";
         del.setAttribute("aria-label", "Hapus " + title.textContent);
         del.addEventListener("click", () => {
-          if (!confirm("Hapus post ini dari NEX Learning?")) return;
+          if (!confirm("Hapus post ini dari " + PAGE + "?")) return;
           store.remove(kind, p.id);
           if (editing && editing.id === p.id) stopEdit();
           render();

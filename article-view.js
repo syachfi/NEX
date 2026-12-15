@@ -2,7 +2,8 @@
    the upload date, picture and
    the whole text, then links to the next newer and older articles. */
 (() => {
-  const A = window.NEXArticles;
+  // Article (article-view.html) or Recent Activity (activity-view.html)
+  const A = window.NEXTextPosts[document.querySelector("main").dataset.kind || "article"];
   const store = window.NEXContent;
   const $ = (s) => document.querySelector(s);
   const id = new URLSearchParams(location.search).get("id");

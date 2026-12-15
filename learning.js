@@ -60,8 +60,9 @@
   // each a link to the full article. The card shows the start of its text,
   // cut at 3 lines with "…" and the title at 2 (learning.css). Phones show
   // only the first one; desktop shows all three.
-  const A = window.NEXArticles;
+  // (The same for Recent Activities on NEX Community: data-kind="activity")
   document.querySelectorAll(".article-grid").forEach((grid) => {
+    const A = (window.NEXTextPosts || {})[grid.dataset.kind || "article"];
     if (!A) return;
     const list = A.all();
     if (!list.length) {

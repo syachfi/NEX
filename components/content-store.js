@@ -6,7 +6,7 @@
  * only (not on other devices), and clearing the browser's data removes them.
  * Pictures are shrunk to at most 1600px on their long side before saving.
  *
- *   NEXContent.list("article" | "bestPractice" | "inspirational" | "retirement")  → newest first
+ *   NEXContent.list("article" | "bestPractice" | "inspirational" | "retirement" | "activity")  → newest first
  *   NEXContent.add(kind, { date, image, title, summary | caption | author })
  *   NEXContent.update(kind, id, changes)        → the post after the change
  *   NEXContent.remove(kind, id)                 (also removes its comments)
@@ -32,7 +32,7 @@
  */
 (function () {
   const KEY = "nex-content-v1";
-  const KINDS = ["article", "bestPractice", "inspirational", "retirement"];
+  const KINDS = ["article", "bestPractice", "inspirational", "retirement", "activity"];
 
   const load = () => {
     try {
@@ -40,7 +40,7 @@
       KINDS.forEach((k) => { if (!Array.isArray(data[k])) data[k] = []; });
       return data;
     } catch (e) {
-      return { article: [], bestPractice: [], inspirational: [], retirement: [] };
+      return { article: [], bestPractice: [], inspirational: [], retirement: [], activity: [] };
     }
   };
   const save = (data) => localStorage.setItem(KEY, JSON.stringify(data));
