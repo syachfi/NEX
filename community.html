@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-page">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEX – NEX Community</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="components/header.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <!-- The first screen is built like NEX Learning's (hero styles in learning.css) -->
+  <link rel="stylesheet" href="learning.css" />
+</head>
+<body>
+  <!-- NEX Community. Figma has a "NEX Community" frame (2646:1550) in an
+       older style; the page is built step by step. So far: the first screen,
+       the NEX logo with "Community" and a tagline, centred below the header,
+       as on NEX Learning. The tagline is a short version of the text under
+       "Welcome to GMF Community!" in that Figma frame. Sections follow later, each a
+       <section class="lp-section" data-nav-section="…" id="…"> (then the
+       header's dropdown lists them). -->
+  <nex-header active="community" sticky></nex-header>
+
+  <main data-node-id="2646:1550">
+    <section class="lp-hero lp-hero--long">
+      <div class="lp-hero-title">
+        <img class="lp-hero-logo" src="assets/nex-logo-learning.png" alt="NEX" />
+        <h1 class="lp-hero-word">Community</h1>
+      </div>
+      <p class="lp-hero-tagline">Wadah GMF Heroes untuk sharing dan berbagi pengalaman serta knowledge.</p>
+    </section>
+  </main>
+
+  <script src="components/header.js"></script>
+</body>
+</html>

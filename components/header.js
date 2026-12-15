@@ -25,7 +25,7 @@
     { key: "learning",  label: "NEX Learning",  href: "learning.html" },
     { key: "library",   label: "NEX Library",   href: soon("library") },
     { key: "talks",     label: "NEX Talks",     href: soon("talks") },
-    { key: "community", label: "NEX Community", href: soon("community") },
+    { key: "community", label: "NEX Community", href: "community.html" },
     { key: "miles",     label: "NEX Miles",     href: soon("miles") },
     { key: "about",     label: "About NEX",     href: soon("about") },
   ];

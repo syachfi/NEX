@@ -39,6 +39,9 @@ html.scroll-page { scroll-behavior: smooth; }
   text-align: center;
   color: var(--nex-blue);
 }
+/* A longer word than "Learning" (e.g. "Community"): everything a little
+   smaller, so the title is about as wide as NEX Learning's */
+.lp-hero--long { --u: calc(var(--hero-w) / 1010); }
 /* Logo 365×140 and "Learning" (100px, 81px line), bottoms aligned, 27px apart */
 .lp-hero-title {
   display: flex;
