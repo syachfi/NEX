@@ -12,6 +12,8 @@
  *   NEXCommunities.all()        → newest first; the starting list in slide order
  *   NEXCommunities.tint(src)    → Promise<"rgb(…)">: a pastel of the logo's
  *                                 main colour, for the frame behind it
+ *   NEXCommunities.card(p)      → the card: logo (or initials) left, name
+ *                                 and note right
  *
  * Needs components/content-store.js first.
  */
@@ -72,7 +74,28 @@
     return p;
   };
 
-  // One card: the frame (logo in the middle), the name, then the note.
+  // Initials while there is no logo: the first letters of the name's own
+  // words (GMF, Community, Club… left out, as every name has them), so
+  // "GMF Aero Golf" → "AG", "GMF Runners" → "RU".
+  const SKIP = /^(gmf|community|club|team|of|the|guild)$/i;
+  const initials = (name) => {
+    const all = String(name || "").replace(/[^\p{L}\p{N}\s'-]/gu, " ").split(/[\s-]+/).filter(Boolean);
+    const w = all.filter((x) => !SKIP.test(x));
+    const use = w.length ? w : all;
+    if (!use.length) return "?";
+    if (use.length === 1) return use[0].replace(/'/g, "").slice(0, 2).toUpperCase();
+    return (use[0][0] + use[1][0]).toUpperCase();
+  };
+  // …in one of the NEX logo's colours, the same each time for a name
+  const TONES = ["blue", "green", "teal"];
+  const tone = (name) => {
+    let h = 0;
+    for (const ch of String(name)) h = (h * 31 + ch.codePointAt(0)) >>> 0;
+    return TONES[h % TONES.length];
+  };
+
+  // One card: the frame (logo, or initials) on the left; name and note on
+  // the right.
   const card = (p, k) => {
     const el = (tag, cls, text) => {
       const e = document.createElement(tag);
@@ -83,17 +106,23 @@
     const c = el("article", "cm-card");
     if (k !== undefined) c.style.setProperty("--i", k);
     const frame = el("div", "cm-frame");
-    frame.style.background = FALLBACK;
     if (p.image) {
+      frame.style.background = FALLBACK;
       const img = el("img", "cm-logo");
       img.src = p.image;
       img.alt = "Logo " + p.title;
       img.loading = "lazy";
       frame.appendChild(img);
       tint(p.image).then((col) => { frame.style.background = col; });
+    } else {
+      frame.classList.add("cm-mono", "cm-mono--" + tone(p.title));
+      frame.setAttribute("aria-hidden", "true");
+      frame.textContent = initials(p.title);
     }
-    c.append(frame, el("h3", "cm-name", p.title));
-    if (p.description) c.append(el("p", "cm-note", p.description));
+    const body = el("div", "cm-body");
+    body.append(el("h3", "cm-name", p.title));
+    if (p.description) body.append(el("p", "cm-note", p.description));
+    c.append(frame, body);
     return c;
   };
 

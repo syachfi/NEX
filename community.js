@@ -24,10 +24,13 @@
     c.className = "cm-card";
     const f = document.createElement("div");
     f.className = "cm-frame";
+    const b = document.createElement("div");
+    b.className = "cm-body";
     const n = document.createElement("div");
     n.className = "cm-name";
-    n.append(bar(85), bar(50));
-    c.append(f, n);
+    n.append(bar(80), bar(55));
+    b.append(n);
+    c.append(f, b);
     return c;
   }));
 })();

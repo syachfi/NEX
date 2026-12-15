@@ -1,34 +1,58 @@
 /* ==========================================================================
    GMF Community cards (community.html: all of them, in one section).
-   The frame follows Figma's GMF Community cards: portrait (3:4), the top
-   right corner one big curve, the others slightly rounded. In it the
-   community's logo, whole, on a pastel of the logo's own colour
-   (components/communities.js); no logo yet: NEX light blue. Under it the
-   name (2 lines at most), then the note (2 lines).
+   A compact row card: on the left the community's logo in a small frame
+   shaped like Figma's GMF Community cards (top right corner one big curve,
+   the others slightly rounded), on a pastel of the logo's own colour
+   (components/communities.js). No logo yet: the community's initials in
+   one of the NEX logo's colours. On the right the name (2 lines at most),
+   then the note (2 lines). 3 cards a row; 2 on tablets, 1 on phones.
    ========================================================================== */
 .cm-grid {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: clamp(20px, 2.2vw, 32px);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 1.6vw, 24px);
 }
-.cm-card { min-width: 0; color: var(--nex-blue); }
+.cm-card {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 18px 14px 14px;
+  border: 1px solid #e3e9ee;
+  border-radius: 14px;
+  background: #fff;
+  color: var(--nex-blue);
+  transition: border-color .25s ease, box-shadow .25s ease, translate .25s ease;
+}
 .cm-frame {
-  position: relative;
+  flex: none;
+  width: 72px;
+  height: 72px;
   display: grid;
   place-items: center;
-  aspect-ratio: 3 / 4;
-  border-radius: 10px 50% 10px 10px / 10px 37.5% 10px 10px;
+  border-radius: 8px 50% 8px 8px / 8px 50% 8px 8px;
   overflow: hidden;
   transition: background .4s ease;
 }
 .cm-logo {
-  width: 62%;
-  aspect-ratio: 1;
+  width: 72%;
+  height: 72%;
   object-fit: contain;
   transition: transform .35s ease;
 }
+/* Initials while there is no logo */
+.cm-mono {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  line-height: 1;
+}
+.cm-mono--blue  { background: #e2eef6; color: #00609c; }
+.cm-mono--green { background: #edf6da; color: #5b8a00; }
+.cm-mono--teal  { background: #ddf2ef; color: #1f8679; }
+
+.cm-body { min-width: 0; flex: 1; }
 .cm-name {
-  margin-top: 12px;
   font-size: 15px;
   font-weight: 600;
   line-height: 1.35;
@@ -52,27 +76,34 @@
   overflow: hidden;
 }
 @media (hover: hover) {
+  .cm-card:hover {
+    border-color: #cfdbe4;
+    box-shadow: 0 8px 24px rgba(0, 61, 100, .08);
+    translate: 0 -2px;
+  }
   .cm-card:hover .cm-logo { transform: scale(1.06); }
   .cm-card:hover .cm-name { text-decoration-color: #84bd00; } /* green, as the header menu underline */
 }
 
 /* Grey while there is none (NEX Community section) */
-.cm-grid.ghost .cm-frame { background: #e6e9ec !important; }
-.cm-grid.ghost .cm-name,
-.cm-grid.ghost .cm-note { display: grid; gap: 8px; }
+.cm-grid.ghost .cm-frame { background: #e6e9ec; }
+.cm-grid.ghost .cm-name { display: grid; gap: 8px; }
 
-/* On NEX Community: every community, rows of 6 */
+/* On NEX Community: every community */
 .lp-section .cm-grid { width: 100%; margin-top: calc(36 * var(--s)); } /* as the Article cards */
 #gmf-community { padding-bottom: calc(80 * var(--s)); }
 @media (prefers-reduced-motion: reduce) {
-  .cm-logo { transition: none; }
+  .cm-card, .cm-logo { transition: none; }
 }
 
 @media (max-width: 1000px) {
-  .cm-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .cm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 640px) {
-  .cm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; }
+  .cm-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .cm-card { gap: 14px; padding: 12px 14px 12px 12px; }
+  .cm-frame { width: 60px; height: 60px; }
+  .cm-mono { font-size: 19px; }
   .cm-name { font-size: 14px; }
   .cm-note { font-size: 12.5px; }
 }
