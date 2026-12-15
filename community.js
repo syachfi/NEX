@@ -1,5 +1,5 @@
-/* NEX Community (community.html): fills the GMF Community section with the
-   first 6 communities (components/communities.js); grey cards while there
+/* NEX Community (community.html): fills the GMF Community section with all
+   the communities (components/communities.js); grey cards while there
    is none. Runs before learning.js, which then makes the sections come in
    as they scroll into view. */
 (() => {
@@ -8,7 +8,7 @@
   if (!C || !grid) return;
   const list = C.all();
   if (list.length) {
-    grid.replaceChildren(...list.slice(0, 6).map((p) => C.card(p)));
+    grid.replaceChildren(...list.map((p) => C.card(p)));
     return;
   }
   grid.classList.add("ghost");

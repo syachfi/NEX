@@ -1,6 +1,6 @@
 /*
  * NEXCommunities — the GMF communities, for the GMF Community section on
- * NEX Community (community.html) and its See All page (gmf-community.html).
+ * NEX Community (community.html).
  *
  * The 26 communities of the "GMF Community" slides (17 Sport, 9 Art &
  * Hobby; no categories shown) are put in once per browser as posts of kind

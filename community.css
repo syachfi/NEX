@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GMF Community cards (community.html section, gmf-community.html list).
+   GMF Community cards (community.html: all of them, in one section).
    The frame follows Figma's GMF Community cards: portrait (3:4), the top
    right corner one big curve, the others slightly rounded. In it the
    community's logo, whole, on a pastel of the logo's own colour
@@ -61,22 +61,15 @@
 .cm-grid.ghost .cm-name,
 .cm-grid.ghost .cm-note { display: grid; gap: 8px; }
 
-/* On NEX Community: one row of 6 */
+/* On NEX Community: every community, rows of 6 */
 .lp-section .cm-grid { width: 100%; margin-top: calc(36 * var(--s)); } /* as the Article cards */
-
-/* See All (gmf-community.html): rows of 6 */
-.cm-list { margin-top: 36px; }
-.cm-list .cm-card { animation: cm-in .5s ease both; animation-delay: calc(min(var(--i, 0), 12) * 40ms); }
-@keyframes cm-in { from { opacity: 0; translate: 0 14px; } }
+#gmf-community { padding-bottom: calc(80 * var(--s)); }
 @media (prefers-reduced-motion: reduce) {
-  .cm-list .cm-card { animation: none; }
   .cm-logo { transition: none; }
 }
 
 @media (max-width: 1000px) {
   .cm-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  /* the section shows one row */
-  .lp-section .cm-grid .cm-card:nth-child(n + 5) { display: none; }
 }
 @media (max-width: 640px) {
   .cm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; }
