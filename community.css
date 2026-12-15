@@ -1,8 +1,8 @@
 /* ==========================================================================
    GMF Community cards (community.html: all of them, in one section).
-   A compact row card: on the left the community's logo filling a small
-   square, on a pastel of the logo's own colour (components/communities.js).
-   No logo yet: the community's initials in one of the NEX logo's colours.
+   A compact row card: on the left a small white square (thin border), the
+   community's logo filling it (components/communities.js). No logo yet:
+   the community's initials in one of the NEX logo's colours.
    On the right the name (2 lines at most), then the note (2 lines; lorem
    ipsum until one is written). 3 cards a row; 2 on tablets, 1 on phones.
    ========================================================================== */
@@ -31,7 +31,8 @@
   place-items: center;
   border-radius: 10px;
   overflow: hidden;
-  transition: background .4s ease;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px #e3e9ee; /* under the logo, which covers it */
 }
 .cm-logo {
   width: 100%;
@@ -46,9 +47,9 @@
   letter-spacing: .02em;
   line-height: 1;
 }
-.cm-mono--blue  { background: #e2eef6; color: #00609c; }
-.cm-mono--green { background: #edf6da; color: #5b8a00; }
-.cm-mono--teal  { background: #ddf2ef; color: #1f8679; }
+.cm-mono--blue  { color: #00609c; }
+.cm-mono--green { color: #5b8a00; }
+.cm-mono--teal  { color: #1f8679; }
 
 .cm-body { min-width: 0; flex: 1; }
 .cm-name {

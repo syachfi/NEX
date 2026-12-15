@@ -10,8 +10,6 @@
  * (a short note, may be empty).
  *
  *   NEXCommunities.all()        → newest first; the starting list in slide order
- *   NEXCommunities.tint(src)    → Promise<"rgb(…)">: a pastel of the logo's
- *                                 main colour, for the frame behind it
  *   NEXCommunities.card(p)      → the card: logo (or initials) left, name
  *                                 and note right
  *
@@ -38,41 +36,6 @@
   if (store) store.seed("community", "v1", NAMES.map((title) => ({ date: today(), title, image: "", description: "" })));
 
   const all = () => (store ? store.list("community") : []);
-
-  // The logo's main colour (its coloured pixels, not white, black or
-  // see-through), mixed 82% with white. Plain or empty logos: NEX light blue.
-  const FALLBACK = "rgb(226, 238, 245)";
-  const cache = new Map();
-  const tint = (src) => {
-    if (!src) return Promise.resolve(FALLBACK);
-    if (cache.has(src)) return cache.get(src);
-    const p = new Promise((resolve) => {
-      const img = new Image();
-      img.onload = () => {
-        try {
-          const c = document.createElement("canvas");
-          c.width = c.height = 40;
-          const x = c.getContext("2d");
-          x.drawImage(img, 0, 0, 40, 40);
-          const d = x.getImageData(0, 0, 40, 40).data;
-          let r = 0, g = 0, b = 0, n = 0;
-          for (let i = 0; i < d.length; i += 4) {
-            const [R, G, B, A] = [d[i], d[i + 1], d[i + 2], d[i + 3]];
-            const max = Math.max(R, G, B), min = Math.min(R, G, B);
-            if (A < 128 || max - min < 40) continue; // see-through, white, grey or black
-            r += R; g += G; b += B; n++;
-          }
-          if (n < 20) return resolve(FALLBACK);
-          const mix = (v) => Math.round(v / n * 0.18 + 255 * 0.82);
-          resolve("rgb(" + mix(r) + ", " + mix(g) + ", " + mix(b) + ")");
-        } catch (e) { resolve(FALLBACK); }
-      };
-      img.onerror = () => resolve(FALLBACK);
-      img.src = src;
-    });
-    cache.set(src, p);
-    return p;
-  };
 
   // Initials while there is no logo: the first letters of the name's own
   // words (GMF, Community, Club… left out, as every name has them), so
@@ -108,13 +71,11 @@
     if (k !== undefined) c.style.setProperty("--i", k);
     const frame = el("div", "cm-frame");
     if (p.image) {
-      frame.style.background = FALLBACK;
       const img = el("img", "cm-logo");
       img.src = p.image;
       img.alt = "Logo " + p.title;
       img.loading = "lazy";
       frame.appendChild(img);
-      tint(p.image).then((col) => { frame.style.background = col; });
     } else {
       frame.classList.add("cm-mono", "cm-mono--" + tone(p.title));
       frame.setAttribute("aria-hidden", "true");
@@ -131,5 +92,5 @@
     return c;
   };
 
-  window.NEXCommunities = { all, tint, card };
+  window.NEXCommunities = { all, card };
 })();
