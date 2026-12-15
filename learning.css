@@ -88,7 +88,25 @@ html.scroll-page { scroll-behavior: smooth; }
   padding: calc(32 * var(--s)) var(--hdr-pad-x);
   color: var(--nex-blue);
   scroll-margin-top: var(--hdr-h); /* lands just below the sticky header */
+  position: relative;
 }
+/* Between sections (and after the hero): a thin line in the NEX logo's
+   colours, teal to green, fading out at both ends; it runs from the logo
+   to the avatar. It widens from the middle as the section comes in. */
+.lp-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: var(--hdr-pad-x);
+  right: var(--hdr-pad-x);
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgba(0, 137, 168, 0), #0089a8 30%, #84bd00 70%, rgba(132, 189, 0, 0));
+  opacity: .5;
+  pointer-events: none;
+  transition: transform 1s cubic-bezier(.2, .7, .2, 1), opacity 1s ease;
+}
+.reveal-on .lp-section:not(.in)::before { transform: scaleX(.2); opacity: 0; }
 @supports (height: 100dvh) {
   .lp-section {
     --s: min(100vw / 1280, (100dvh - var(--hdr-h)) / 840);
