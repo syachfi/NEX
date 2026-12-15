@@ -90,22 +90,23 @@ html.scroll-page { scroll-behavior: smooth; }
   scroll-margin-top: var(--hdr-h); /* lands just below the sticky header */
   position: relative;
 }
-/* Between sections (and after the hero): a thin line in the NEX logo's
-   colours, teal to green, fading out at both ends; it runs from the logo
-   to the avatar. It widens from the middle as the section comes in. */
+/* Between sections (and after the hero): a soft glow in the NEX logo's
+   colours, teal to green. Not a hard line: an ellipse, strongest in the
+   middle and fading out every way (wider than tall). It widens from the
+   middle as the section comes in. */
 .lp-section::before {
   content: "";
   position: absolute;
-  top: 0;
-  left: var(--hdr-pad-x);
-  right: var(--hdr-pad-x);
-  height: 3px;
-  border-radius: 3px;
-  background: linear-gradient(90deg, rgba(0, 137, 168, 0), #0089a8 30%, #84bd00 70%, rgba(132, 189, 0, 0));
-  /* Soft, glow-like edges: blurred, a little thicker and stronger so it
-     still shows */
-  filter: blur(2px);
-  opacity: .6;
+  top: -20px;
+  left: 50%;
+  width: min(70%, 900px);
+  height: 40px;
+  translate: -50% 0;
+  background: linear-gradient(90deg, #0089a8, #84bd00);
+  -webkit-mask-image: radial-gradient(closest-side, #000 0%, rgba(0, 0, 0, .35) 45%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 0%, rgba(0, 0, 0, .35) 45%, transparent 100%);
+  filter: blur(6px);
+  opacity: .35;
   pointer-events: none;
   transition: transform 1s cubic-bezier(.2, .7, .2, 1), opacity 1s ease;
 }
