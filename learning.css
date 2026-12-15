@@ -99,10 +99,13 @@ html.scroll-page { scroll-behavior: smooth; }
   top: 0;
   left: var(--hdr-pad-x);
   right: var(--hdr-pad-x);
-  height: 2px;
-  border-radius: 2px;
+  height: 3px;
+  border-radius: 3px;
   background: linear-gradient(90deg, rgba(0, 137, 168, 0), #0089a8 30%, #84bd00 70%, rgba(132, 189, 0, 0));
-  opacity: .5;
+  /* Soft, glow-like edges: blurred, a little thicker and stronger so it
+     still shows */
+  filter: blur(2px);
+  opacity: .6;
   pointer-events: none;
   transition: transform 1s cubic-bezier(.2, .7, .2, 1), opacity 1s ease;
 }
