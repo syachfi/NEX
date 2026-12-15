@@ -48,6 +48,8 @@
   // whether it takes a video (Inspirational Stories) instead of a picture.
   const KINDS = {
     article:       { fields: ["title", "body"],    main: "title", sub: "body",    thumb: "article", missing: "Isi judul dan isi artikelnya.", byAccount: true },
+    // GMF Community (NEX Community): logo (may be empty), name, note
+    community:     { fields: ["title", "description"], optional: ["description"], main: "title", sub: "description", thumb: "logo", missing: "Isi nama komunitasnya.", imageOptional: true },
     // Recent Activities (NEX Community): the same as Article
     activity:      { fields: ["title", "body"],    main: "title", sub: "body",    thumb: "article", missing: "Isi judul dan isinya.", byAccount: true },
     bestPractice:  { fields: ["caption", "description"], optional: ["description"], main: "caption", sub: "byline", thumb: "bp", missing: "Isi caption-nya.", byAccount: true },
@@ -63,7 +65,7 @@
     const kind = panel.dataset.kind; // a key of KINDS
     const conf = KINDS[kind];
     // Where the posts show: NEX Community for Recent Activities, else NEX Learning
-    const PAGE = kind === "activity" ? "NEX Community" : "NEX Learning";
+    const PAGE = kind === "activity" || kind === "community" ? "NEX Community" : "NEX Learning";
     const form = panel.querySelector(".mc-form");
     const drop = form.querySelector(".mc-drop");
     const file = form.querySelector('input[type="file"]');
@@ -237,7 +239,7 @@
       e.preventDefault();
       const text = Object.fromEntries(conf.fields.map((k) => [k, form.elements[k].value.trim()]));
       if (drop.classList.contains("loading")) return say(conf.video ? "Tunggu, video sedang disiapkan." : "Tunggu, gambar sedang disiapkan.", true);
-      if (!image) return say(conf.video ? "Pilih video dulu." : "Pilih gambar dulu.", true);
+      if (!image && !conf.imageOptional) return say(conf.video ? "Pilih video dulu." : "Pilih gambar dulu.", true);
       const missing = Object.entries(text).find(([k, v]) => !v && !(conf.optional || []).includes(k));
       if (missing) return say(conf.missing, true);
       submit.disabled = cancel.disabled = true;
@@ -290,11 +292,14 @@
         const old = k === "uploader" ? [p.name, p.unit].filter(Boolean).join(" · ") : "";
         form.elements[k].value = (k === "body" ? p.body || p.summary : p[k]) || old || "";
       });
-      image = p.image;
+      image = p.image || null;
       duration = p.duration || 0;
-      preview.src = image;
-      preview.hidden = false;
-      drop.classList.add("has-image");
+      // (A community may have no logo yet: then the empty drop area shows)
+      if (image) {
+        preview.src = image;
+        preview.hidden = false;
+        drop.classList.add("has-image");
+      }
       drop.dataset.duration = conf.video ? store.formatDuration(duration) : "";
       formTitle.textContent = "Edit " + newTitle.replace(/^Upload /, "");
       submit.textContent = "Simpan perubahan";
@@ -359,10 +364,12 @@
         li.className = "mc-item" + (editing && editing.id === p.id ? " editing" : "");
         const thumb = document.createElement("div");
         thumb.className = "mc-item-thumb mc-item-thumb--" + conf.thumb;
-        const img = document.createElement("img");
-        img.src = p.image;
-        img.alt = "";
-        thumb.appendChild(img);
+        if (p.image) {
+          const img = document.createElement("img");
+          img.src = p.image;
+          img.alt = "";
+          thumb.appendChild(img);
+        }
         if (p.video) thumb.dataset.duration = store.formatDuration(p.duration);
         const body = document.createElement("div");
         body.className = "mc-item-body";

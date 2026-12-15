@@ -1,0 +1,85 @@
+/* ==========================================================================
+   GMF Community cards (community.html section, gmf-community.html list).
+   The frame follows Figma's GMF Community cards: portrait (3:4), the top
+   right corner one big curve, the others slightly rounded. In it the
+   community's logo, whole, on a pastel of the logo's own colour
+   (components/communities.js); no logo yet: NEX light blue. Under it the
+   name (2 lines at most), then the note (2 lines).
+   ========================================================================== */
+.cm-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(20px, 2.2vw, 32px);
+}
+.cm-card { min-width: 0; color: var(--nex-blue); }
+.cm-frame {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 3 / 4;
+  border-radius: 10px 50% 10px 10px / 10px 37.5% 10px 10px;
+  overflow: hidden;
+  transition: background .4s ease;
+}
+.cm-logo {
+  width: 62%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  transition: transform .35s ease;
+}
+.cm-name {
+  margin-top: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  text-decoration: underline 2px transparent;
+  text-underline-offset: 4px;
+  transition: text-decoration-color .25s ease;
+}
+.cm-note {
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #1f2d38;
+  opacity: .75;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+@media (hover: hover) {
+  .cm-card:hover .cm-logo { transform: scale(1.06); }
+  .cm-card:hover .cm-name { text-decoration-color: #84bd00; } /* green, as the header menu underline */
+}
+
+/* Grey while there is none (NEX Community section) */
+.cm-grid.ghost .cm-frame { background: #e6e9ec !important; }
+.cm-grid.ghost .cm-name,
+.cm-grid.ghost .cm-note { display: grid; gap: 8px; }
+
+/* On NEX Community: one row of 6 */
+.lp-section .cm-grid { width: 100%; margin-top: calc(36 * var(--s)); } /* as the Article cards */
+
+/* See All (gmf-community.html): rows of 6 */
+.cm-list { margin-top: 36px; }
+.cm-list .cm-card { animation: cm-in .5s ease both; animation-delay: calc(min(var(--i, 0), 12) * 40ms); }
+@keyframes cm-in { from { opacity: 0; translate: 0 14px; } }
+@media (prefers-reduced-motion: reduce) {
+  .cm-list .cm-card { animation: none; }
+  .cm-logo { transition: none; }
+}
+
+@media (max-width: 1000px) {
+  .cm-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  /* the section shows one row */
+  .lp-section .cm-grid .cm-card:nth-child(n + 5) { display: none; }
+}
+@media (max-width: 640px) {
+  .cm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; }
+  .cm-name { font-size: 14px; }
+  .cm-note { font-size: 12.5px; }
+}

@@ -6,7 +6,7 @@
  * only (not on other devices), and clearing the browser's data removes them.
  * Pictures are shrunk to at most 1600px on their long side before saving.
  *
- *   NEXContent.list("article" | "bestPractice" | "inspirational" | "retirement" | "activity")  → newest first
+ *   NEXContent.list("article" | "bestPractice" | "inspirational" | "retirement" | "activity" | "community")  → newest first
  *   NEXContent.add(kind, { date, image, title, summary | caption | author })
  *   NEXContent.update(kind, id, changes)        → the post after the change
  *   NEXContent.remove(kind, id)                 (also removes its comments)
@@ -32,7 +32,7 @@
  */
 (function () {
   const KEY = "nex-content-v1";
-  const KINDS = ["article", "bestPractice", "inspirational", "retirement", "activity"];
+  const KINDS = ["article", "bestPractice", "inspirational", "retirement", "activity", "community"];
 
   const load = () => {
     try {
@@ -40,7 +40,7 @@
       KINDS.forEach((k) => { if (!Array.isArray(data[k])) data[k] = []; });
       return data;
     } catch (e) {
-      return { article: [], bestPractice: [], inspirational: [], retirement: [], activity: [] };
+      return { article: [], bestPractice: [], inspirational: [], retirement: [], activity: [], community: [] };
     }
   };
   const save = (data) => localStorage.setItem(KEY, JSON.stringify(data));
@@ -80,6 +80,21 @@
     deleteVideo((post && post.videoKey) || id).catch(() => {});
     const c = loadComments();
     if (c[id]) { delete c[id]; saveComments(c); }
+  };
+
+  // A starting list (e.g. the GMF communities), put in once per browser:
+  // after that they are ordinary posts, edited or removed on Manage Content
+  // (a removed one does not come back). Kept in the order given.
+  const seed = (kind, tag, items) => {
+    const flag = "nex-seed-" + kind + "-" + tag;
+    if (localStorage.getItem(flag)) return;
+    const data = load();
+    const at = Date.now();
+    items.forEach((it, i) => data[kind].push({ ...it, id: kind + "-" + tag + "-" + i, created: at - i }));
+    try {
+      save(data);
+      localStorage.setItem(flag, "1");
+    } catch (e) { /* storage full: try again next time */ }
   };
 
   // ---------- Comments ----------
@@ -230,5 +245,5 @@
     return y && m && d ? `${d} ${MONTHS[m - 1]} ${y}` : "";
   };
 
-  window.NEXContent = { list, add, update, remove, comments, addComment, removeComment, account, userName, readImage, formatDate, readVideo, putVideo, getVideo, deleteVideo, formatDuration };
+  window.NEXContent = { list, seed, add, update, remove, comments, addComment, removeComment, account, userName, readImage, formatDate, readVideo, putVideo, getVideo, deleteVideo, formatDuration };
 })();

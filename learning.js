@@ -391,7 +391,7 @@
       });
     }, { rootMargin: "0px 0px -15% 0px" });
     document.querySelectorAll(".lp-section").forEach((sec) => {
-      const parts = sec.querySelectorAll(".lp-section-title, .article-card, .bp-carousel, .see-all");
+      const parts = sec.querySelectorAll(".lp-section-title, .article-card, .bp-carousel, .cm-card, .see-all");
       parts.forEach((p, i) => { p.classList.add("rv"); p.style.setProperty("--rv-i", i); });
       io.observe(sec);
     });

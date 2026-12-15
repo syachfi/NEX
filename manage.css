@@ -90,6 +90,11 @@ html.scroll-page body {
 .mc-drop--article { aspect-ratio: 420 / 262; }
 .mc-drop--bp { aspect-ratio: 3 / 4; width: min(100%, 260px); }
 .mc-drop--is { aspect-ratio: 16 / 9; }
+/* GMF Community logo: square, shown whole on white */
+.mc-drop--logo { aspect-ratio: 1; width: min(100%, 220px); }
+.mc-drop--logo .mc-drop-preview { object-fit: contain; background: #fff; }
+.mc-item-thumb--logo { width: 56px; aspect-ratio: 1; }
+.mc-item-thumb--logo img { object-fit: contain; background: #fff; }
 .mc-drop:hover,
 .mc-drop.dragging,
 .mc-drop:focus-within { border-color: var(--nex-blue); background: #e8f1f6; }

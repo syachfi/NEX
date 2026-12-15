@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="styles.css" />
   <!-- The first screen is built like NEX Learning's (hero styles in learning.css) -->
   <link rel="stylesheet" href="learning.css" />
+  <link rel="stylesheet" href="community.css" />
 </head>
 <body>
   <!-- NEX Community. Figma has a "NEX Community" frame (2646:1550) in an
@@ -19,7 +20,7 @@
        the same size as on NEX Learning. The tagline is placeholder text, as
        on NEX Learning, until the real one is given. Then the sections, built
        like NEX Learning's (learning.css, learning.js); each one is listed in
-       the header's dropdown. So far: Recent Activities. -->
+       the header's dropdown. So far: Recent Activities, GMF Community. -->
   <nex-header active="community" sticky></nex-header>
 
   <main data-node-id="2646:1550">
@@ -43,11 +44,25 @@
         <img src="assets/icon-arrow-right.png" alt="" />
       </a>
     </section>
+
+    <!-- GMF Community: one row of 6 communities (components/communities.js):
+         logo in a Figma-style frame, name, note. Grey cards while there is
+         none; See All lists them all (gmf-community.html). -->
+    <section class="lp-section" id="gmf-community" data-nav-section="GMF Community">
+      <h2 class="lp-section-title">GMF Community</h2>
+      <div class="cm-grid cm-home"></div>
+      <a class="see-all" href="gmf-community.html">
+        <span>See All</span>
+        <img src="assets/icon-arrow-right.png" alt="" />
+      </a>
+    </section>
   </main>
 
   <script src="components/header.js"></script>
   <script src="components/content-store.js"></script>
   <script src="components/articles.js"></script>
+  <script src="components/communities.js"></script>
+  <script src="community.js"></script>
   <script src="learning.js"></script>
 </body>
 </html>
