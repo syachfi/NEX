@@ -28,7 +28,7 @@
     b.className = "cm-body";
     const n = document.createElement("div");
     n.className = "cm-name";
-    n.append(bar(80), bar(55));
+    n.append(bar(80), bar(95), bar(60));
     b.append(n);
     c.append(f, b);
     return c;

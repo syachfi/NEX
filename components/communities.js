@@ -87,6 +87,7 @@
     return (use[0][0] + use[1][0]).toUpperCase();
   };
   // …in one of the NEX logo's colours, the same each time for a name
+  const NOTE_PLACEHOLDER = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi sed ante non nisl tempus.";
   const TONES = ["blue", "green", "teal"];
   const tone = (name) => {
     let h = 0;
@@ -121,7 +122,11 @@
     }
     const body = el("div", "cm-body");
     body.append(el("h3", "cm-name", p.title));
-    if (p.description) body.append(el("p", "cm-note", p.description));
+    // Every card has a note under the name: lorem ipsum until one is
+    // written on Manage Content (shown only, not saved)
+    const note = el("p", "cm-note", p.description || NOTE_PLACEHOLDER);
+    if (!p.description) note.classList.add("cm-note--empty");
+    body.append(note);
     c.append(frame, body);
     return c;
   };

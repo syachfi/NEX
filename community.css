@@ -1,11 +1,10 @@
 /* ==========================================================================
    GMF Community cards (community.html: all of them, in one section).
-   A compact row card: on the left the community's logo in a small frame
-   shaped like Figma's GMF Community cards (top right corner one big curve,
-   the others slightly rounded), on a pastel of the logo's own colour
-   (components/communities.js). No logo yet: the community's initials in
-   one of the NEX logo's colours. On the right the name (2 lines at most),
-   then the note (2 lines). 3 cards a row; 2 on tablets, 1 on phones.
+   A compact row card: on the left the community's logo filling a small
+   square, on a pastel of the logo's own colour (components/communities.js).
+   No logo yet: the community's initials in one of the NEX logo's colours.
+   On the right the name (2 lines at most), then the note (2 lines; lorem
+   ipsum until one is written). 3 cards a row; 2 on tablets, 1 on phones.
    ========================================================================== */
 .cm-grid {
   display: grid;
@@ -30,14 +29,14 @@
   height: 72px;
   display: grid;
   place-items: center;
-  border-radius: 8px 50% 8px 8px / 8px 50% 8px 8px;
+  border-radius: 10px;
   overflow: hidden;
   transition: background .4s ease;
 }
 .cm-logo {
-  width: 72%;
-  height: 72%;
-  object-fit: contain;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   transition: transform .35s ease;
 }
 /* Initials while there is no logo */
