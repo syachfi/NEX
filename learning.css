@@ -121,10 +121,19 @@ html.scroll-page { scroll-behavior: smooth; }
     radial-gradient(circle at center, var(--nex-blue) 68%, transparent 71%) 0 50% / var(--dot) var(--dot) no-repeat,
     radial-gradient(circle at center, #84bd00 68%, transparent 71%) calc(var(--dot) + var(--gap)) 50% / var(--dot) var(--dot) no-repeat,
     linear-gradient(90deg, var(--nex-blue), #84bd00) calc(2 * var(--dot) + 2 * var(--gap)) 50% / calc(100% - 2 * var(--dot) - 2 * var(--gap)) 2px no-repeat;
+  /* Down a little: level with the middle of the capital letters, not the
+     middle of the line box (which sits higher) */
+  translate: 0 .07em;
   clip-path: inset(0 0 0 0);
   transition: clip-path 1.1s cubic-bezier(.2, .7, .2, 1) .25s;
 }
 .reveal-on .lp-section:not(.in) .lp-section-title::after { clip-path: inset(0 100% 0 0); }
+/* Phones and small tablets: always on its own row under the title, for
+   every section (short titles too), so they all look the same */
+@media (max-width: 900px) {
+  .lp-section-title { row-gap: 10px; }
+  .lp-section-title::after { flex-basis: 100%; translate: none; }
+}
 
 /* Posts always span the header's side padding (logo to avatar). A card is
    1.11× as tall as it is wide (picture 420:262 + date, title and 3-line
