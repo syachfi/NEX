@@ -77,17 +77,18 @@
 
 /* ---------- Cards on the See All pages ----------
    One card: the picture on top, then its text on a very light blue-grey box
-   joined to it; reactions and 💬 hang on the box's bottom edge */
+   joined to it; reactions and 💬 hang on the box's bottom edge. Not for
+   Article and Recent Activities: those read as news, without a box */
 .ap-item:has(> .so) { --pad: 14px; --edge: 10px; }
 /* In rows: boxes of one row equally tall */
-:is(.ap-grid, .iv-grid) > .ap-item { display: flex; flex-direction: column; }
-:is(.ap-grid, .iv-grid) > .ap-item > a { flex: 1; }
-.ap-item > :is(.bm-card, .ap-card, .iv-card) { padding-bottom: 20px; border-radius: 16px; background: #f3f6f9; }
-:is(.bm-who, .bm-caption, .ap-date, .ap-card-title, .ap-desc, .ap-by, .iv-card-title, .iv-meta):where(.ap-item > :is(.bm-card, .ap-card, .iv-card) > *) { padding-left: var(--pad); padding-right: var(--pad); }
-.ap-item > :is(.bm-card, .ap-card, .iv-card) > :is(.bm-thumb, .ap-thumb, .iv-thumb) { position: relative; border-radius: 16px 16px 0 0; }
+.iv-grid > .ap-item { display: flex; flex-direction: column; }
+.iv-grid > .ap-item > a { flex: 1; }
+.ap-item > :is(.bm-card, .iv-card) { padding-bottom: 20px; border-radius: 16px; background: #f3f6f9; }
+:is(.bm-who, .bm-caption, .iv-card-title, .iv-meta):where(.ap-item > :is(.bm-card, .iv-card) > *) { padding-left: var(--pad); padding-right: var(--pad); }
+.ap-item > :is(.bm-card, .iv-card) > :is(.bm-thumb, .iv-thumb) { position: relative; border-radius: 16px 16px 0 0; }
 /* A hairline over the picture's edge: a white one stays apart from the page
    and the box */
-.ap-item > :is(.bm-card, .ap-card, .iv-card) > :is(.bm-thumb, .ap-thumb, .iv-thumb)::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(0, 61, 100, .12); pointer-events: none; }
+.ap-item > :is(.bm-card, .iv-card) > :is(.bm-thumb, .iv-thumb)::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(0, 61, 100, .12); pointer-events: none; }
 /* The whole card fades in, with its pills (not "both": the emoji bubble must
    stay above the next cards) */
 .ap-item:has(> :is(.ap-card, .iv-card, .iv-feature)) { animation: ap-in .5s ease backwards; animation-delay: calc(var(--i, 0) * 50ms); }
@@ -95,16 +96,16 @@
 
 /* Reactions and 💬 as small white pills, as on WhatsApp: only their top
    touches the box, the rest is below it */
-.ap-item > .so { gap: 6px; margin: -10px 0 0 var(--edge); }
+:is(.bm-card, .iv-card, .iv-feature) ~ .so { gap: 6px; margin: -10px 0 0 var(--edge); }
 .ap-item > .iv-feature ~ .so { margin-left: 24px; }
 @media (max-width: 1000px) { .ap-item > .iv-feature { padding-bottom: 28px; } .ap-item > .iv-feature ~ .so { margin-left: 14px; } }
-.ap-item > .so .so-btn { height: 28px; border: 1px solid #dde6ed; border-radius: 14px; background: #fff; box-shadow: 0 1px 3px rgba(0, 40, 70, .1); }
-.ap-item > .so .so-hand { font-size: 15px; }
-.ap-item > .so .so-talk svg { width: 16px; height: 16px; }
-.ap-item > .so .so-react.mine { border-color: #cfe3a0; background: #eff6dd; }
+:is(.bm-card, .iv-card, .iv-feature) ~ .so .so-btn { height: 28px; border: 1px solid #dde6ed; border-radius: 14px; background: #fff; box-shadow: 0 1px 3px rgba(0, 40, 70, .1); }
+:is(.bm-card, .iv-card, .iv-feature) ~ .so .so-hand { font-size: 15px; }
+:is(.bm-card, .iv-card, .iv-feature) ~ .so .so-talk svg { width: 16px; height: 16px; }
+:is(.bm-card, .iv-card, .iv-feature) ~ .so .so-react.mine { border-color: #cfe3a0; background: #eff6dd; }
 @media (hover: hover) {
-  .ap-item > .so .so-btn:hover { background: #eef4f8; }
-  .ap-item > .so .so-react.mine:hover { background: #e4f0c8; }
+  :is(.bm-card, .iv-card, .iv-feature) ~ .so .so-btn:hover { background: #eef4f8; }
+  :is(.bm-card, .iv-card, .iv-feature) ~ .so .so-react.mine:hover { background: #e4f0c8; }
 }
 @media (prefers-reduced-motion: reduce) { .ap-item:has(> .so) { animation: none; } }
 /* Two a row on phones */

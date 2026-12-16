@@ -110,7 +110,7 @@
       <div class="cs-tabs" role="tablist" aria-label="Bagian">
         <button class="cs-tab" type="button" role="tab" data-tab="look" id="cs-tab-look" aria-controls="cs-look">Tampilan</button>
         <button class="cs-tab" type="button" role="tab" data-tab="about" id="cs-tab-about" aria-controls="cs-about">Tentang</button>
-        <button class="cs-tab" type="button" role="tab" data-tab="people" id="cs-tab-people" aria-controls="cs-people">Leader &amp; Member</button>
+        <button class="cs-tab" type="button" role="tab" data-tab="people" id="cs-tab-people" aria-controls="cs-people">Member</button>
       </div>
 
       <div class="cs-body">
@@ -170,16 +170,20 @@
         </div>
 
         <div class="cs-panel" id="cs-people" role="tabpanel" aria-labelledby="cs-tab-people" hidden>
-          <label class="cs-field cs-email">
-            <span class="cs-label">Email <span class="cs-email-of"></span> (leader)</span>
-            <input type="email" name="email" maxlength="80" placeholder="nama@gmf-aeroasia.co.id" />
-          </label>
           <div class="cs-field">
-            <span class="cs-label">Member <span class="cs-count"></span></span>
-            <span class="cs-hint">Klik foto untuk menggantinya. Leader hanya satu orang; leader sebelumnya otomatis jadi Member.</span>
+            <div class="cs-people-head">
+              <span class="cs-label">Member <span class="cs-count"></span></span>
+              <button class="cs-add" type="button" aria-expanded="false" aria-controls="cs-find">+ Add Member</button>
+            </div>
+            <!-- Add Member: looks an employee up (components/employees.js) -->
+            <div class="cs-find" id="cs-find" hidden>
+              <input class="cs-find-input" type="text" autocomplete="off" maxlength="60" placeholder="Cari nopeg atau nama pegawai…" aria-label="Cari nopeg atau nama pegawai" />
+              <ul class="cs-found"></ul>
+              <p class="cs-hint cs-find-note" aria-live="polite"></p>
+            </div>
+            <span class="cs-hint">Leader hanya satu orang; leader sebelumnya otomatis jadi Member.</span>
             <ul class="cs-members"></ul>
             <p class="cs-none">Belum ada member.</p>
-            <button class="cs-add" type="button">+ Tambah member</button>
           </div>
         </div>
       </div>
@@ -196,6 +200,7 @@
   <script src="components/content-store.js"></script>
   <script src="components/articles.js"></script>
   <script src="components/communities.js"></script>
+  <script src="components/employees.js"></script>
   <script src="community-view.js"></script>
   <script src="community-setting.js"></script>
   <script src="learning.js"></script>

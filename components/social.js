@@ -3,11 +3,12 @@
  * in this browser only). Styles: components/social.css, and the comments'
  * in best-practice.css.
  *
- *   NEXSocial.bar(postId, { onComment })  → the row under a card: the
+ *   NEXSocial.bar(postId, { onComment, only })  → the row under a card: the
  *        reactions (a click opens the six to choose from) and 💬, each with
  *        its number (none at 0); onComment: what a click on 💬 does. Without
  *        it there is no 💬 (a post in full: its comments are below).
- *        It follows every change by itself.
+ *        It follows every change by itself. only: "❤️" gives just that one,
+ *        at one click, without a choice (Retirement Stories).
  *
  *   const c = NEXSocial.comments(root)    → the comments in root (markup
  *        .bm-comments + .bm-comment-form, see best-practice.html)
@@ -32,11 +33,15 @@ window.NEXSocial = (() => {
     const n = all.reduce((sum, r) => sum + r[1], 0);
     const btn = box.querySelector(".so-react");
     // Up to three kinds, the most given first; a grey 👏 while there are none
-    const show = n ? all.slice(0, 3).map((r) => r[0]) : ["👏"];
+    const only = box.dataset.only;
+    const show = only ? [only] : n ? all.slice(0, 3).map((r) => r[0]) : ["👏"];
     btn.querySelector(".so-hand").replaceChildren(...show.map((r) => el("span", "", r)));
     btn.classList.toggle("none", !n);
     btn.classList.toggle("mine", !!mine);
-    btn.setAttribute("aria-label", "Beri reaksi" + (n ? ", " + n + " reaksi" : "") + (mine ? ", reaksi Anda: " + store.REACTIONS[mine] : ""));
+    if (only) {
+      btn.setAttribute("aria-pressed", String(!!mine));
+      btn.setAttribute("aria-label", store.REACTIONS[only] + (n ? ", " + n : ""));
+    } else btn.setAttribute("aria-label", "Beri reaksi" + (n ? ", " + n + " reaksi" : "") + (mine ? ", reaksi Anda: " + store.REACTIONS[mine] : ""));
     btn.querySelector(".so-n").textContent = n || "";
     box.querySelectorAll(".so-pick button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.r === mine)));
     const talk = box.querySelector(".so-talk");
@@ -86,11 +91,27 @@ window.NEXSocial = (() => {
     box.dataset.post = id;
     const btn = el("button", "so-btn so-react");
     btn.type = "button";
-    btn.setAttribute("aria-expanded", "false");
     const hand = el("span", "so-hand");
     hand.setAttribute("aria-hidden", "true");
     btn.append(hand, el("span", "so-n"));
-    btn.addEventListener("click", () => (opened === box ? shut() : unfold(box)));
+    const give = (r) => {
+      try {
+        store.react(id, r);
+      } catch (e) {
+        alert("Penyimpanan browser penuh. Reaksi tidak tersimpan.");
+        return false;
+      }
+      btn.classList.toggle("pop", !!store.myReaction(id));
+      return true;
+    };
+    if (o.only) {
+      box.dataset.only = o.only;
+      // (the one given before may be another, from when there was a choice)
+      btn.addEventListener("click", () => give(store.myReaction(id) || o.only));
+    } else {
+      btn.setAttribute("aria-expanded", "false");
+      btn.addEventListener("click", () => (opened === box ? shut() : unfold(box)));
+    }
     hand.addEventListener("animationend", () => btn.classList.remove("pop"));
 
     const pick = el("div", "so-pick");
@@ -103,16 +124,7 @@ window.NEXSocial = (() => {
       b.dataset.r = r;
       b.title = name;
       b.setAttribute("aria-label", name);
-      b.addEventListener("click", () => {
-        try {
-          store.react(id, r);
-        } catch (e) {
-          alert("Penyimpanan browser penuh. Reaksi tidak tersimpan.");
-          return;
-        }
-        shut(true);
-        btn.classList.toggle("pop", !!store.myReaction(id));
-      });
+      b.addEventListener("click", () => { if (give(r)) shut(true); });
       return b;
     }));
     // Esc closes the bubble (not the large view); ← → go through the six
@@ -128,7 +140,8 @@ window.NEXSocial = (() => {
       e.preventDefault();
       e.stopPropagation();
     });
-    box.append(btn, pick);
+    box.append(btn);
+    if (!o.only) box.append(pick);
 
     if (o.onComment) {
       const talk = el("button", "so-btn so-talk");

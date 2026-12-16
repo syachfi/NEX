@@ -128,7 +128,11 @@
   const COVERS = { "community-v1-2": "assets/community-basketball.jpg" };
   const ABOUT = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi sed ante non nisl tempus finibus. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.\n\nNemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit.";
   // What is saved with Setting wins; a place or date saved empty stays empty
-  const DUMMIES = Array.from({ length: 12 }, (_, i) => ({ name: i % 2 ? "Jane Doe" : "John Doe", photo: "", email: i ? "" : "john.doe@gmf-aeroasia.co.id" }));
+  // (12 made-up employees, see components/employees.js)
+  const DUMMIES = Array.from({ length: 12 }, (_, i) => {
+    const name = i % 2 ? "Jane Doe" : "John Doe";
+    return { id: String(900001 + i), name, unit: "THB", photo: "", email: name.toLowerCase().replace(" ", ".") + (i > 1 ? (i >> 1) + 1 : "") + "@gmf-aeroasia.co.id" };
+  });
   const or = (v, other) => (v === undefined ? other : v);
   // Roles of members, in the order they are listed. One leader at most.
   const ROLES = { leader: "Leader", vice: "Vice Leader", member: "Member" };
@@ -138,7 +142,7 @@
     cover: or(p.cover, COVERS[p.id] || ""),
     place: or(p.place, "GMF AeroAsia"),
     founded: or(p.founded, "2026-12-16"),
-    members: or(p.members, DUMMIES).map(withRole(p)), // { name, photo, email, role: a key of ROLES }
+    members: or(p.members, DUMMIES).map(withRole(p)), // { id (nopeg), name, unit, email, photo, role: a key of ROLES }
     about: ABOUT,
   });
 
@@ -155,5 +159,5 @@
     return c;
   };
 
-  window.NEXCommunities = { all, get, href, GROUPS, CATEGORIES, ROLES, category, logo, face, details, card };
+  window.NEXCommunities = { all, get, href, GROUPS, CATEGORIES, ROLES, DUMMIES, category, logo, face, details, card };
 })();

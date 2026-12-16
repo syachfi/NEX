@@ -4,6 +4,7 @@
      data-feature   "false": no large newest video at the top, only the grid
      data-by        a label over who posted it, e.g. "Diunggah oleh"
                     (Retirement Stories: typed on uploading, free text)
+     data-only      the only reaction ("❤️" on Retirement Stories), else six
      data-empty     the "Belum ada …" title when nothing is uploaded yet
    Every video uploaded, newest first. The newest one large at the top (only with
    no search and "Terbaru"), the others in a grid of 4, 12 at a time with
@@ -19,6 +20,7 @@
   const PAGE = KIND === "inspirational" ? "inspirational.html" : KIND + ".html";
   const FEATURE = cfg.feature !== "false";
   const BY = cfg.by || "";
+  const ONLY = cfg.only || "";
   let all = store.list(KIND);
   const manage = window.NEXPostDialog; // adding, editing, deleting (components/post-dialog.js)
 
@@ -89,7 +91,7 @@
   // "⋯" on it, reactions and 💬 under it (💬 opens the video, with its comments)
   const withBar = (a, p) => {
     const item = manage.wrap(a, p);
-    item.append(NEXSocial.bar(p.id, { onComment: () => open(p) }));
+    item.append(NEXSocial.bar(p.id, { only: ONLY, onComment: () => open(p) }));
     return item;
   };
   const card = (p, k) => {
@@ -166,7 +168,7 @@
   // ‹ › and ← → follow the list as it is shown (search and sort included)
   const viewer = V.create(document.querySelector(".iv-view"), { url: true });
   function open(p) {
-    if (p) viewer.open(p, { by: BY, list: (cur) => (list.includes(cur) ? list : all) });
+    if (p) viewer.open(p, { by: BY, only: ONLY, list: (cur) => (list.includes(cur) ? list : all) });
   }
 
   // ?id=… opens that video

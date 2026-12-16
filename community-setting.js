@@ -1,9 +1,10 @@
 /* Setting of one community (the button on community-view.html's welcome
    card). Three tabs: Tampilan (cover, logo, name, founded, place), Tentang
-   (category, short note, About) and Leader & Member. "Simpan" saves all of
+   (category, short note, About) and Member. "Simpan" saves all of
    it to the community (components/content-store.js, this browser) and
    redraws the page. Adding and removing communities: Manage Content.
-   Needs community-view.js first (window.NEXCommunityPage). */
+   Needs community-view.js (window.NEXCommunityPage) and
+   components/employees.js first. */
 (() => {
   const page = window.NEXCommunityPage;
   if (!page) return;
@@ -18,7 +19,7 @@
   const list = $(".cs-members");
 
   let cover, logo;      // data URL (or a file of the site), "" = none
-  let members = [];     // [{ name, photo, email, role }]
+  let members = [];     // [{ id (nopeg), name, unit, email, photo, role }]
   const boss = () => members.find((m) => m.role === "leader");
   let before = "";      // what was there on opening, to notice changes
   let busy = 0;         // pictures still being read
@@ -78,12 +79,24 @@
   f.title.addEventListener("input", drawPictures); // the initials follow the name
 
   // ---------- Members ----------
-  const drawEmail = () => {
-    const m = boss();
-    $(".cs-email").hidden = !m;
-    f.email.value = m ? m.email || "" : "";
-    $(".cs-email-of").textContent = (m && m.name.trim()) || "leader";
+  // Members are employees (components/employees.js): nopeg, name, unit and
+  // e-mail belong to the person and can't be typed here. Only the photo and
+  // the role in this community can be changed. The leader's row shows the
+  // e-mail that stands on the welcome card.
+  const span = (cls, text) => {
+    const e = document.createElement("span");
+    e.className = cls;
+    e.textContent = text;
+    return e;
   };
+  const about = (m) => [m.id && "Nopeg " + m.id, m.unit].filter(Boolean).join(" · ");
+  const mark = () => members.forEach((m, i) => {
+    const li = list.children[i];
+    const on = m.role === "leader";
+    li.classList.toggle("leader", on);
+    li.querySelector(".cs-role").value = m.role;
+    li.querySelector(".cs-mail").hidden = !on || !m.email;
+  });
   const drawMembers = () => {
     $(".cs-count").textContent = "(" + members.length + ")";
     $(".cs-none").hidden = members.length > 0;
@@ -92,47 +105,94 @@
       li.className = "cs-member";
       li.innerHTML =
         '<label class="cs-photo" title="Ganti foto"><input type="file" accept="image/*" /><span class="cv-avatar"></span></label>' +
-        '<input class="cs-name" type="text" maxlength="60" placeholder="Nama member" />' +
-        '<select class="cs-role"></select>' +
+        '<div class="cs-who"></div><select class="cs-role"></select>' +
         '<button class="cs-remove" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button>';
-      const who = m.name || "member " + (i + 1);
-      const [photo, name] = li.querySelectorAll("input");
+      const photo = li.querySelector("input");
       const role = li.querySelector(".cs-role");
       page.avatar(li.querySelector(".cv-avatar"), m.photo);
-      photo.setAttribute("aria-label", "Foto " + who);
+      photo.setAttribute("aria-label", "Foto " + m.name);
       photo.addEventListener("change", () => read(photo, 160, (src) => { m.photo = src; page.avatar(li.querySelector(".cv-avatar"), src); }));
-      name.value = m.name;
-      name.setAttribute("aria-label", "Nama member " + (i + 1));
-      name.addEventListener("input", () => { m.name = name.value; if (m.role === "leader") drawEmail(); });
+      li.querySelector(".cs-who").append(span("cs-who-name", m.name), span("cs-who-about", about(m)), span("cs-mail", m.email));
       role.append(...Object.entries(C.ROLES).map(([k, text]) => new Option(text, k)));
-      role.value = m.role;
-      role.setAttribute("aria-label", "Role " + who);
+      role.setAttribute("aria-label", "Role " + m.name);
       role.addEventListener("change", () => {
         // One leader: the one before becomes a member
-        const old = role.value === "leader" && boss();
-        if (old) {
-          old.role = "member";
-          list.children[members.indexOf(old)].querySelector(".cs-role").value = "member";
-        }
+        if (role.value === "leader" && boss()) boss().role = "member";
         m.role = role.value;
-        drawEmail();
+        mark();
       });
       const del = li.querySelector(".cs-remove");
-      del.setAttribute("aria-label", "Hapus " + who);
+      del.setAttribute("aria-label", "Hapus " + m.name);
       del.addEventListener("click", () => {
         members.splice(i, 1);
         drawMembers();
-        (list.querySelectorAll(".cs-remove")[Math.min(i, members.length - 1)] || $(".cs-add")).focus();
+        if (!find.hidden) look();
+        (list.querySelectorAll(".cs-remove")[Math.min(i, members.length - 1)] || addBtn).focus();
       });
       return li;
     }));
-    drawEmail();
+    mark();
   };
-  f.email.addEventListener("input", () => { if (boss()) boss().email = f.email.value; });
-  $(".cs-add").addEventListener("click", () => {
-    members.push({ name: "", photo: "", email: "", role: members.length ? "member" : "leader" });
+
+  // ---------- Add Member: find an employee by nopeg or name ----------
+  const addBtn = $(".cs-add");
+  const find = $(".cs-find");
+  const query = $(".cs-find-input");
+  const found = $(".cs-found");
+  const note = $(".cs-find-note");
+  let turn = 0; // only the latest search counts
+  const toggleFind = (on) => {
+    find.hidden = !on;
+    addBtn.setAttribute("aria-expanded", String(on));
+    query.value = "";
+    look();
+  };
+  const add = (p) => {
+    // New ones on top, where they are seen
+    members.unshift({ id: p.id, name: p.name, unit: p.unit, email: p.email, photo: "", role: members.length ? "member" : "leader" });
     drawMembers();
-    list.lastElementChild.querySelector(".cs-name").focus();
+    query.value = "";
+    look(p.name + " ditambahkan. Cari lagi untuk menambah yang lain.");
+    query.focus();
+  };
+  async function look(text) {
+    const mine = ++turn;
+    const q = query.value.trim();
+    const people = q ? await window.NEXEmployees.search(q, 6).catch(() => null) : [];
+    if (mine !== turn) return;
+    found.replaceChildren(...(people || []).map((p) => {
+      const li = document.createElement("li");
+      const b = document.createElement("button");
+      const has = members.some((m) => m.id === p.id);
+      b.type = "button";
+      b.disabled = has;
+      b.append(span("cs-who-name", p.name), span("cs-who-about", about(p)), span("cs-found-do", has ? "Sudah member" : "Tambah"));
+      b.addEventListener("click", () => add(p));
+      li.append(b);
+      return li;
+    }));
+    note.textContent = text || (!q ? "Ketik nopeg atau nama, lalu pilih orangnya. Sementara memakai data contoh."
+      : !people ? "Data pegawai tidak bisa dibuka. Coba lagi."
+        : people.length ? "" : "Pegawai tidak ditemukan. Coba nopeg atau nama lain.");
+  }
+  addBtn.addEventListener("click", () => {
+    toggleFind(find.hidden);
+    if (!find.hidden) query.focus();
+  });
+  query.addEventListener("input", () => look());
+  find.addEventListener("keydown", (e) => {
+    const free = [...found.querySelectorAll("button:not(:disabled)")];
+    const at = free.indexOf(document.activeElement);
+    if (e.key === "Escape") { // closes the search, not the whole panel
+      toggleFind(false);
+      addBtn.focus();
+    } else if (e.key === "ArrowDown") (free[at + 1] || free[at] || query).focus();
+    else if (e.key === "ArrowUp") (free[at - 1] || query).focus();
+    else if (e.key === "Enter" && e.target === query) { // adds the only match; never saves the form
+      if (free.length === 1) free[0].click();
+    } else return;
+    e.preventDefault();
+    e.stopPropagation();
   });
 
   // ---------- Open, close ----------
@@ -149,9 +209,10 @@
     f.group.value = C.category(p);
     f.description.value = p.description || "";
     f.about.value = p.about || "";
-    members = d.members.map((m) => ({ name: m.name, photo: m.photo || "", email: m.email || "", role: m.role }));
+    members = d.members.map((m) => ({ id: m.id || "", name: m.name, unit: m.unit || "", email: m.email || "", photo: m.photo || "", role: m.role }));
     drawPictures();
     drawMembers();
+    toggleFind(false);
     say("");
     show("look");
     before = state();
@@ -181,15 +242,12 @@
     const text = (k) => f[k].value.trim();
     const wrong = (tab, field, why) => { show(tab); field.focus(); say(why, true); };
     if (!text("title")) return wrong("look", f.title, "Isi nama komunitasnya.");
-    const blank = members.findIndex((m) => !m.name.trim());
-    if (blank >= 0) return wrong("people", list.children[blank].querySelector(".cs-name"), "Isi nama member, atau hapus barisnya.");
-    if (boss() && !f.email.checkValidity()) return wrong("people", f.email, "Email leader belum benar.");
     saveBtn.disabled = true;
     try {
       store.update("community", page.id, {
         title: text("title"), image: logo, cover, founded: f.founded.value, place: text("place"),
         group: f.group.value, description: text("description"), about: text("about"),
-        members: members.map((m) => ({ name: m.name.trim(), photo: m.photo, email: (m.email || "").trim(), role: m.role })),
+        members,
       });
       page.render();
       dialog.close();

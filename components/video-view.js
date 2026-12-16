@@ -4,7 +4,8 @@
    right who posted it and when, the title and length, the description and
    the comments. ‹ › and ← → go to the newer / older video.
      const v = NEXVideoView.create(dialog, { url: true })  // url: keep ?id=…
-     v.open(post, { list: (cur) => posts, by: "Diunggah oleh" })
+     v.open(post, { list: (cur) => posts, by: "Diunggah oleh", only: "❤️" })
+     (only: the one reaction there is, see components/social.js)
    Used by the See All pages (inspirational.js) and by the video carousels
    on NEX Learning (learning.js), so a click on a video opens it right
    there. The helpers (who, initials, colour, …) are shared too.
@@ -52,6 +53,7 @@
     let cur = null;
     let url = null; // the playing video's object URL
     let loading = 0;
+    let ONLY = "";         // the only reaction, or "" for a choice
     let BY = "";           // label before the name, e.g. "Diunggah oleh"
     let lister = () => []; // the posts ‹ › go through
     const order = () => { const o = lister(cur) || []; return o.includes(cur) ? o : [cur]; };
@@ -129,7 +131,7 @@
       prev.disabled = k <= 0;
       next.disabled = k < 0 || k >= o.length - 1;
       talk.show(p.id);
-      reactSlot.replaceChildren(NEXSocial.bar(p.id));
+      reactSlot.replaceChildren(NEXSocial.bar(p.id, { only: ONLY }));
       setUrl(p.id);
       if (!view.open) view.showModal();
       talk.size();
@@ -163,6 +165,7 @@
     return {
       open(p, o = {}) {
         BY = o.by || "";
+        ONLY = o.only || "";
         lister = o.list || (() => [p]);
         show(p);
       },

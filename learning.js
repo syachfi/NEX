@@ -18,7 +18,7 @@
     "inspirational": { X: [0, 1.4265, 2.3], K: [1, 0.5906, 0.5906], kind: "inspirational", video: true },
     // Retirement Stories: the same as Inspirational; under the video
     // "Diunggah oleh" and the typed uploader (a name, unit or division)
-    "retirement": { X: [0, 1.4265, 2.3], K: [1, 0.5906, 0.5906], kind: "retirement", video: true, by: "Diunggah oleh " },
+    "retirement": { X: [0, 1.4265, 2.3], K: [1, 0.5906, 0.5906], kind: "retirement", video: true, by: "Diunggah oleh ", only: "❤️" },
     // GMF Community (NEX Community page): every community (slots), with
     // "1 / 26" instead of dots when there are many; name and note on the
     // card itself (components/communities.js). The outermost posts run off
@@ -104,7 +104,7 @@
   });
 
   document.querySelectorAll("[data-carousel]").forEach((root) => {
-    const { X, K, kind, video: videos, by: byLabel = "", slots = SLOTS } = LAYOUTS[root.dataset.carousel] || LAYOUTS["best-practice"];
+    const { X, K, kind, video: videos, by: byLabel = "", only, slots = SLOTS } = LAYOUTS[root.dataset.carousel] || LAYOUTS["best-practice"];
     const vis = X.length - 2; // positions in view on each side
 
     // The newest uploaded posts fill the SLOTS slots.
@@ -214,7 +214,7 @@
       clearTimeout(timer);
       root.classList.remove("ticking");
       openedHere = viewer;
-      viewer.open(s.post, { by: byLabel.trim(), list: () => slides.map((x) => x.post) });
+      viewer.open(s.post, { by: byLabel.trim(), only, list: () => slides.map((x) => x.post) });
     };
     // Closed: the carousel stops at the post last seen in the large view
     // (‹ › there may have gone to another one), then moves on as before.

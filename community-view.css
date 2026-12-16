@@ -109,7 +109,7 @@
 .cs-field > input,
 .cs-field > select,
 .cs-field > textarea,
-.cs-name {
+.cs-find-input {
   width: 100%;
   min-width: 0;
   min-height: 44px;
@@ -156,13 +156,27 @@
 .cs-photo:focus-within { outline: 2px solid var(--nex-blue); outline-offset: 2px; }
 .cs-text { border: 0; background: none; padding: 8px 2px; font: 600 13px/1 var(--font); color: #b3261e; cursor: pointer; }
 .cs-members { display: grid; gap: 8px; list-style: none; }
-.cs-member { display: flex; align-items: center; gap: 12px; }
+/* Each member in a box; the leader's is tinted and shows the e-mail */
+.cs-member { display: flex; align-items: center; gap: 12px; padding: 9px 8px 9px 12px; border: 1px solid var(--line); border-radius: 12px; }
+.cs-member.leader { border-color: #b9d77a; background: #f6faec; }
+.cs-who { flex: 1; min-width: 0; display: grid; gap: 1px; }
+.cs-who-name { font-size: 14px; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
+.cs-who-about { font-size: 12.5px; line-height: 1.4; color: #5b6b77; }
+.cs-who-about:empty { display: none; }
+.cs-mail { font-size: 12.5px; line-height: 1.4; overflow-wrap: anywhere; }
+.cs-people-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+/* Add Member */
+.cs-find { display: grid; gap: 8px; padding: 12px; border-radius: 12px; background: #f2f7fa; }
+.cs-found { display: grid; gap: 4px; list-style: none; }
+.cs-found:empty, .cs-find-note:empty { display: none; }
+.cs-found button { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 12px; width: 100%; padding: 8px 12px; border: 0; border-radius: 10px; background: #fff; font-family: var(--font); text-align: left; color: var(--nex-blue); cursor: pointer; }
+.cs-found-do { grid-area: 1 / 2 / 3 / 3; font-size: 13px; font-weight: 600; }
+.cs-found button:disabled { opacity: .55; cursor: default; }
 .cs-photo { position: relative; flex: none; border-radius: 50%; }
 .cs-photo .cv-avatar { width: 42px; height: 42px; }
 .cs-role { flex: none; width: 132px; min-height: 44px; padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: #fff; font: 400 14px/1.5 var(--font); color: #1d1d1d; cursor: pointer; }
 .cs-remove { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border: 0; border-radius: 50%; background: none; color: #b3261e; cursor: pointer; }
 .cs-remove svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
-.cs-add { margin-top: 6px; }
 .cs-foot { flex: none; display: flex; align-items: center; gap: 10px; padding: 14px 28px; border-top: 1px solid var(--line); }
 .cs-msg { flex: 1; min-width: 0; font-size: 13px; line-height: 1.4; }
 .cs-msg.bad { color: #b3261e; }
@@ -171,6 +185,7 @@
 .cs-form button:focus-visible { outline: 2px solid var(--nex-blue); outline-offset: 2px; }
 @media (hover: hover) {
   .cs-pick:hover, .cs-add:hover, .cs-cancel:hover { border-color: var(--nex-blue); background: #f2f7fa; }
+  .cs-found button:not(:disabled):hover { background: #e4eff5; }
   .cs-remove:hover { background: #fbeceb; }
   .cs-save:hover { filter: brightness(1.06); }
 }
@@ -332,11 +347,11 @@
   .cs-msg:not(:empty) { flex-basis: 100%; }
   .cs-cover { height: 110px; }
   /* The role under the name */
-  .cs-member { display: grid; grid-template-columns: 42px minmax(0, 1fr) 34px; gap: 6px 10px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+  .cs-member { display: grid; grid-template-columns: 42px minmax(0, 1fr) 34px; gap: 8px 10px; padding: 10px 6px 10px 10px; }
   .cs-member .cs-role { grid-area: 2 / 2; }
   .cs-member .cs-remove { grid-area: 1 / 3; }
   /* 16px: iPhones zoom in on smaller text boxes */
-  .cs-field > input, .cs-field > select, .cs-field > textarea, .cs-name, .cs-role { font-size: 16px; }
+  .cs-field > input, .cs-field > select, .cs-field > textarea, .cs-find-input, .cs-role { font-size: 16px; }
   .cs-role { width: 100%; padding: 10px; }
 }
 @media (max-width: 400px) { .cs-two { grid-template-columns: minmax(0, 1fr); } }
