@@ -59,6 +59,15 @@
   }));
   $(".av-article").hidden = false;
 
+  // Applause and comments
+  $(".av-clap").append(NEXSocial.clap(a.id));
+  NEXSocial.comments($(".av-talk")).show(a.id);
+  // From 💬 on a card: straight to the comments, once the picture has its height
+  if (location.hash === "#komentar") {
+    const img = cover.querySelector("img");
+    (img ? img.decode().catch(() => {}) : Promise.resolve()).then(() => $(".av-talk").scrollIntoView());
+  }
+
   // Next newer (left) and older (right) article
   const near = (sel, b) => {
     if (!b) return;

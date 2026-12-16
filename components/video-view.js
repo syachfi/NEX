@@ -7,7 +7,8 @@
      v.open(post, { list: (cur) => posts, by: "Diunggah oleh" })
    Used by the See All pages (inspirational.js) and by the video carousels
    on NEX Learning (learning.js), so a click on a video opens it right
-   there. The helpers (who, initials, colour, …) are shared too. */
+   there. The helpers (who, initials, colour, …) are shared too.
+   Needs components/content-store.js and social.js. */
 (() => {
   const store = window.NEXContent;
   const MONTHS = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
@@ -127,10 +128,11 @@
       const k = o.indexOf(p);
       prev.disabled = k <= 0;
       next.disabled = k < 0 || k >= o.length - 1;
-      showComments();
+      talk.show(p.id);
+      clapSlot.replaceChildren(NEXSocial.clap(p.id));
       setUrl(p.id);
       if (!view.open) view.showModal();
-      sizeBox();
+      talk.size();
       play(p);
     }
     const step = (n) => {
@@ -154,91 +156,9 @@
       if (e.key === "ArrowRight") step(1);
     });
 
-    // ---------- Comments (as on Best Practice) ----------
-    // Oldest first: initials, name and text, then how long ago; "Hapus" on
-    // your own. Enter sends, Shift+Enter makes a new line. Signed with the
-    // signed-in account (components/content-store.js).
-    const cList = view.querySelector(".bm-comment-list");
-    const cEmpty = view.querySelector(".bm-comment-empty");
-    const cCount = view.querySelector(".bm-comments-count");
-    const cForm = view.querySelector(".bm-comment-form");
-    const cText = cForm.querySelector(".bm-comment-input");
-    const cSend = cForm.querySelector(".bm-comment-send");
-    const ago = (t) => {
-      const s = Math.max(0, (Date.now() - t) / 1000);
-      if (s < 60) return "Baru saja";
-      if (s < 3600) return Math.floor(s / 60) + " menit lalu";
-      if (s < 86400) return Math.floor(s / 3600) + " jam lalu";
-      if (s < 7 * 86400) return Math.floor(s / 86400) + " hari lalu";
-      const d = new Date(t);
-      return shortDate(d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"));
-    };
-    const commentEl = (postId, c) => {
-      const li = el("li", "bm-comment");
-      const av = el("span", "bm-avatar", initials(c.name));
-      av.setAttribute("aria-hidden", "true");
-      av.style.background = colour(c.name);
-      const body = el("div", "bm-comment-body");
-      const text = el("p", "bm-comment-text");
-      text.append(el("strong", "bm-comment-name-txt", c.name), document.createTextNode(" " + c.text));
-      const m = el("p", "bm-comment-meta");
-      const when = el("time", "", ago(c.at));
-      when.dateTime = new Date(c.at).toISOString();
-      m.append(when);
-      if (c.name === store.userName()) {
-        const del = el("button", "bm-comment-del", "Hapus");
-        del.type = "button";
-        del.addEventListener("click", () => {
-          if (!confirm("Hapus komentar ini?")) return;
-          store.removeComment(postId, c.id);
-          showComments();
-        });
-        m.append(del);
-      }
-      body.append(text, m);
-      li.append(av, body);
-      return li;
-    };
-    function showComments(scrollToEnd) {
-      if (!cur) return;
-      const items = store.comments(cur.id);
-      cList.replaceChildren(...items.map((c) => commentEl(cur.id, c)));
-      cCount.textContent = items.length ? "(" + items.length + ")" : "";
-      cEmpty.hidden = items.length > 0;
-      cText.value = "";
-      sizeBox();
-      if (scrollToEnd) {
-        const sc = view.querySelector(".bm-comments-scroll");
-        sc.scrollTo({ top: sc.scrollHeight, behavior: "smooth" });
-      }
-    }
-    // The box grows with the text, up to 5 lines
-    function sizeBox() {
-      cText.style.height = "auto";
-      cText.style.height = cText.scrollHeight ? Math.min(cText.scrollHeight, 120) + "px" : "";
-      cSend.disabled = !cText.value.trim();
-    }
-    cText.addEventListener("input", sizeBox);
-    cText.addEventListener("keydown", (e) => {
-      e.stopPropagation(); // ← → move the cursor, not to another video
-      if (e.key === "Enter" && !e.shiftKey && !e.isComposing) {
-        e.preventDefault();
-        cForm.requestSubmit();
-      }
-    });
-    cForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const text = cText.value.trim();
-      if (!cur || !text) return;
-      try {
-        store.addComment(cur.id, store.userName(), text);
-      } catch (err) {
-        alert("Penyimpanan browser penuh. Komentar tidak tersimpan.");
-        return;
-      }
-      showComments(true);
-      cText.focus();
-    });
+    // ---------- Applause and comments (components/social.js) ----------
+    const talk = NEXSocial.comments(view);
+    const clapSlot = view.querySelector(".bm-view-text").appendChild(el("div"));
 
     return {
       open(p, o = {}) {

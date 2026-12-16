@@ -16,6 +16,14 @@
  *   NEXContent.comments(postId)                 → [{ id, name, text, at }]
  *   NEXContent.addComment(postId, name, text)   → the new comment
  *   NEXContent.removeComment(postId, commentId)
+ *
+ * Applause (👏) on a post, one per person (localStorage "nex-claps-v1"):
+ *   NEXContent.claps(postId)                    → how many
+ *   NEXContent.clapped(postId)                  → did the signed-in account give one
+ *   NEXContent.toggleClap(postId)               → give it, or take it back
+ * After a change of comments or applause the window gets "nex-social"
+ * (detail: the post's id).
+ *
  *   NEXContent.account                          → who is signed in: { name, unit }
  *   NEXContent.userName()                       → the name comments are signed with
  *   NEXContent.readImage(file)                   → Promise<data URL>
@@ -80,6 +88,8 @@
     deleteVideo((post && post.videoKey) || id).catch(() => {});
     const c = loadComments();
     if (c[id]) { delete c[id]; saveComments(c); }
+    const l = loadClaps();
+    if (l[id]) { delete l[id]; saveClaps(l); }
   };
 
   // A starting list (e.g. the GMF communities), put in once per browser:
@@ -110,6 +120,7 @@
     const item = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name, text, at: Date.now() };
     (c[postId] = c[postId] || []).push(item);
     saveComments(c);
+    changed(postId);
     return item;
   };
   const removeComment = (postId, commentId) => {
@@ -117,11 +128,31 @@
     c[postId] = (c[postId] || []).filter((x) => x.id !== commentId);
     if (!c[postId].length) delete c[postId];
     saveComments(c);
+    changed(postId);
   };
+  const changed = (postId) => dispatchEvent(new CustomEvent("nex-social", { detail: postId }));
   // The signed-in account. There is no login page yet: for now every
   // upload and comment is made as this person.
   const account = Object.freeze({ name: "Muhammad Ja'far Ashshiddiqi", unit: "THB" });
   const userName = () => account.name;
+
+  // ---------- Applause: { postId: [names] } ----------
+  const LKEY = "nex-claps-v1";
+  const loadClaps = () => {
+    try { return JSON.parse(localStorage.getItem(LKEY)) || {}; } catch (e) { return {}; }
+  };
+  const saveClaps = (l) => localStorage.setItem(LKEY, JSON.stringify(l));
+  const claps = (postId) => (loadClaps()[postId] || []).length;
+  const clapped = (postId) => (loadClaps()[postId] || []).includes(userName());
+  // Throws if the browser's storage is full.
+  const toggleClap = (postId) => {
+    const l = loadClaps();
+    const names = l[postId] || [];
+    l[postId] = names.includes(userName()) ? names.filter((n) => n !== userName()) : [...names, userName()];
+    if (!l[postId].length) delete l[postId];
+    saveClaps(l);
+    changed(postId);
+  };
 
   // ---------- Video files (IndexedDB "nex-media", store "videos") ----------
   let dbp = null;
@@ -245,5 +276,5 @@
     return y && m && d ? `${d} ${MONTHS[m - 1]} ${y}` : "";
   };
 
-  window.NEXContent = { list, seed, add, update, remove, comments, addComment, removeComment, account, userName, readImage, formatDate, readVideo, putVideo, getVideo, deleteVideo, formatDuration };
+  window.NEXContent = { list, seed, add, update, remove, comments, addComment, removeComment, claps, clapped, toggleClap, account, userName, readImage, formatDate, readVideo, putVideo, getVideo, deleteVideo, formatDuration };
 })();

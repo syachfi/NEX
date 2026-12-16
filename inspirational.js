@@ -86,12 +86,18 @@
     m.append(n, sub);
     return m;
   };
+  // "⋯" on it, 👏 and 💬 under it (💬 opens the video, with its comments)
+  const withBar = (a, p) => {
+    const item = manage.wrap(a, p);
+    item.append(NEXSocial.bar(p.id, { onComment: () => open(p) }));
+    return item;
+  };
   const card = (p, k) => {
     const a = el("a", "iv-card");
     a.style.setProperty("--i", k);
     opener(a, p);
     a.append(cover(p), el("h2", "iv-card-title", p.title), meta(p, "iv-meta"));
-    return manage.wrap(a, p);
+    return withBar(a, p);
   };
   const feature = (p) => {
     const a = el("a", "iv-feature");
@@ -102,7 +108,7 @@
     const d = (p.description || "").replace(/\s+/g, " ").trim();
     if (d) text.appendChild(el("p", "iv-feature-desc", d));
     a.append(cover(p, "iv-thumb--large"), text);
-    return manage.wrap(a, p);
+    return withBar(a, p);
   };
 
   // ---------- The list ----------

@@ -120,6 +120,17 @@ html.scroll-page body {
 }
 .av-body p + p { margin-top: 1.1em; }
 
+/* Applause and comments, under the text (the comments' own look:
+   best-practice.css; here they are part of the page, so nothing scrolls on
+   its own or sticks to the screen) */
+.av-clap { margin-top: 28px; }
+.av-talk { margin-top: 28px; scroll-margin-top: calc(var(--hdr-h) + 16px); }
+.av-talk .bm-comments { display: block; }
+.av-talk .bm-comments-title { padding: 20px 0 2px; font-size: 16px; }
+.av-talk .bm-comments-scroll { padding: 0 0 18px; overflow: visible; }
+.av-talk .bm-comment-form { position: static; padding: 10px 14px; border: 1px solid var(--line); border-radius: 16px; }
+.av-talk .bm-comment-text, .av-talk .bm-comment-input { font-size: 14px; }
+
 /* Newer / older article, then "Lihat semua article" */
 .av-more {
   display: grid;
