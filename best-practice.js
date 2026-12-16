@@ -15,12 +15,9 @@
   const PV = window.NEXPostView;
   const { shortDate, longDate, colour, el, fillWho } = PV;
 
-  // No post yet: a note with a button to add the first one
+  // No post yet: a note ("Add Content" is at the top of the page)
   const none = el("div", "bm-empty");
-  const addFirst = el("button", "bm-more", "Add Content");
-  addFirst.type = "button";
-  addFirst.addEventListener("click", manage.add);
-  none.append(el("p", "bm-empty-title", "Belum ada best practice"), el("p", "bm-empty-text", "Klik tombol di bawah untuk menambahkan yang pertama."), addFirst);
+  none.append(el("p", "bm-empty-title", "Belum ada best practice"), el("p", "bm-empty-text", "Klik Add Content di atas untuk menambahkan yang pertama."));
   grid.after(none);
   const top = () => {
     document.querySelector(".bm-count").textContent = `${all.length} post`;

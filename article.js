@@ -37,7 +37,7 @@
   const emptyTitle = empty.querySelector(".ap-empty-title");
   const emptyText = empty.querySelector(".ap-empty-text");
   const emptyBtn = empty.querySelector(".ap-empty-clear");
-  const noMatch = [emptyTitle, emptyText, emptyBtn].map((e) => e.textContent); // a search without results
+  const noMatch = [emptyTitle, emptyText].map((e) => e.textContent); // a search without results
   const tools = document.querySelector(".ap-tools");
   const search = document.querySelector(".ap-search input");
   const sort = document.querySelector(".ap-sort select");
@@ -104,12 +104,12 @@
       ? `${list.length} dari ${all.length} ${NOUN}`
       : `${all.length} ${NOUN}`;
     empty.hidden = list.length > 0;
-    // No article at all: no search or sort, and a button to add the first one
+    // No article at all: no search or sort, only a note
     const none = !all.length;
     tools.hidden = none;
     emptyTitle.textContent = none ? cfg.empty || "Belum ada article" : noMatch[0];
-    emptyText.textContent = none ? "Klik tombol di bawah untuk menambahkan yang pertama." : noMatch[1];
-    emptyBtn.textContent = none ? "Add Content" : noMatch[2];
+    emptyText.textContent = none ? "Klik Add Content di atas untuk menambahkan yang pertama." : noMatch[1];
+    emptyBtn.hidden = none; // "Add Content" is at the top of the page
 
     pages.replaceChildren();
     if (last > 1) {
@@ -132,7 +132,6 @@
   search.addEventListener("input", () => show(1));
   sort.addEventListener("change", () => show(1));
   emptyBtn.addEventListener("click", () => {
-    if (!all.length) return manage.add();
     search.value = "";
     show(1);
     search.focus();

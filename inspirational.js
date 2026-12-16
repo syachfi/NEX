@@ -30,7 +30,7 @@
   const emptyTitle = empty.querySelector(".ap-empty-title");
   const emptyText = empty.querySelector(".ap-empty-text");
   const emptyBtn = empty.querySelector(".ap-empty-clear");
-  const noMatch = [emptyTitle, emptyText, emptyBtn].map((e) => e.textContent); // a search without results
+  const noMatch = [emptyTitle, emptyText].map((e) => e.textContent); // a search without results
   const tools = document.querySelector(".ap-tools");
   const search = document.querySelector(".ap-search input");
   const sort = document.querySelector(".ap-sort select");
@@ -121,12 +121,12 @@
     showMore();
     count.textContent = q ? `${list.length} dari ${all.length} video` : `${all.length} video`;
     empty.hidden = list.length > 0;
-    // No video at all: no search or sort, and a button to add the first one
+    // No video at all: no search or sort, only a note
     const none = !all.length;
     tools.hidden = none;
     emptyTitle.textContent = none ? cfg.empty || "Belum ada inspirational story" : noMatch[0];
-    emptyText.textContent = none ? "Klik tombol di bawah untuk menambahkan yang pertama." : noMatch[1];
-    emptyBtn.textContent = none ? "Add Content" : noMatch[2];
+    emptyText.textContent = none ? "Klik Add Content di atas untuk menambahkan yang pertama." : noMatch[1];
+    emptyBtn.hidden = none; // "Add Content" is at the top of the page
   }
   function showMore() {
     const rest = featured ? list.slice(1) : list;
@@ -139,7 +139,6 @@
   search.addEventListener("input", show);
   sort.addEventListener("change", show);
   emptyBtn.addEventListener("click", () => {
-    if (!all.length) return manage.add();
     search.value = "";
     show();
     search.focus();

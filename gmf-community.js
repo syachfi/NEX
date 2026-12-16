@@ -15,7 +15,7 @@
   const emptyTitle = empty.querySelector(".ap-empty-title");
   const emptyText = empty.querySelector(".ap-empty-text");
   const emptyBtn = empty.querySelector(".ap-empty-clear");
-  const noMatch = [emptyTitle, emptyText, emptyBtn].map((e) => e.textContent); // a search without results
+  const noMatch = [emptyTitle, emptyText].map((e) => e.textContent); // a search without results
   const search = document.querySelector(".ap-search input");
 
   const show = () => {
@@ -42,16 +42,15 @@
     }));
     count.textContent = q ? list.length + " dari " + all.length + " komunitas" : all.length + " komunitas";
     empty.hidden = list.length > 0;
-    // None at all: no search, and a button to add the first one
+    // None at all: no search, only a note
     const none = !all.length;
     document.querySelector(".ap-tools").hidden = none;
     emptyTitle.textContent = none ? "Belum ada komunitas" : noMatch[0];
-    emptyText.textContent = none ? "Klik tombol di bawah untuk menambahkan yang pertama." : noMatch[1];
-    emptyBtn.textContent = none ? "Add Content" : noMatch[2];
+    emptyText.textContent = none ? "Klik Add Content di atas untuk menambahkan yang pertama." : noMatch[1];
+    emptyBtn.hidden = none; // "Add Content" is at the top of the page
   };
   search.addEventListener("input", show);
   emptyBtn.addEventListener("click", () => {
-    if (!all.length) return manage.add();
     search.value = "";
     show();
     search.focus();
