@@ -58,34 +58,19 @@
     // Schedule: meetups from Monday to Sunday, events by date (past ones are
     // left out)
     const hours = (x) => [x.from, x.to].filter(Boolean).map((t) => t.replace(":", ".")).join("–");
-    const fill = (sel, list, draw, none) => $(sel).replaceChildren(...(list.length ? list.map(draw) : [el("li", "cv-slot-none", none)]));
-    // A meetup: a card with its day in large
-    const CLOCK = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M12 7.2V12l3.2 2" /></svg>';
-    const PIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.5s7-6.3 7-11.6a7 7 0 1 0-14 0c0 5.3 7 11.6 7 11.6z" /><circle cx="12" cy="9.8" r="2.6" /></svg>';
-    const meetup = (x) => {
-      const li = el("li", "cv-meet");
-      li.append(el("p", "cv-meet-day", C.DAYS[x.day]), el("p", "cv-meet-often", C.EVERY[x.every]), el("p", "cv-meet-title", x.title));
-      [[CLOCK, hours(x)], [PIN, x.place]].forEach(([icon, text]) => {
-        if (!text) return;
-        const p = el("p", "cv-meet-fact");
-        p.innerHTML = icon;
-        p.append(el("span", "", text));
-        li.append(p);
-      });
-      return li;
-    };
-    const event = (x) => {
+    const often = (x) => (x.every === "week" ? "Setiap " + C.DAYS[x.day] : C.DAYS[x.day] + ", " + C.EVERY[x.every].toLowerCase());
+    const fill = (sel, list, when, none) => $(sel).replaceChildren(...(list.length ? list.map((x) => {
       const li = el("li", "cv-slot");
-      li.append(el("p", "cv-slot-when", [window.NEXContent.formatDate(x.date), hours(x)].filter(Boolean).join(" · ")), el("p", "cv-slot-title", x.title), el("p", "cv-slot-place", x.place));
+      li.append(el("p", "cv-slot-when", [when(x), hours(x)].filter(Boolean).join(" · ")), el("p", "cv-slot-title", x.title), el("p", "cv-slot-place", x.place));
       if (x.note) li.append(el("p", "cv-slot-note", x.note));
       return li;
-    };
+    }) : [el("li", "cv-slot-none", none)]));
     const by = (key) => (a, b) => (key(a) < key(b) ? -1 : key(a) > key(b) ? 1 : 0);
     const regular = [...d.schedule.regular].sort(by((x) => ((x.day + 6) % 7) + x.from));
     const events = d.schedule.events.filter((x) => x.date >= C.inDays(0)).sort(by((x) => x.date + x.from));
     $("#schedule").hidden = !regular.length && !events.length;
-    fill(".cv-regular", regular, meetup, "Belum ada kegiatan rutin.");
-    fill(".cv-events", events, event, "Belum ada acara yang akan datang.");
+    fill(".cv-regular", regular, often, "Belum ada kegiatan rutin.");
+    fill(".cv-events", events, (x) => window.NEXContent.formatDate(x.date), "Belum ada acara yang akan datang.");
     // Members: the leader first, then vice leaders, then the others
     const order = Object.keys(C.ROLES).flatMap((r) => d.members.filter((m) => m.role === r));
     $("#members").hidden = !order.length;

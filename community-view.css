@@ -280,8 +280,8 @@
 .cv-section .article-grid { margin-top: 24px; }
 .cv-section .see-all { height: 38px; margin-top: 28px; padding: 0 18px 0 22px; gap: 8px; border-radius: 19px; font-size: 14px; line-height: 20px; }
 .cv-section .see-all img { width: 15px; height: 15px; }
-/* ---------- Schedule: two panels in the welcome card's colours. Meetups: a card
-   each, the day in large. Events, below: a row each, when (small), the name, the place at the right, and an
+/* ---------- Schedule: two panels in the welcome card's colours, meetups above
+   events. A row: when (small), the name, the place at the right, and an
    event's note under it ---------- */
 .cv-schedule {
   display: grid;
@@ -294,11 +294,13 @@
   padding: 28px 40px 18px;
   border-radius: 24px;
   color: #fff;
-  /* Soft spots of the NEX logo's colours over dark blue, placed differently
-     on each panel; dark enough everywhere for the white text */
+  /* The NEX logo's colours: a smooth sweep from bright blue to green on the
+     meetups, soft spots over dark blue on the events; dark enough
+     everywhere for the white text */
   background:
-    radial-gradient(55% 130% at 100% 0%, rgba(132, 189, 0, .85), transparent 75%),
-    linear-gradient(100deg, #004a78, #006fa6 45%, #0b9a98);
+    radial-gradient(60% 150% at 0% 0%, rgba(0, 108, 190, .95), transparent 80%),
+    radial-gradient(50% 130% at 100% 100%, rgba(58, 150, 40, .75), transparent 80%),
+    linear-gradient(100deg, #005a94, #00688c 50%, #00766f);
 }
 .cv-schedule > div + div {
   background:
@@ -319,25 +321,6 @@
 .cv-slot-when { grid-column: 1 / -1; font-size: 13px; line-height: 1.5; color: #d5e8f2; }
 .cv-slot-title { font-size: 15px; font-weight: 600; line-height: 1.45; overflow-wrap: anywhere; }
 .cv-slot-place { max-width: 180px; font-size: 14px; line-height: 1.55; text-align: right; overflow-wrap: anywhere; }
-.cv-regular { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 16px; margin: 16px 0 14px; }
-.cv-meet {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  align-content: start;
-  gap: 6px 12px;
-  padding: 20px 22px;
-  border: 1px solid rgba(255, 255, 255, .22);
-  border-radius: 18px;
-  background: rgba(0, 38, 66, .5);
-}
-.cv-meet > * { grid-column: 1 / -1; }
-.cv-meet .cv-meet-day { grid-column: 1; font-size: 26px; font-weight: 700; line-height: 1.25; }
-.cv-meet .cv-meet-often { grid-column: 2; padding: 5px 11px; border-radius: 13px; background: #84bd00; font-size: 12px; font-weight: 700; line-height: 1.35; color: #002f52; }
-.cv-meet-title { margin: 8px 0 4px; font-size: 16px; font-weight: 600; line-height: 1.45; overflow-wrap: anywhere; }
-.cv-meet-fact { display: flex; gap: 9px; font-size: 14px; line-height: 20px; color: #e2f0f7; }
-.cv-meet-fact span { min-width: 0; overflow-wrap: anywhere; }
-.cv-meet-fact svg { flex: none; width: 17px; height: 17px; margin-top: 1px; fill: none; stroke: #b5dc5a; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 .cv-slot-none { padding: 14px 0; border-top: 1px solid rgba(255, 255, 255, .28); font-size: 14px; line-height: 1.5; color: #d5e8f2; }
 .cv-slot-note { grid-column: 1 / -1; max-width: 760px; font-size: 14px; line-height: 1.6; color: #d5e8f2; white-space: pre-line; overflow-wrap: anywhere; }
 
@@ -408,11 +391,6 @@
   .cv-slot-note { font-size: 13.5px; }
   .cv-schedule h3 { font-size: 16px; }
   .cv-slot-title { font-size: 14.5px; }
-  .cv-regular { gap: 10px; margin: 12px 0; }
-  .cv-meet { gap: 4px 10px; padding: 14px 16px; border-radius: 14px; }
-  .cv-meet .cv-meet-day { font-size: 20px; }
-  .cv-meet-title { margin: 4px 0 2px; font-size: 15px; }
-  .cv-meet-fact { font-size: 13.5px; }
   .cv-slot-place { max-width: 120px; font-size: 13px; line-height: 1.6; }
   #members { padding-bottom: 64px; }
 }
