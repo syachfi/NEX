@@ -113,7 +113,7 @@
     emptyText.textContent = !none ? noMatch[1]
       : manage ? "Klik tombol di bawah untuk menambahkan yang pertama."
         : (cfg.label || "Article") + " yang di-upload di Manage Content akan tampil di sini.";
-    emptyBtn.textContent = !none ? noMatch[2] : manage ? "Tambah " + (cfg.label || "Article") : "Upload di Manage Content";
+    emptyBtn.textContent = !none ? noMatch[2] : manage ? "Add Content" : "Upload di Manage Content";
 
     pages.replaceChildren();
     if (last > 1) {

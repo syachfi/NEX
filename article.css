@@ -45,7 +45,7 @@ html.scroll-page body {
 }
 .ap-count { margin-top: 4px; font-size: 16px; opacity: .7; }
 
-/* "Tambah Article": in line with the title, at the avatar */
+/* "Add Content": in line with the title, at the avatar */
 .ap-head:has(.ap-add) { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 20px; }
 .ap-head:has(.ap-add) > :is(.ap-crumbs, .ap-count) { grid-column: 1 / -1; }
 .ap-add {
