@@ -1,6 +1,6 @@
 /* ==========================================================================
    GMF Community (community.html): a carousel like NEX Learning's
-   (learning.css, learning.js). Each card is white, a little taller than 4:5: the community's
+   (learning.css, learning.js). Each card is white, about 3:4: the community's
    logo fills the width at the top and fades into white, where the name
    (2 lines at most) and the note (3 lines) sit. No logo yet: large
    initials in one of the NEX logo's colours. The side cards show the name
@@ -10,7 +10,7 @@
   --bp-inset: 0px;
   /* padding 32 + title 81 + gap 36 + count 12 + 20px + gap 40 + See All 49 + padding 32 */
   --bp-chrome: calc(282 * var(--s) + 20px);
-  --bp-tall: 1.94; /* 1.53 wide: the square logo takes the top 79% */
+  --bp-tall: 2.1; /* 1.53 wide: the square logo takes the top 73%, then a gap, then the name */
   --bp-row: 5; /* less than the five cards: the outer two run off the ends */
   --bp-r: 0.09;
   --bp-phone: 1.95;
@@ -27,6 +27,10 @@
   height: auto;
   aspect-ratio: 1;
   object-fit: cover;
+  /* Its last quarter fades out, to nothing right where it ends */
+  --fade: linear-gradient(to bottom, #000 76%, rgba(0,0,0,.88) 80%, rgba(0,0,0,.55) 87%, rgba(0,0,0,.2) 94%, transparent);
+  -webkit-mask-image: var(--fade);
+  mask-image: var(--fade);
 }
 .cm-mono {
   display: grid;
@@ -40,21 +44,14 @@
 .cm-mono--green { color: #5b8a00; }
 .cm-mono--teal  { color: #1f8679; }
 
-/* Name and note over the logo's lower part. The fade is solid white where
-   the logo ends (79% down the card), so its edge never shows. */
+/* Name and note at the bottom, a little below the logo's end */
 .cm-body {
   position: absolute;
   inset: auto 0 0;
-  min-height: 56%;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding: calc(0.36 * var(--bp-u)) calc(0.1 * var(--bp-u)) calc(0.09 * var(--bp-u));
-  background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,.1) 11%, rgba(255,255,255,.4) 24%, rgba(255,255,255,.77) 37%, rgba(255,255,255,.95) 48%, #fff 59%);
+  padding: 0 calc(0.1 * var(--bp-u)) calc(0.09 * var(--bp-u));
   text-align: center;
 }
 .cm-name {
-  flex: none;
   font-size: max(calc(0.094 * var(--bp-u)), 16px);
   font-weight: 600;
   line-height: 1.25;
@@ -195,4 +192,8 @@
   .cl-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 24px; }
   .cl-card { gap: 14px; padding: 12px 14px 12px 12px; }
   .cl-frame { width: 64px; height: 64px; }
+}
+/* Phones: the note often takes 3 lines, so the card is a little taller */
+@media (max-width: 640px) {
+  .cm-carousel { --bp-tall: 2.24; }
 }
