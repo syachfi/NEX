@@ -52,5 +52,11 @@
     li.append(av, t);
     return li;
   }));
+  // Setting: opens its (still empty) panel; ✕, Esc or a click beside it closes
+  const dialog = $(".cv-dialog");
+  $(".cv-setting").addEventListener("click", () => dialog.showModal());
+  $(".cv-dialog-close").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
+
   document.querySelectorAll(".cv-hero, .cv-about, .cv-section").forEach((x) => { x.hidden = false; });
 })();
