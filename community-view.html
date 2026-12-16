@@ -95,18 +95,101 @@
     </section>
   </main>
 
-  <!-- Setting of the welcome card: prepared only, its fields come later
-       (into .cv-dialog-body) -->
+  <p class="cv-toast" role="status"></p>
+
+  <!-- Setting: everything of this community that can be changed, in three
+       tabs (community-setting.js) -->
   <dialog class="cv-dialog" aria-labelledby="cv-dialog-title">
-    <div class="cv-dialog-head">
-      <h2 id="cv-dialog-title">Setting</h2>
-      <button class="cv-dialog-close" type="button" aria-label="Tutup">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
-      </button>
-    </div>
-    <div class="cv-dialog-body">
-      <p>Pengaturan untuk komunitas ini akan ada di sini.</p>
-    </div>
+    <form class="cs-form" novalidate>
+      <div class="cv-dialog-head">
+        <h2 id="cv-dialog-title">Setting</h2>
+        <button class="cv-dialog-close" type="button" aria-label="Tutup">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+        </button>
+      </div>
+      <div class="cs-tabs" role="tablist" aria-label="Bagian">
+        <button class="cs-tab" type="button" role="tab" data-tab="look" id="cs-tab-look" aria-controls="cs-look">Tampilan</button>
+        <button class="cs-tab" type="button" role="tab" data-tab="about" id="cs-tab-about" aria-controls="cs-about">Tentang</button>
+        <button class="cs-tab" type="button" role="tab" data-tab="people" id="cs-tab-people" aria-controls="cs-people">Leader &amp; Member</button>
+      </div>
+
+      <div class="cs-body">
+        <div class="cs-panel" id="cs-look" role="tabpanel" aria-labelledby="cs-tab-look">
+          <div class="cs-field">
+            <span class="cs-label">Foto latar</span>
+            <div class="cs-cover"></div>
+            <div class="cs-buttons">
+              <label class="cs-pick"><input type="file" name="coverFile" accept="image/*" />Ganti foto</label>
+              <button class="cs-text cs-cover-remove" type="button">Hapus foto</button>
+            </div>
+            <span class="cs-hint">Foto melebar paling pas. Tanpa foto, latarnya gradasi warna NEX.</span>
+          </div>
+          <div class="cs-field">
+            <span class="cs-label">Logo</span>
+            <div class="cs-row">
+              <div class="cs-logo"></div>
+              <div class="cs-buttons">
+                <label class="cs-pick"><input type="file" name="logoFile" accept="image/*" />Ganti logo</label>
+                <button class="cs-text cs-logo-remove" type="button">Hapus logo</button>
+              </div>
+            </div>
+          </div>
+          <label class="cs-field">
+            <span class="cs-label">Nama komunitas</span>
+            <input type="text" name="title" maxlength="80" />
+          </label>
+          <div class="cs-two">
+            <label class="cs-field">
+              <span class="cs-label">Tanggal berdiri</span>
+              <input type="date" name="founded" />
+            </label>
+            <label class="cs-field">
+              <span class="cs-label">Tempat</span>
+              <input type="text" name="place" maxlength="80" />
+            </label>
+          </div>
+        </div>
+
+        <div class="cs-panel" id="cs-about" role="tabpanel" aria-labelledby="cs-tab-about" hidden>
+          <label class="cs-field">
+            <span class="cs-label">Kategori</span>
+            <select name="group">
+              <option value="sport">Sport</option>
+              <option value="hobby">Hobby</option>
+              <option value="art">Art</option>
+            </select>
+          </label>
+          <label class="cs-field">
+            <span class="cs-label">Keterangan singkat</span>
+            <textarea name="description" rows="3" maxlength="200" placeholder="Tampil di kartu NEX Community dan See All (2–3 baris)"></textarea>
+          </label>
+          <label class="cs-field">
+            <span class="cs-label">About</span>
+            <textarea name="about" rows="9" placeholder="Deskripsi lengkap komunitas, tampil di halaman ini. Untuk paragraf baru, beri satu baris kosong."></textarea>
+          </label>
+        </div>
+
+        <div class="cs-panel" id="cs-people" role="tabpanel" aria-labelledby="cs-tab-people" hidden>
+          <label class="cs-field cs-email">
+            <span class="cs-label">Email <span class="cs-email-of"></span> (leader)</span>
+            <input type="email" name="email" maxlength="80" placeholder="nama@gmf-aeroasia.co.id" />
+          </label>
+          <div class="cs-field">
+            <span class="cs-label">Member <span class="cs-count"></span></span>
+            <span class="cs-hint">Klik foto untuk menggantinya. Pilih satu orang sebagai leader.</span>
+            <ul class="cs-members"></ul>
+            <p class="cs-none">Belum ada member.</p>
+            <button class="cs-add" type="button">+ Tambah member</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="cs-foot">
+        <p class="cs-msg" aria-live="polite"></p>
+        <button class="cs-cancel" type="button">Batal</button>
+        <button class="cs-save" type="submit">Simpan</button>
+      </div>
+    </form>
   </dialog>
 
   <script src="components/header.js"></script>
@@ -114,6 +197,7 @@
   <script src="components/articles.js"></script>
   <script src="components/communities.js"></script>
   <script src="community-view.js"></script>
+  <script src="community-setting.js"></script>
   <script src="learning.js"></script>
 </body>
 </html>

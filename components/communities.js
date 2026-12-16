@@ -4,8 +4,9 @@
  *
  * The 26 communities of the "GMF Community" slides (17 Sport, 9 Art &
  * Hobby) are put in once per browser as posts of kind
- * "community" (NEXContent.seed). After that they are edited, removed or
- * added on Manage Content ▸ GMF Community. A community has: title (its
+ * "community" (NEXContent.seed). After that they are removed or
+ * added on Manage Content ▸ GMF Community, and edited with Setting on their
+ * own page (community-setting.js). A community has: title (its
  * name), image (its logo; empty until one is uploaded), description (a
  * short note for the cards, may be empty), about (the long text on its own
  * page, may be empty) and group (its category, a key
@@ -121,17 +122,20 @@
   const get = (id) => all().find((p) => p.id === id);
   const href = (id) => "community-view.html?id=" + encodeURIComponent(id);
 
-  // PLACEHOLDERS for what a community does not have yet: leader, members,
-  // place, founding date, long texts. The same for every community. Only
+  // PLACEHOLDERS for what was not set yet: leader, members, place,
+  // founding date, About. The same for every community. Only
   // GMF Basketball has a photo (the one in the Figma frame).
   const COVERS = { "community-v1-2": "assets/community-basketball.jpg" };
   const ABOUT = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi sed ante non nisl tempus finibus. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.\n\nNemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit.";
+  // What is saved with Setting wins; a place or date saved empty stays empty
+  const DUMMIES = Array.from({ length: 12 }, (_, i) => ({ name: i % 2 ? "Jane Doe" : "John Doe", photo: "", email: i ? "" : "john.doe@gmf-aeroasia.co.id" }));
+  const or = (v, other) => (v === undefined ? other : v);
   const details = (p) => ({
-    cover: COVERS[p.id] || "",
-    place: "GMF AeroAsia",
-    founded: "2026-12-16",
-    leader: { name: "John Doe", email: "john.doe@gmf-aeroasia.co.id" },
-    members: Array.from({ length: 12 }, (_, i) => ({ name: i % 2 ? "Jane Doe" : "John Doe", role: i ? "Member" : "Leader" })),
+    cover: or(p.cover, COVERS[p.id] || ""),
+    place: or(p.place, "GMF AeroAsia"),
+    founded: or(p.founded, "2026-12-16"),
+    members: or(p.members, DUMMIES), // { name, photo, email }
+    leader: or(p.leader, 0), // place in members, -1 = none
     about: ABOUT,
   });
 

@@ -383,3 +383,6 @@ html.scroll-page body {
   .mc-item-thumb--bp { width: 48px; }
   .mc-item-thumb--is { width: 84px; }
 }
+/* A line of explanation in a form (GMF Community) */
+.mc-hint { font-size: 13px; line-height: 1.5; opacity: .8; }
+a.mc-edit { text-decoration: none; }

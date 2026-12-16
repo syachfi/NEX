@@ -60,8 +60,9 @@
   // whether it takes a video (Inspirational Stories) instead of a picture.
   const KINDS = {
     article:       { fields: ["title", "body"],    main: "title", sub: "body",    thumb: "article", missing: "Isi judul dan isi artikelnya.", byAccount: true },
-    // GMF Community (NEX Community): logo (may be empty), name, category, short note (cards), about (its page)
-    community:     { fields: ["title", "group", "description", "about"], optional: ["description", "about"], main: "title", sub: "community", thumb: "logo", missing: "Isi nama dan pilih kategori komunitasnya.", imageOptional: true },
+    // GMF Community (NEX Community): logo (may be empty), name, category. setting: edited
+    // with Setting on its own page instead of in this form
+    community:     { fields: ["title", "group"], setting: true, main: "title", sub: "community", thumb: "logo", missing: "Isi nama dan pilih kategori komunitasnya.", imageOptional: true },
     // Recent Activities (NEX Community): the same as Article
     activity:      { fields: ["title", "community", "body"], optional: ["community"],    main: "title", sub: "body",    thumb: "article", missing: "Isi judul dan isinya.", byAccount: true },
     bestPractice:  { fields: ["caption", "description"], optional: ["description"], main: "caption", sub: "byline", thumb: "bp", missing: "Isi caption-nya.", byAccount: true },
@@ -302,7 +303,7 @@
         // Older Retirement posts showed the account instead of a typed
         // "Diunggah oleh": that is filled in, so Edit can save them
         const old = k === "uploader" ? [p.name, p.unit].filter(Boolean).join(" · ") : "";
-        form.elements[k].value = k === "group" ? NEXCommunities.category(p) : (k === "body" ? p.body || p.summary : p[k]) || old || "";
+        form.elements[k].value = (k === "body" ? p.body || p.summary : p[k]) || old || "";
       });
       image = p.image || null;
       duration = p.duration || 0;
@@ -415,13 +416,19 @@
           render();
           say("");
         });
-        const edit = document.createElement("button");
-        edit.type = "button";
+        const edit = document.createElement(conf.setting ? "a" : "button");
         edit.className = "mc-edit";
-        edit.textContent = editing && editing.id === p.id ? "Sedang diedit" : "Edit";
-        edit.disabled = !!(editing && editing.id === p.id);
-        edit.setAttribute("aria-label", "Edit " + title.textContent);
-        edit.addEventListener("click", () => startEdit(p));
+        if (conf.setting) {
+          edit.href = NEXCommunities.href(p.id) + "&setting";
+          edit.textContent = "Atur";
+          edit.setAttribute("aria-label", "Atur " + title.textContent);
+        } else {
+          edit.type = "button";
+          edit.textContent = editing && editing.id === p.id ? "Sedang diedit" : "Edit";
+          edit.disabled = !!(editing && editing.id === p.id);
+          edit.setAttribute("aria-label", "Edit " + title.textContent);
+          edit.addEventListener("click", () => startEdit(p));
+        }
         const actions = document.createElement("div");
         actions.className = "mc-item-actions";
         actions.append(edit, del);

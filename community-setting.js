@@ -1,0 +1,203 @@
+/* Setting of one community (the button on community-view.html's welcome
+   card). Three tabs: Tampilan (cover, logo, name, founded, place), Tentang
+   (category, short note, About) and Leader & Member. "Simpan" saves all of
+   it to the community (components/content-store.js, this browser) and
+   redraws the page. Adding and removing communities: Manage Content.
+   Needs community-view.js first (window.NEXCommunityPage). */
+(() => {
+  const page = window.NEXCommunityPage;
+  if (!page) return;
+  const C = window.NEXCommunities;
+  const store = window.NEXContent;
+  const dialog = document.querySelector(".cv-dialog");
+  const form = dialog.querySelector("form");
+  const $ = (s) => dialog.querySelector(s);
+  const f = form.elements;
+  const msg = $(".cs-msg");
+  const saveBtn = $(".cs-save");
+  const list = $(".cs-members");
+
+  let cover, logo;      // data URL (or a file of the site), "" = none
+  let members = [];     // [{ name, photo, email }]
+  let leader = 0;       // place in members, -1 = none
+  let before = "";      // what was there on opening, to notice changes
+  let busy = 0;         // pictures still being read
+
+  const say = (text, bad) => {
+    msg.textContent = text || "";
+    msg.classList.toggle("bad", !!bad);
+  };
+
+  // ---------- Tabs ----------
+  const tabs = [...dialog.querySelectorAll(".cs-tab")];
+  const show = (name) => {
+    tabs.forEach((t) => {
+      const on = t.dataset.tab === name;
+      t.setAttribute("aria-selected", String(on));
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+    });
+    $(".cs-body").scrollTop = 0;
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => show(t.dataset.tab));
+    t.addEventListener("keydown", (e) => {
+      const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (!step) return;
+      const next = tabs[(i + step + tabs.length) % tabs.length];
+      show(next.dataset.tab);
+      next.focus();
+    });
+  });
+
+  // ---------- Pictures ----------
+  const read = async (input, max, use) => {
+    const file = input.files[0];
+    input.value = ""; // the same file can be picked again
+    if (!file) return;
+    say("");
+    busy++;
+    try {
+      use(await store.readImage(file, max));
+    } catch (e) {
+      say("Gambar tidak bisa dibuka. Pakai JPG, PNG atau WebP.", true);
+    }
+    busy--;
+  };
+  const drawPictures = () => {
+    const c = $(".cs-cover");
+    c.style.backgroundImage = cover ? 'url("' + cover + '")' : "";
+    $(".cs-cover-remove").hidden = !cover;
+    $(".cs-logo").replaceChildren(C.logo({ id: page.id, title: f.title.value || "?", image: logo }));
+    $(".cs-logo-remove").hidden = !logo;
+  };
+  f.coverFile.addEventListener("change", () => read(f.coverFile, 1400, (src) => { cover = src; drawPictures(); }));
+  f.logoFile.addEventListener("change", () => read(f.logoFile, 600, (src) => { logo = src; drawPictures(); }));
+  $(".cs-cover-remove").addEventListener("click", () => { cover = ""; drawPictures(); });
+  $(".cs-logo-remove").addEventListener("click", () => { logo = ""; drawPictures(); });
+  f.title.addEventListener("input", drawPictures); // the initials follow the name
+
+  // ---------- Members ----------
+  const drawEmail = () => {
+    const m = members[leader];
+    $(".cs-email").hidden = !m;
+    f.email.value = m ? m.email || "" : "";
+    $(".cs-email-of").textContent = (m && m.name.trim()) || "leader";
+  };
+  const drawMembers = () => {
+    $(".cs-count").textContent = "(" + members.length + ")";
+    $(".cs-none").hidden = members.length > 0;
+    list.replaceChildren(...members.map((m, i) => {
+      const li = document.createElement("li");
+      li.className = "cs-member";
+      li.innerHTML =
+        '<label class="cs-photo" title="Ganti foto"><input type="file" accept="image/*" /><span class="cv-avatar"></span></label>' +
+        '<input class="cs-name" type="text" maxlength="60" placeholder="Nama member" />' +
+        '<label class="cs-lead"><input type="radio" name="leader" /><span>Leader</span></label>' +
+        '<button class="cs-remove" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button>';
+      const who = m.name || "member " + (i + 1);
+      const [photo, name, radio] = li.querySelectorAll("input");
+      page.avatar(li.querySelector(".cv-avatar"), m.photo);
+      photo.setAttribute("aria-label", "Foto " + who);
+      photo.addEventListener("change", () => read(photo, 160, (src) => { m.photo = src; page.avatar(li.querySelector(".cv-avatar"), src); }));
+      name.value = m.name;
+      name.setAttribute("aria-label", "Nama member " + (i + 1));
+      name.addEventListener("input", () => { m.name = name.value; if (i === leader) drawEmail(); });
+      radio.checked = i === leader;
+      radio.setAttribute("aria-label", "Jadikan " + who + " leader");
+      radio.addEventListener("change", () => { leader = i; drawEmail(); });
+      const del = li.querySelector(".cs-remove");
+      del.setAttribute("aria-label", "Hapus " + who);
+      del.addEventListener("click", () => {
+        members.splice(i, 1);
+        leader = leader === i ? -1 : leader > i ? leader - 1 : leader;
+        drawMembers();
+        (list.querySelectorAll(".cs-remove")[Math.min(i, members.length - 1)] || $(".cs-add")).focus();
+      });
+      return li;
+    }));
+    drawEmail();
+  };
+  f.email.addEventListener("input", () => { if (members[leader]) members[leader].email = f.email.value; });
+  $(".cs-add").addEventListener("click", () => {
+    members.push({ name: "", photo: "", email: "" });
+    if (members.length === 1) leader = 0;
+    drawMembers();
+    list.lastElementChild.querySelector(".cs-name").focus();
+  });
+
+  // ---------- Open, close ----------
+  const state = () => JSON.stringify([cover, logo, members, leader, ...["title", "founded", "place", "group", "description", "about"].map((k) => f[k].value)]);
+  const open = () => {
+    const p = C.get(page.id);
+    const d = C.details(p);
+    form.reset();
+    cover = d.cover;
+    logo = p.image || "";
+    f.title.value = p.title;
+    f.founded.value = d.founded;
+    f.place.value = d.place;
+    f.group.value = C.category(p);
+    f.description.value = p.description || "";
+    f.about.value = p.about || "";
+    members = d.members.map((m) => ({ name: m.name, photo: m.photo || "", email: m.email || "" }));
+    leader = d.leader;
+    drawPictures();
+    drawMembers();
+    say("");
+    show("look");
+    before = state();
+    dialog.showModal();
+  };
+  const close = () => {
+    if (state() !== before && !confirm("Perubahan belum disimpan. Tutup saja?")) return;
+    dialog.close();
+  };
+  document.querySelector(".cv-setting").addEventListener("click", open);
+  $(".cv-dialog-close").addEventListener("click", close);
+  $(".cs-cancel").addEventListener("click", close);
+  dialog.addEventListener("cancel", (e) => {
+    if (e.target !== dialog) return; // a file window closed without a choice
+    e.preventDefault();
+    close();
+  });
+  // A click beside the panel (not one that began inside, e.g. selecting text)
+  let outside = false;
+  dialog.addEventListener("pointerdown", (e) => { outside = e.target === dialog; });
+  dialog.addEventListener("click", (e) => { if (outside && e.target === dialog) close(); });
+
+  // ---------- Save ----------
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (busy) return say("Tunggu, gambar sedang disiapkan.", true);
+    const text = (k) => f[k].value.trim();
+    const wrong = (tab, field, why) => { show(tab); field.focus(); say(why, true); };
+    if (!text("title")) return wrong("look", f.title, "Isi nama komunitasnya.");
+    const blank = members.findIndex((m) => !m.name.trim());
+    if (blank >= 0) return wrong("people", list.children[blank].querySelector(".cs-name"), "Isi nama member, atau hapus barisnya.");
+    if (members[leader] && !f.email.checkValidity()) return wrong("people", f.email, "Email leader belum benar.");
+    saveBtn.disabled = true;
+    try {
+      store.update("community", page.id, {
+        title: text("title"), image: logo, cover, founded: f.founded.value, place: text("place"),
+        group: f.group.value, description: text("description"), about: text("about"),
+        members: members.map((m) => ({ name: m.name.trim(), photo: m.photo, email: (m.email || "").trim() })),
+        leader,
+      });
+      page.render();
+      dialog.close();
+      page.toast("Perubahan disimpan.");
+    } catch (err) {
+      say("Penyimpanan browser penuh. Coba foto yang lebih kecil, atau hapus beberapa post di Manage Content.", true);
+    }
+    saveBtn.disabled = false;
+  });
+
+  // Manage Content ▸ GMF Community ▸ Atur opens the panel at once
+  const url = new URL(location.href);
+  if (url.searchParams.has("setting")) {
+    url.searchParams.delete("setting");
+    history.replaceState(null, "", url);
+    open();
+  }
+})();
