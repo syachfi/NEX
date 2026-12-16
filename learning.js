@@ -19,10 +19,10 @@
     // Retirement Stories: the same as Inspirational; under the video
     // "Diunggah oleh" and the typed uploader (a name, unit or division)
     "retirement": { X: [0, 1.4265, 2.3], K: [1, 0.5906, 0.5906], kind: "retirement", video: true, by: "Diunggah oleh " },
-    // GMF Community (NEX Community page): every community, name and note on
-    // the card itself (components/communities.js), and a row of small logos
-    // instead of dots. The outermost posts run off the row's ends.
-    "community": { X: [0, 1.477, 2.689, 3.8], K: [1, 0.8, 0.654, 0.654], kind: "community", slots: Infinity },
+    // GMF Community (NEX Community page): name and note on the
+    // card itself (components/communities.js). The outermost posts run off
+    // the row's ends.
+    "community": { X: [0, 1.477, 2.689, 3.8], K: [1, 0.8, 0.654, 0.654], kind: "community" },
   };
 
   // Every post is uploaded on Manage Content (components/content-store.js),
@@ -101,7 +101,7 @@
   });
 
   document.querySelectorAll("[data-carousel]").forEach((root) => {
-    const { X, K, kind, video: videos, by: byLabel = "", slots = SLOTS } = LAYOUTS[root.dataset.carousel] || LAYOUTS["best-practice"];
+    const { X, K, kind, video: videos, by: byLabel = "" } = LAYOUTS[root.dataset.carousel] || LAYOUTS["best-practice"];
     const vis = X.length - 2; // positions in view on each side
 
     // The newest uploaded posts fill the SLOTS slots.
@@ -125,7 +125,7 @@
       });
     }
     const CM = kind === "community" && window.NEXCommunities;
-    if (CM) CM.all().forEach((p) => {
+    if (CM) CM.all().slice(0, SLOTS).forEach((p) => {
       const s = el("article", "bp-slide");
       s.dataset.date = p.date;
       s.dataset.caption = p.title; // read out by screen readers
@@ -150,7 +150,7 @@
     // Newest post first (data-date, YYYY-MM-DD): it starts in the middle and
     // › goes to older posts. Posts without a date keep their place at the end.
     let slides = newestFirst([...root.querySelectorAll(".bp-slide")])
-      .filter((s, i) => i < slots || (s.remove(), false));
+      .filter((s, i) => i < SLOTS || (s.remove(), false));
     // No post yet: grey posts in the same places and grey bars for the
     // caption. It still moves like a real one (on its own, arrows, dots,
     // swipe), so its motion can be seen; nothing opens.
@@ -176,16 +176,13 @@
     // Dots under the caption, one per post: the current one is a short bar
     // that fills up while it waits for the next post (AUTO_MS); a click on
     // a dot goes to that post.
-    // GMF Community: small logos instead, the current one outlined.
-    const picks = CM && !ghost;
-    const dots = el("div", picks ? "cm-picks" : "bp-dots");
+    const dots = el("div", "bp-dots");
     dots.setAttribute("role", "group");
     dots.setAttribute("aria-label", "Pilih post");
     const dotBtns = slides.map((s, k) => {
-      const d = el("button", picks ? "cm-pick" : "bp-dot");
+      const d = el("button", "bp-dot");
       d.type = "button";
-      d.setAttribute("aria-label", picks ? s.post.title : "Post " + (k + 1) + " dari " + n);
-      if (picks) { d.title = s.post.title; d.appendChild(CM.logo(s.post)); }
+      d.setAttribute("aria-label", "Post " + (k + 1) + " dari " + n);
       d.addEventListener("click", () => {
         let step = (((k - cur) % n) + n) % n;
         if (step > n / 2) step -= n;
@@ -286,11 +283,6 @@
         if (k === cur) d.setAttribute("aria-current", "true");
         else d.removeAttribute("aria-current");
       });
-      // Keep the current logo in view (moves the row of logos, not the page)
-      if (picks && n > 1) {
-        const d = dotBtns[cur];
-        dots.scrollTo({ left: d.offsetLeft - (dots.clientWidth - d.offsetWidth) / 2, behavior: still.matches ? "auto" : "smooth" });
-      }
       caption.classList.add("changing");
       const d = slides[cur].dataset;
       const shown = fields.length ? fields.some((x) => x.textContent) : caption.textContent;

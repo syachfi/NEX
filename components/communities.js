@@ -11,7 +11,8 @@
  *
  *   NEXCommunities.all()        → newest first; the starting list in slide order
  *   NEXCommunities.face(p)      → a slide's content (logo, name, note)
- *   NEXCommunities.logo(p)      → its logo, or its initials
+ *   NEXCommunities.card(p)      → a row card of the See All list
+ *                                 (gmf-community.html)
  *
  * Needs components/content-store.js first.
  */
@@ -90,5 +91,16 @@
     return box;
   };
 
-  window.NEXCommunities = { all, logo, face };
+  // A row card of the See All list: logo left, name and note right
+  const card = (p) => {
+    const c = el("article", "cl-card");
+    const frame = el("div", "cl-frame");
+    frame.append(logo(p));
+    const body = el("div", "cl-body");
+    body.append(el("h2", "cl-name", p.title), el("p", "cl-note", p.description || NOTE_PLACEHOLDER));
+    c.append(frame, body);
+    return c;
+  };
+
+  window.NEXCommunities = { all, face, card };
 })();

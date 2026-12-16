@@ -4,12 +4,12 @@
    logo fills the width at the top and fades into white, where the name
    (2 lines at most) and the note (3 lines) sit. No logo yet: large
    initials in one of the NEX logo's colours. The side cards show the name
-   only. Under the cards a row of small logos, one per community.
+   only. Below: the row cards of the See All list (gmf-community.html).
    ========================================================================== */
 .cm-carousel {
   --bp-inset: 0px;
-  /* padding 32 + title 81 + gap 36 + gap 24 + logos + padding 32 */
-  --bp-chrome: calc(205 * var(--s) + 60px);
+  /* padding 32 + title 81 + gap 36 + dots 20 + 8 + gap 40 + See All 49 + padding 32 */
+  --bp-chrome: calc(298 * var(--s));
   --bp-tall: 1.94; /* 1.53 wide: the square logo takes the top 79% */
   --bp-row: 5; /* less than the five cards: the outer two run off the ends */
   --bp-r: 0.09;
@@ -108,6 +108,8 @@
 .cm-carousel .bp-arrow svg { width: 10px; height: 18px; }
 .cm-carousel .bp-arrow:focus-visible { border-radius: 50%; }
 
+.cm-carousel .bp-dots { margin-top: calc(20 * var(--s)); }
+
 /* The row fades to white at both ends (under the arrows) */
 @media (min-width: 901px) {
   .cm-carousel .bp-slide::before,
@@ -125,55 +127,62 @@
   .cm-carousel .bp-stage::after { inset: 0 0 0 auto; transform: scaleX(-1); }
 }
 
-/* ---------- The small logos: 26 fit the row on a desktop; more, or a
-   smaller screen: the row scrolls, the current one kept in the middle ---- */
-.cm-picks {
-  --gap: 6px;
-  position: relative; /* offsetLeft in learning.js */
-  display: flex;
-  justify-content: safe center;
-  gap: var(--gap);
-  margin-top: calc(28 * var(--s) - 4px);
-  padding: 4px;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-.cm-picks::-webkit-scrollbar { display: none; }
-.cm-pick {
-  -webkit-appearance: none;
-  appearance: none;
-  flex: none;
-  width: clamp(36px, calc((100cqw - 8px - 25 * var(--gap)) / 26), 46px);
-  aspect-ratio: 1;
-  padding: 0;
-  border: 1px solid #dde5eb;
-  border-radius: 8px;
-  background: #fff;
-  font: inherit;
-  overflow: hidden;
-  cursor: pointer;
-  opacity: .6;
-  transition: opacity .2s ease, box-shadow .2s ease;
-  -webkit-tap-highlight-color: transparent;
-}
-.cm-pick .cm-logo { display: block; width: 100%; height: 100%; object-fit: cover; }
-.cm-pick .cm-mono { height: 100%; font-size: 13px; }
-.cm-pick.on { opacity: 1; border-color: transparent; box-shadow: 0 0 0 2px var(--nex-blue); }
-.cm-pick:focus-visible { opacity: 1; outline: 2px solid #84bd00; outline-offset: 2px; }
-@media (hover: hover) { .cm-pick:hover { opacity: 1; } }
-
 @media (max-width: 900px) {
   .cm-carousel .bp-arrow { width: 36px; height: 36px; margin-top: -18px; }
   .cm-carousel .bp-prev { left: 10px; }
   .cm-carousel .bp-next { right: 10px; }
   .cm-carousel .bp-arrow svg { width: 8px; height: 14px; }
-  .cm-picks { margin: 16px calc(-1 * var(--hdr-pad-x)) 0; padding-inline: var(--hdr-pad-x); }
-  .cm-pick { width: 44px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .cm-note, .cm-pick { transition: none; }
+  .cm-note { transition: none; }
 }
 /* Tablets: the side cards whole beside the middle one */
 @media (min-width: 641px) and (max-width: 900px) {
   .cm-carousel { --bp-phone: 3.3; }
+}
+
+/* ---------- See All list (gmf-community.html): row cards, the logo filling
+   a white square on the left, name and note (2 lines each) on the right ---- */
+.cl-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 1.6vw, 24px);
+  margin-top: 36px;
+}
+.cl-card {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 18px 14px 14px;
+  border: 1px solid #e3e9ee;
+  border-radius: 14px;
+  background: #fff;
+}
+.cl-frame {
+  flex: none;
+  width: 72px;
+  height: 72px;
+  border: 1px solid #e3e9ee;
+  border-radius: 10px;
+  background: #fff;
+  overflow: hidden;
+}
+.cl-frame .cm-logo { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cl-frame .cm-mono { height: 100%; font-size: 22px; }
+.cl-body { min-width: 0; flex: 1; }
+.cl-name,
+.cl-note {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.cl-name { font-size: 15px; font-weight: 600; line-height: 1.35; color: var(--nex-blue); }
+.cl-note { margin-top: 4px; font-size: 13px; line-height: 1.5; color: #44525e; }
+@media (max-width: 1000px) { .cl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  .cl-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 24px; }
+  .cl-card { gap: 14px; padding: 12px 14px 12px 12px; }
+  .cl-frame { width: 64px; height: 64px; }
 }
