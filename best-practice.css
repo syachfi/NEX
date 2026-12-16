@@ -18,6 +18,7 @@ html.scroll-page body {
 
 .bm {
   --gap: clamp(16px, 2vw, 28px);
+  --line: rgba(0, 98, 152, .18); /* search and sort (article.css) */
   padding: calc(var(--hdr-h) + 40px) var(--hdr-pad-x) 96px;
   color: var(--nex-blue);
 }
@@ -115,12 +116,6 @@ html.scroll-page body {
   .bm-card:hover .bm-caption { color: var(--nex-blue); }
 }
 .bm-card:focus-visible { outline: 2px solid var(--nex-blue); outline-offset: 6px; border-radius: 16px; }
-
-/* No post yet */
-.bm-empty { margin-top: 64px; text-align: center; }
-.bm-empty[hidden] { display: none; }
-.bm-empty-title { font-size: 22px; font-weight: 600; }
-.bm-empty-text { margin-top: 6px; margin-bottom: 20px; font-size: 15px; opacity: .7; }
 
 /* "Muat lebih banyak" */
 .bm-more-wrap { margin-top: 56px; text-align: center; }

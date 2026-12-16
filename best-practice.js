@@ -15,23 +15,36 @@
   const PV = window.NEXPostView;
   const { shortDate, longDate, colour, el, fillWho } = PV;
 
-  // No post yet: a note ("Add Content" is at the top of the page)
-  const none = el("div", "bm-empty");
-  none.append(el("p", "bm-empty-title", "Belum ada best practice"), el("p", "bm-empty-text", "Klik Add Content di atas untuk menambahkan yang pertama."));
-  grid.after(none);
-  const top = () => {
-    document.querySelector(".bm-count").textContent = `${all.length} post`;
-    none.hidden = all.length > 0;
+  // ---------- Search and sort ----------
+  const empty = document.querySelector(".ap-empty");
+  const emptyTitle = empty.querySelector(".ap-empty-title");
+  const emptyText = empty.querySelector(".ap-empty-text");
+  const emptyBtn = empty.querySelector(".ap-empty-clear");
+  const noMatch = [emptyTitle, emptyText].map((e) => e.textContent); // a search without results
+  const search = document.querySelector(".ap-search input");
+  const sort = document.querySelector(".ap-sort select");
+  let list = []; // the posts on the wall: all, or those that match, in order
+  const pick = () => {
+    const q = search.value.trim().toLowerCase();
+    list = q ? all.filter((p) => [p.caption, p.description, p.name, p.unit].filter(Boolean).join(" ").toLowerCase().includes(q)) : all.slice();
+    if (sort.value === "old") list.reverse();
+    document.querySelector(".bm-count").textContent = q ? `${list.length} dari ${all.length} post` : `${all.length} post`;
+    empty.hidden = list.length > 0;
+    // No post at all: no search or sort, only a note
+    const none = !all.length;
+    document.querySelector(".ap-tools").hidden = none;
+    emptyTitle.textContent = none ? "Belum ada best practice" : noMatch[0];
+    emptyText.textContent = none ? "Klik Add Content di atas untuk menambahkan yang pertama." : noMatch[1];
+    emptyBtn.hidden = none; // "Add Content" is at the top of the page
   };
-  top();
+  pick();
 
   // ---------- Cards (made once, then moved between columns) ----------
   const cards = new Map();
-  const card = (p, k) => {
+  const card = (p) => {
     if (cards.has(p.id)) return cards.get(p.id);
     const a = el("a", "bm-card");
     a.href = BP.href(p.id);
-    a.dataset.k = k;
     const thumb = el("div", "bm-thumb");
     let ready = Promise.resolve();
     if (p.image) {
@@ -58,7 +71,7 @@
     a.addEventListener("click", (e) => {
       if (e.ctrlKey || e.metaKey || e.shiftKey) return; // open in a new tab
       e.preventDefault();
-      open(k);
+      open(p);
     });
     const c = { a, box: manage.wrap(a, p), ready };
     cards.set(p.id, c);
@@ -81,31 +94,46 @@
   const layout = () => {
     cols = Array.from({ length: colCount() }, () => el("div", "bm-col"));
     grid.replaceChildren(...cols);
-    place(all.slice(0, shown).map((p, k) => card(p, k)));
+    place(list.slice(0, shown).map(card));
   };
   let turn = 0; // a change while pictures are still loading starts over
   const showMore = async (n) => {
     const mine = turn;
     const from = shown;
-    shown = Math.min(all.length, shown + n);
-    const add = all.slice(from, shown).map((p, k) => card(p, from + k));
+    shown = Math.min(list.length, shown + n);
+    const add = list.slice(from, shown).map(card);
     await Promise.all(add.map((c) => c.ready));
     if (mine !== turn) return;
     if (!cols.length) layout();
     else place(add);
-    more.hidden = shown >= all.length;
+    more.hidden = shown >= list.length;
   };
   more.addEventListener("click", () => showMore(STEP));
+  // The wall again from the start, with its first n posts
+  const restart = (n) => {
+    pick();
+    turn++;
+    shown = 0;
+    cols = [];
+    return showMore(n);
+  };
+  search.addEventListener("input", () => restart(STEP));
+  sort.addEventListener("change", () => restart(STEP));
+  emptyBtn.addEventListener("click", () => {
+    search.value = "";
+    restart(STEP);
+    search.focus();
+  });
   manage.onChange = async (what) => {
     const n = Math.max(STEP, shown); // as many as were in view
     all = BP.all();
-    top();
-    turn++;
+    if (what === "add") { // the new one is first
+      search.value = "";
+      sort.value = "new";
+    }
     cards.clear();
-    shown = 0;
-    cols = [];
     const y = scrollY;
-    await showMore(n);
+    await restart(n);
     if (what === "add") scrollTo({ top: 0, behavior: "smooth" });
     else scrollTo(0, y);
   };
@@ -123,12 +151,12 @@
       if (c && c.a.isConnected) c.a.focus({ preventScroll: false });
     },
   });
-  const open = (k) => { if (all[k]) viewer.open(all[k], { list: () => all }); };
+  // ‹ › follow the wall as it is shown (search and sort included)
+  const open = (p) => { if (p) viewer.open(p, { list: () => (list.includes(p) ? list : all) }); };
 
   // Start: the first 12; ?id=… (from NEX Learning) opens that post
   showMore(STEP).then(() => {
     const id = new URLSearchParams(location.search).get("id");
-    const k = id ? all.findIndex((p) => p.id === id) : -1;
-    if (k >= 0) open(k);
+    if (id) open(all.find((p) => p.id === id));
   });
 })();

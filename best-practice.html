@@ -10,6 +10,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="components/header.css" />
   <link rel="stylesheet" href="styles.css" />
+  <!-- Search, sort and "no result" from the Article list -->
+  <link rel="stylesheet" href="article.css" />
   <link rel="stylesheet" href="best-practice.css" />
   <link rel="stylesheet" href="manage.css" />
 </head>
@@ -19,7 +21,7 @@
        newest first from left to right, then down. Under each: who uploaded
        it, the date and the caption (2 lines). A click opens the post large
        with its full description (?id=<post id>). 12 posts, then "Muat lebih
-       banyak". Posts: components/best-practices.js (uploads). -->
+       banyak". Search and sort as on the Article list. Posts: components/best-practices.js (uploads). -->
   <nex-header active="learning" sticky></nex-header>
 
   <main class="bm">
@@ -37,7 +39,27 @@
       </button>
     </header>
 
+    <div class="ap-tools">
+      <label class="ap-search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+        <input type="search" placeholder="Cari caption, isi, atau penulis…" aria-label="Cari best practice" />
+      </label>
+      <label class="ap-sort">
+        <span>Urutkan</span>
+        <select aria-label="Urutkan best practice">
+          <option value="new">Terbaru</option>
+          <option value="old">Terlama</option>
+        </select>
+      </label>
+    </div>
+
     <div class="bm-grid"></div>
+
+    <div class="ap-empty" hidden>
+      <p class="ap-empty-title">Tidak ada best practice yang cocok</p>
+      <p class="ap-empty-text">Coba kata lain, atau hapus pencarian.</p>
+      <button type="button" class="ap-empty-clear">Hapus pencarian</button>
+    </div>
     <p class="bm-more-wrap"><button type="button" class="bm-more" hidden>Muat lebih banyak</button></p>
   </main>
 
