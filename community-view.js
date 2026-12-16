@@ -34,7 +34,7 @@
   // apart with the round dot used elsewhere ("UNIT • date"). Also the rows
   // on Setting ▸ Schedule.
   const when = (x) => {
-    const parts = x.days ? [C.daysText(x.days), x.every === "week" ? "" : C.EVERY[x.every].toLowerCase()] : [x.date && window.NEXContent.formatDate(x.date)];
+    const parts = x.days ? [C.daysText(x.days), x.every === "week" ? "" : C.EVERY[x.every].toLowerCase()] : [C.dateText(x)];
     parts.push([x.from, x.to].filter(Boolean).map((t) => t.replace(":", ".")).join("–"));
     const p = el("p", "cv-slot-when");
     p.append(...parts.filter(Boolean).flatMap((t, i) => (i ? [" ", el("span", "", t)] : [el("span", "", t)])));
@@ -67,8 +67,8 @@
     // About: its own long text, not the short note of the cards. An empty
     // line starts a new paragraph.
     $(".cv-about-text").replaceChildren(...(p.about || d.about).split(/\n\s*\n/).map((t) => el("p", "", t.trim())));
-    // Schedule: meetups from Monday to Sunday, events by date (past ones are
-    // left out)
+    // Schedule: meetups from Monday to Sunday, events by date (left out once their
+    // last day has passed)
     const fill = (sel, list, none) => $(sel).replaceChildren(...(list.length ? list.map((x) => {
       const li = el("li", "cv-slot");
       li.append(when(x), el("p", "cv-slot-title", x.title), el("p", "cv-slot-place", x.place));
@@ -77,7 +77,7 @@
     }) : [el("li", "cv-slot-none", none)]));
     const by = (key) => (a, b) => (key(a) < key(b) ? -1 : key(a) > key(b) ? 1 : 0);
     const regular = [...d.schedule.regular].sort(by((x) => C.WEEK.indexOf(x.days[0]) + x.from));
-    const events = d.schedule.events.filter((x) => x.date >= C.inDays(0)).sort(by((x) => x.date + x.from));
+    const events = d.schedule.events.filter((x) => C.lastDay(x) >= C.inDays(0)).sort(by((x) => x.date + x.from));
     $("#schedule").hidden = !regular.length && !events.length;
     fill(".cv-regular", regular, "Belum ada kegiatan rutin.");
     fill(".cv-events", events, "Belum ada acara yang akan datang.");

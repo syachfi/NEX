@@ -199,7 +199,7 @@
   let planBefore = "";
   // A short row each; "Edit" opens its fields in place, one at a time
   let opened = null;
-  const isPast = (x) => !!x.date && x.date < C.inDays(0);
+  const isPast = (x) => !!x.date && C.lastDay(x) < C.inDays(0);
   // Saved events whose date has passed: apart from the plan, to look at
   // only (deleted after a year, see components/communities.js)
   let archive = [];
@@ -307,9 +307,30 @@
         const date = input("date", "date");
         const past = span("cs-hint cs-past", PAST);
         const check = () => { past.hidden = !isPast(x); };
-        date.addEventListener("input", check);
-        check();
-        li.append(field("Tanggal", date, "half"), field("Mulai", input("from", "time")), field("Selesai", input("to", "time")), field("Tempat", input("place", "text"), "full"), field("Keterangan", input("note", "long"), "full"), past);
+        // One day, or from – until with the checkbox on
+        const until = input("until", "date");
+        const first = field("Tanggal", date, "half");
+        const last = field("Tanggal selesai", until, "half");
+        const more = document.createElement("label");
+        more.className = "cs-check full";
+        const box = document.createElement("input");
+        box.type = "checkbox";
+        box.checked = x.until !== undefined;
+        more.append(box, "More than one day");
+        const range = () => {
+          const on = box.checked;
+          if (on) x.until = until.value;
+          else delete x.until;
+          li.classList.toggle("more", on);
+          last.hidden = !on;
+          first.querySelector(".cs-label").textContent = on ? "Tanggal mulai" : "Tanggal";
+          check();
+        };
+        box.addEventListener("change", range);
+        [date, until].forEach((n) => n.addEventListener("input", () => { until.min = date.value; check(); }));
+        until.min = date.value;
+        range();
+        li.append(more, first, last, field("Jam mulai", input("from", "time"), "time"), field("Jam selesai", input("to", "time"), "time"), field("Tempat", input("place", "text"), "full"), field("Keterangan", input("note", "long"), "full"), past);
       } else {
         // One button per day, Monday first; any number of them can be on
         const days = document.createElement("div");
@@ -334,7 +355,7 @@
         }));
         days.append(span("cs-label", "Hari (bisa lebih dari satu)"), row);
         li.append(days, field("Berulang", select("every", Object.entries(C.EVERY), String), "half"),
-          field("Mulai", input("from", "time")), field("Selesai", input("to", "time")), field("Tempat", input("place", "text"), "full"));
+          field("Jam mulai", input("from", "time")), field("Jam selesai", input("to", "time")), field("Tempat", input("place", "text"), "full"));
       }
       li.append(done);
       return li;
@@ -354,8 +375,10 @@
         if (!x.title.trim()) return [kind, i, "title", "Isi namanya, atau hapus jadwal ini."];
         if (kind === "regular" && !x.days.length) return [kind, i, "days", "Pilih minimal satu hari."];
         if (kind === "events" && !x.date) return [kind, i, "date", "Isi tanggal acaranya."];
+        if (x.until === "") return [kind, i, "until", "Isi tanggal selesainya, atau matikan More than one day."];
+        if (x.until && x.until <= x.date) return [kind, i, "until", "Tanggal selesai harus setelah tanggal mulai."];
         if (x.to && !x.from) return [kind, i, "from", "Isi jam mulainya."];
-        if (x.to && x.to <= x.from) return [kind, i, "to", "Jam selesai harus setelah jam mulai."];
+        if (!x.until && x.to && x.to <= x.from) return [kind, i, "to", "Jam selesai harus setelah jam mulai."];
       }
     }
     return null;
@@ -377,7 +400,7 @@
     f.about.value = p.about || "";
     members = d.members.map((m) => ({ id: m.id || "", name: m.name, unit: m.unit || "", email: m.email || "", photo: m.photo || "", role: m.role }));
     plan = JSON.parse(JSON.stringify(d.schedule));
-    archive = plan.events.filter(isPast).sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+    archive = plan.events.filter(isPast).sort((a, b) => (C.lastDay(a) < C.lastDay(b) ? 1 : C.lastDay(a) > C.lastDay(b) ? -1 : 0));
     plan.events = plan.events.filter((x) => !isPast(x));
     drawArchive();
     planBefore = JSON.stringify(plan);

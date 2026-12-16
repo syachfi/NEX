@@ -141,7 +141,8 @@
   // Schedule: what comes back (regular) and what is on one date (events).
   //   regular { title, place, every: a key of EVERY,
   //             days: one or more of 1 (Monday)–6, 0 (Sunday), in that order, from, to }
-  //   events  { title, place, date: "2026-12-31", from, to, note }   (times "17:00" or "")
+  //   events  { title, place, date: "2026-12-31", from, to, note,
+  //             until: the last day, only when it takes more than one }   (times "17:00" or "")
   const DAYS = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
   const EVERY = { week: "Setiap minggu", two: "2 minggu sekali", month: "Sebulan sekali" };
   const inDays = (n) => {
@@ -174,11 +175,24 @@
     if (last >= 2 && at[last] - at[0] === last) return names[0] + "–" + names[last];
     return names.join(", ");
   };
-  // An event is kept for a year after its date (Archive on Setting ▸
+  const lastDay = (x) => x.until || x.date;
+  // "26 Desember 2026", "26–28 Desember 2026", "30 Januari – 2 Februari
+  // 2027", "30 Desember 2026 – 2 Januari 2027"
+  const dateText = (x) => {
+    if (!x.date) return "";
+    const a = store.formatDate(x.date);
+    if (!x.until || x.until === x.date) return a;
+    const b = store.formatDate(x.until);
+    const [d, m, y] = a.split(" ");
+    const [, m2, y2] = b.split(" ");
+    if (y !== y2) return a + " – " + b;
+    return m === m2 ? d + "–" + b : d + " " + m + " – " + b;
+  };
+  // An event is kept for a year after its (last) day (Archive on Setting ▸
   // Schedule), then deleted for good
   const yearAgo = inDays(0).replace(/^\d+/, (y) => y - 1);
   all().forEach((p) => {
-    const events = p.schedule && p.schedule.events.filter((x) => x.date > yearAgo);
+    const events = p.schedule && p.schedule.events.filter((x) => lastDay(x) > yearAgo);
     if (!events || events.length === p.schedule.events.length) return;
     try {
       store.update("community", p.id, { schedule: { ...p.schedule, events } });
@@ -206,5 +220,5 @@
     return c;
   };
 
-  window.NEXCommunities = { all, get, href, GROUPS, CATEGORIES, ROLES, DUMMIES, DAYS, WEEK, daysText, EVERY, inDays, category, logo, face, details, card };
+  window.NEXCommunities = { all, get, href, GROUPS, CATEGORIES, ROLES, DUMMIES, DAYS, WEEK, daysText, EVERY, inDays, lastDay, dateText, category, logo, face, details, card };
 })();
