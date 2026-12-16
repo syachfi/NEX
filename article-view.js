@@ -68,12 +68,19 @@
     (img ? img.decode().catch(() => {}) : Promise.resolve()).then(() => $(".av-talk").scrollIntoView());
   }
 
-  // Next newer (left) and older (right) article
+  // Next newer (left) and older (right) article, with its picture if it
+  // has one
   const near = (sel, b) => {
     if (!b) return;
     const link = $(sel);
     link.href = A.href(b.id);
     link.querySelector("span").textContent = b.title;
+    if (b.image) {
+      const img = document.createElement("img");
+      img.src = b.image;
+      img.alt = "";
+      link.prepend(img);
+    }
     link.hidden = false;
   };
   near(".av-newer", all[k - 1]);

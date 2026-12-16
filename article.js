@@ -70,10 +70,8 @@
     // Who wrote it: "Name · UNIT" (older articles kept no name)
     const by = [p.name, p.unit].filter(Boolean).join(" · ");
     if (by) a.append(el("p", "ap-by", by));
-    const item = manage.wrap(a, p);
-    // reactions and 💬 under it; 💬 goes to the comments under the text
-    item.append(NEXSocial.bar(p.id, { onComment: () => { location.href = A.href(p.id) + "#komentar"; } }));
-    return item;
+    // (reactions and comments: only on the article's own page)
+    return manage.wrap(a, p);
   };
 
   // Page numbers: ‹ 1 2 3 … ›, with … when there are many pages
