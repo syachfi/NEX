@@ -294,9 +294,20 @@
   padding: 28px 40px 18px;
   border-radius: 24px;
   color: #fff;
+  /* Soft spots of the NEX logo's colours over dark blue, placed differently
+     on each panel; dark enough everywhere for the white text */
   background:
-    radial-gradient(50% 90% at 100% 0%, rgba(132, 189, 0, .4), transparent 70%),
-    linear-gradient(110deg, #003d64, #006298 60%, #0b7f86);
+    radial-gradient(38% 95% at 100% 100%, rgba(112, 165, 0, .62), transparent 72%),
+    radial-gradient(42% 110% at 68% -10%, rgba(0, 150, 170, .6), transparent 72%),
+    radial-gradient(40% 100% at 22% 115%, rgba(0, 126, 190, .75), transparent 70%),
+    linear-gradient(110deg, #002f52, #00527f 55%, #05656f);
+}
+.cv-schedule > div + div {
+  background:
+    radial-gradient(45% 80% at 0% 0%, rgba(0, 150, 145, .8), transparent 72%),
+    radial-gradient(34% 70% at 42% 112%, rgba(112, 165, 0, .55), transparent 72%),
+    radial-gradient(45% 95% at 92% 20%, rgba(38, 92, 190, .7), transparent 72%),
+    linear-gradient(120deg, #00566b, #004a78 50%, #00284a);
 }
 .cv-schedule h3 { font-size: 18px; font-weight: 700; line-height: 1.4; }
 .cv-slots { margin-top: 10px; list-style: none; }
