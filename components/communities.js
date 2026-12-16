@@ -131,7 +131,7 @@
   // (12 made-up employees, see components/employees.js)
   const DUMMIES = Array.from({ length: 12 }, (_, i) => {
     const name = i % 2 ? "Jane Doe" : "John Doe";
-    return { id: String(900001 + i), name, unit: "THB", photo: "", email: name.toLowerCase().replace(" ", ".") + (i > 1 ? (i >> 1) + 1 : "") + "@gmf-aeroasia.co.id" };
+    return { id: (i % 2 ? "781" : "581") + String(i + 1).padStart(3, "0"), name, unit: "THB", photo: "", email: name.toLowerCase().replace(" ", ".") + (i > 1 ? (i >> 1) + 1 : "") + "@gmf-aeroasia.co.id" };
   });
   const or = (v, other) => (v === undefined ? other : v);
   // Roles of members, in the order they are listed. One leader at most.

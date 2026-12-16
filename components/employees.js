@@ -7,13 +7,15 @@
  * search() and get() change (they already answer as a server would, with a
  * Promise), the rest keeps working.
  *
+ * A nopeg has six digits and begins with 581 or 781.
+ *
  * An employee is one entity: { id (nopeg), name, email, unit, photo }.
  * photo: a picture's address; the real library has them, the sample people
  * don't ("": a grey silhouette).
  *
  *   await NEXEmployees.search("andi", 6)  → those whose nopeg starts with it
  *                                           or whose name has it, at most 6
- *   await NEXEmployees.get("900101")      → one employee, or undefined
+ *   await NEXEmployees.get("581101")      → one employee, or undefined
  *
  * Needs components/communities.js first (its placeholder members are
  * employees here too).
@@ -27,7 +29,7 @@ window.NEXEmployees = (() => {
     ["Rizky Contoh", "THB"], ["Sari Contoh", "TER"], ["Taufik Contoh", "TLC"], ["Wulan Contoh", "TCE"],
   ];
   const PEOPLE = [
-    ...NAMES.map(([name, unit], i) => ({ id: String(900101 + i), name, unit, email: name.toLowerCase().replace(/\s+/g, ".") + "@gmf-aeroasia.co.id", photo: "" })),
+    ...NAMES.map(([name, unit], i) => ({ id: (i % 2 ? "781" : "581") + (101 + i), name, unit, email: name.toLowerCase().replace(/\s+/g, ".") + "@gmf-aeroasia.co.id", photo: "" })),
     ...window.NEXCommunities.DUMMIES.map(({ id, name, unit, email, photo }) => ({ id, name, unit, email, photo })),
   ];
   const search = async (text, most = 6) => {
