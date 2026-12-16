@@ -1,37 +1,37 @@
 /* ==========================================================================
    GMF Community (community.html): a carousel like NEX Learning's
-   (learning.css, learning.js). Each card is white, about 3:4: the community's
-   logo fills the width at the top and fades into white, where the name
-   (2 lines at most) and the note (3 lines) sit. No logo yet: large
-   initials in one of the NEX logo's colours. The side cards show the name
-   only. Below: the row cards of the See All list (gmf-community.html).
+   (learning.css, learning.js). Each card is about 3:4: the community's
+   logo, whole, on white at the top; below it the white fades into NEX
+   green, where the name (2 lines at most) and the note (3 lines) sit in
+   dark blue. No logo yet: large initials in one of the NEX logo's colours.
+   The side cards show the name only. Below: the row cards of the See All
+   list (gmf-community.html).
    ========================================================================== */
 .cm-carousel {
   --bp-inset: 0px;
   /* padding 32 + title 81 + gap 36 + count 12 + 20px + gap 40 + See All 49 + padding 32 */
   --bp-chrome: calc(282 * var(--s) + 20px);
-  --bp-tall: 2.1; /* 1.53 wide: the square logo takes the top 73%, then a gap, then the name */
+  --bp-tall: 2.1; /* 1.53 wide; the logo ends 57% down */
   --bp-row: 5; /* less than the five cards: the outer two run off the ends */
   --bp-r: 0.09;
   --bp-phone: 1.95;
 }
 
 /* ---------- The card ---------- */
-.cm-face {
+.cm-carousel .cm-face {
   position: relative;
-  border: 1px solid #dde5eb;
-  background: #fff;
+  border: 1px solid rgba(0, 61, 100, .13);
+  /* Starts below the logo, so a logo with a white background has no edge.
+     Dark blue text is readable on all of it. */
+  background: linear-gradient(to bottom, #fff 55%, #f1f8e1 61%, #cde597 70%, #a3cf45 80%, #8ac20c 91%, #84bd00) border-box;
 }
-.cm-carousel .cm-face > .cm-logo {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1;
-  object-fit: cover;
-  /* Its last quarter fades out, to nothing right where it ends */
-  --fade: linear-gradient(to bottom, #000 76%, rgba(0,0,0,.88) 80%, rgba(0,0,0,.55) 87%, rgba(0,0,0,.2) 94%, transparent);
-  -webkit-mask-image: var(--fade);
-  mask-image: var(--fade);
+.cm-carousel .cm-face > .cm-logo,
+.cm-face > .cm-mono {
+  width: calc(1.08 * var(--bp-u));
+  height: calc(1.08 * var(--bp-u));
+  margin: calc(0.1 * var(--bp-u)) auto 0;
 }
+.cm-carousel .cm-face > .cm-logo { object-fit: contain; border-radius: calc(0.05 * var(--bp-u)); }
 .cm-mono {
   display: grid;
   place-items: center;
@@ -39,12 +39,12 @@
   line-height: 1;
   letter-spacing: .02em;
 }
-.cm-face > .cm-mono { aspect-ratio: 1; font-size: calc(0.5 * var(--bp-u)); }
+.cm-face > .cm-mono { font-size: calc(0.5 * var(--bp-u)); }
 .cm-mono--blue  { color: #00609c; }
 .cm-mono--green { color: #5b8a00; }
 .cm-mono--teal  { color: #1f8679; }
 
-/* Name and note at the bottom, a little below the logo's end */
+/* Name and note at the bottom, on the green */
 .cm-body {
   position: absolute;
   inset: auto 0 0;
@@ -55,7 +55,7 @@
   font-size: max(calc(0.094 * var(--bp-u)), 16px);
   font-weight: 600;
   line-height: 1.25;
-  color: var(--nex-blue);
+  color: #003d64;
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
@@ -71,8 +71,9 @@
 .cm-note p {
   min-height: 0;
   font-size: max(calc(0.06 * var(--bp-u)), 12.5px);
+  font-weight: 500;
   line-height: 1.5;
-  color: #44525e;
+  color: #003d64;
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;

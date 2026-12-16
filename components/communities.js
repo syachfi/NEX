@@ -78,7 +78,7 @@
     m.setAttribute("aria-hidden", "true");
     return m;
   };
-  // What a slide shows: the logo large, fading into the name and note at
+  // What a slide shows: the logo large, then the name and note on green at
   // the bottom. Lorem ipsum while no note is written on Manage Content
   // (shown only, not saved).
   const face = (p) => {
