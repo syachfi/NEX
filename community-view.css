@@ -290,17 +290,19 @@
   margin-top: 24px;
 }
 .cv-schedule > div {
+  --arc: 250px;
   min-width: 0;
   padding: 28px 40px 18px;
   border-radius: 24px;
   color: #fff;
-  /* The NEX logo's colours: a smooth sweep from bright blue to green on the
+  /* The NEX logo's colours: layered arcs, like the logo's curves, on the
      meetups, soft spots over dark blue on the events; dark enough
      everywhere for the white text */
   background:
-    radial-gradient(60% 150% at 0% 0%, rgba(0, 108, 190, .95), transparent 80%),
-    radial-gradient(50% 130% at 100% 100%, rgba(58, 150, 40, .75), transparent 80%),
-    linear-gradient(100deg, #005a94, #00688c 50%, #00766f);
+    radial-gradient(circle at 100% 115%, #4f8a00 0, #2f7d3c calc(var(--arc) - 1px), transparent var(--arc)),
+    radial-gradient(circle at 100% 115%, #1f7a55 var(--arc), #007a80 calc(1.75 * var(--arc) - 1px), transparent calc(1.75 * var(--arc))),
+    radial-gradient(circle at 100% 115%, #00708a calc(1.75 * var(--arc)), #0069a6 calc(2.6 * var(--arc) - 1px), transparent calc(2.6 * var(--arc))),
+    linear-gradient(100deg, #003760, #005a94 60%);
 }
 .cv-schedule > div + div {
   background:
@@ -387,7 +389,7 @@
   .cv-members { grid-template-columns: minmax(0, 1fr); margin-top: 24px; }
   .cv-member { padding: 12px 14px; }
   .cv-schedule { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 20px; }
-  .cv-schedule > div { padding: 20px 20px 8px; border-radius: 20px; }
+  .cv-schedule > div { --arc: 130px; padding: 20px 20px 8px; border-radius: 20px; }
   .cv-slot-note { font-size: 13.5px; }
   .cv-schedule h3 { font-size: 16px; }
   .cv-slot-title { font-size: 14.5px; }
