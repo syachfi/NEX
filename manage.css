@@ -210,6 +210,7 @@ html.scroll-page body {
 .mc-field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; }
 .mc-optional { font-style: normal; font-weight: 400; opacity: .6; }
 .mc-field input,
+.mc-field select,
 .mc-field textarea {
   width: 100%;
   padding: 11px 14px;
@@ -221,6 +222,7 @@ html.scroll-page body {
   resize: vertical;
 }
 .mc-field input:focus,
+.mc-field select:focus,
 .mc-field textarea:focus { outline: none; border-color: var(--nex-blue); box-shadow: 0 0 0 3px rgba(0, 98, 152, .12); }
 
 /* Upload progress: label and "45% · 120 MB dari 270 MB" above a green bar */

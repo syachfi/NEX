@@ -156,8 +156,21 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(14px, 1.6vw, 24px);
-  margin-top: 36px;
+  margin-top: 20px;
 }
+.cl-group { margin-top: 40px; }
+.cl-group + .cl-group { margin-top: 64px; }
+.cl-group-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 14px;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--nex-blue);
+}
+.cl-group-count { font-size: 14px; font-weight: 400; opacity: .75; }
 .cl-card {
   min-width: 0;
   display: flex;
@@ -191,7 +204,10 @@
 .cl-note { margin-top: 4px; font-size: 13px; line-height: 1.5; color: #44525e; }
 @media (max-width: 1000px) { .cl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) {
-  .cl-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 24px; }
+  .cl-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 14px; }
+  .cl-group { margin-top: 28px; }
+  .cl-group + .cl-group { margin-top: 44px; }
+  .cl-group-title { font-size: 20px; }
   .cl-card { gap: 14px; padding: 12px 14px 12px 12px; }
   .cl-frame { width: 64px; height: 64px; }
 }

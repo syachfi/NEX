@@ -3,13 +3,15 @@
  * NEX Community (community.html).
  *
  * The 26 communities of the "GMF Community" slides (17 Sport, 9 Art &
- * Hobby; no categories shown) are put in once per browser as posts of kind
+ * Hobby) are put in once per browser as posts of kind
  * "community" (NEXContent.seed). After that they are edited, removed or
  * added on Manage Content ▸ GMF Community. A community has: title (its
  * name), image (its logo; empty until one is uploaded) and description
- * (a short note, may be empty).
+ * (a short note, may be empty) and group (a key of GROUPS).
  *
  *   NEXCommunities.all()        → newest first; the starting list in slide order
+ *   NEXCommunities.GROUPS       → [{ key, title }], in the order of See All
+ *   NEXCommunities.group(p)     → the key of its group
  *   NEXCommunities.face(p)      → a slide's content (logo, name, note)
  *   NEXCommunities.card(p)      → a row card of the See All list
  *                                 (gmf-community.html)
@@ -25,11 +27,23 @@
     "GMF AeroAsia Futsal Club", "Black Eagle Shooting Club", "GMF E-Sport Community",
     "GMF Cycling Community", "GMF Archery Team", "GMF Ping Pong Community",
     "GMF Taekwondo", "GMF Volleyball", "GMF Catur", "GMF Billiard Club", "GMF Padel Club",
-    // Art & Hobby
+    // Art & Hobby (from ART_HOBBY_FROM on): hobby first, then art
     "Tamiya Mini 4WD GMF", "Board'N Pass Aero Guild", "English Community of GMF",
     "Under Sky Brewer Community", "GMF Motor Club", "Harmonise Music Community",
     "GMF Comedy Club", "GMF Fotografi", "GMF Choir",
   ];
+  const ART_HOBBY_FROM = 17;
+  const GROUPS = [
+    { key: "sport", title: "GMF Community - Sport" },
+    { key: "art-hobby", title: "GMF Community - Art & Hobby" },
+  ];
+  // Chosen on Manage Content. The starting list was put in without one:
+  // its group follows from its place in NAMES (the number in its id).
+  const group = (p) => {
+    if (GROUPS.some((g) => g.key === p.group)) return p.group;
+    const m = /^community-v1-(\d+)$/.exec(p.id);
+    return m && Number(m[1]) >= ART_HOBBY_FROM ? "art-hobby" : "sport";
+  };
   const today = () => {
     const d = new Date();
     return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
@@ -97,10 +111,10 @@
     const frame = el("div", "cl-frame");
     frame.append(logo(p));
     const body = el("div", "cl-body");
-    body.append(el("h2", "cl-name", p.title), el("p", "cl-note", p.description || NOTE_PLACEHOLDER));
+    body.append(el("h3", "cl-name", p.title), el("p", "cl-note", p.description || NOTE_PLACEHOLDER));
     c.append(frame, body);
     return c;
   };
 
-  window.NEXCommunities = { all, face, card };
+  window.NEXCommunities = { all, GROUPS, group, face, card };
 })();
