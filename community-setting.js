@@ -1,6 +1,6 @@
 /* Setting of one community (the button on community-view.html's welcome
-   card). Three tabs: Tampilan (cover, logo, name, founded, place), Tentang
-   (category, short note, About) and Member. "Simpan" saves all of
+   card). Four tabs: Tampilan (cover, logo, name, founded, place), Tentang
+   (category, short note, About), Schedule and Member. "Simpan" saves all of
    it to the community (components/content-store.js, this browser) and
    redraws the page. Adding and removing communities: Manage Content.
    Needs community-view.js (window.NEXCommunityPage) and
@@ -194,8 +194,85 @@
     e.stopPropagation();
   });
 
+  // ---------- Schedule ----------
+  let plan = { regular: [], events: [] }; // see components/communities.js
+  let planBefore = "";
+  const field = (label, control, cls) => {
+    const l = document.createElement("label");
+    l.className = "cs-field" + (cls ? " " + cls : "");
+    l.append(span("cs-label", label), control);
+    return l;
+  };
+  const drawSlots = (kind) => {
+    const ul = $('.cs-slots[data-list="' + kind + '"]');
+    ul.replaceChildren(...plan[kind].map((x, i) => {
+      const li = document.createElement("li");
+      li.className = "cs-slot";
+      const input = (key, type) => {
+        const n = document.createElement("input");
+        n.type = type;
+        n.value = x[key] || "";
+        if (type === "text") n.maxLength = 80;
+        n.dataset.key = key;
+        n.addEventListener("input", () => { x[key] = n.value; });
+        return n;
+      };
+      const select = (key, options, use) => {
+        const n = document.createElement("select");
+        n.append(...options.map(([v, text]) => new Option(text, v)));
+        n.value = x[key];
+        n.addEventListener("change", () => { x[key] = use(n.value); });
+        return n;
+      };
+      const del = document.createElement("button");
+      del.type = "button";
+      del.className = "cs-remove";
+      del.setAttribute("aria-label", "Hapus " + (x.title || "jadwal ini"));
+      del.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>';
+      del.addEventListener("click", () => {
+        plan[kind].splice(i, 1);
+        drawSlots(kind);
+        (ul.querySelectorAll(".cs-remove")[Math.min(i, plan[kind].length - 1)] || $('[data-add="' + kind + '"]')).focus();
+      });
+      li.append(field(kind === "events" ? "Nama acara" : "Nama kegiatan", input("title", "text"), "wide"), del);
+      if (kind === "events") {
+        const date = input("date", "date");
+        const past = span("cs-hint cs-past", "Sudah lewat, tidak tampil di halaman.");
+        const check = () => { past.hidden = !x.date || x.date >= C.inDays(0); };
+        date.addEventListener("input", check);
+        check();
+        li.append(field("Tanggal", date, "half"), field("Mulai", input("from", "time")), field("Selesai", input("to", "time")), field("Tempat", input("place", "text"), "full"), past);
+      } else {
+        // Monday first
+        const days = [1, 2, 3, 4, 5, 6, 0].map((n) => [n, C.DAYS[n]]);
+        li.append(field("Berulang", select("every", Object.entries(C.EVERY), String), "half"), field("Hari", select("day", days, Number), "half"),
+          field("Mulai", input("from", "time")), field("Selesai", input("to", "time")), field("Tempat", input("place", "text"), "half"));
+      }
+      return li;
+    }));
+  };
+  dialog.querySelectorAll("[data-add]").forEach((b) => b.addEventListener("click", () => {
+    const kind = b.dataset.add;
+    // On top, where it is seen; the page puts them in order
+    plan[kind].unshift({ title: "", place: f.place.value.trim(), ...(kind === "events" ? { date: "" } : { every: "week", day: 1 }), from: "", to: "" });
+    drawSlots(kind);
+    $('.cs-slots[data-list="' + kind + '"] input').focus();
+  }));
+  // The first thing that is not right: [kind, place in the list, field, why]
+  const planWrong = () => {
+    for (const kind of ["regular", "events"]) {
+      for (const [i, x] of plan[kind].entries()) {
+        if (!x.title.trim()) return [kind, i, "title", "Isi namanya, atau hapus jadwal ini."];
+        if (kind === "events" && !x.date) return [kind, i, "date", "Isi tanggal acaranya."];
+        if (x.to && !x.from) return [kind, i, "from", "Isi jam mulainya."];
+        if (x.to && x.to <= x.from) return [kind, i, "to", "Jam selesai harus setelah jam mulai."];
+      }
+    }
+    return null;
+  };
+
   // ---------- Open, close ----------
-  const state = () => JSON.stringify([cover, logo, members, ...["title", "founded", "place", "group", "description", "about"].map((k) => f[k].value)]);
+  const state = () => JSON.stringify([cover, logo, members, plan, ...["title", "founded", "place", "group", "description", "about"].map((k) => f[k].value)]);
   const open = () => {
     const p = C.get(page.id);
     const d = C.details(p);
@@ -209,6 +286,10 @@
     f.description.value = p.description || "";
     f.about.value = p.about || "";
     members = d.members.map((m) => ({ id: m.id || "", name: m.name, unit: m.unit || "", email: m.email || "", photo: m.photo || "", role: m.role }));
+    plan = JSON.parse(JSON.stringify(d.schedule));
+    planBefore = JSON.stringify(plan);
+    drawSlots("regular");
+    drawSlots("events");
     drawPictures();
     drawMembers();
     toggleFind(false);
@@ -241,12 +322,17 @@
     const text = (k) => f[k].value.trim();
     const wrong = (tab, field, why) => { show(tab); field.focus(); say(why, true); };
     if (!text("title")) return wrong("look", f.title, "Isi nama komunitasnya.");
+    const bad = planWrong();
+    if (bad) return wrong("plan", dialog.querySelectorAll('.cs-slots[data-list="' + bad[0] + '"] > li')[bad[1]].querySelector('[data-key="' + bad[2] + '"]'), bad[3]);
+    const tidy = (list) => list.map((x) => ({ ...x, title: x.title.trim(), place: x.place.trim() }));
+    // The example schedule is not saved as the community's own until changed
+    const own = JSON.stringify(plan) !== planBefore ? { schedule: { regular: tidy(plan.regular), events: tidy(plan.events) } } : {};
     saveBtn.disabled = true;
     try {
       store.update("community", page.id, {
         title: text("title"), image: logo, cover, founded: f.founded.value, place: text("place"),
         group: f.group.value, description: text("description"), about: text("about"),
-        members,
+        members, ...own,
       });
       page.render();
       dialog.close();

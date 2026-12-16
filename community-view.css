@@ -163,6 +163,14 @@
 .cs-who-about:empty { display: none; }
 .cs-mail { font-size: 12.5px; line-height: 1.4; overflow-wrap: anywhere; }
 .cs-people-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+/* Schedule: one meetup or event in a box */
+.cs-slots { display: grid; gap: 10px; list-style: none; }
+.cs-slots:empty { display: none; }
+.cs-slot { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; padding: 14px; border: 1px solid var(--line); border-radius: 12px; }
+.cs-slot .wide { grid-column: 1 / -1; padding-right: 44px; }
+.cs-slot .full, .cs-past { grid-column: 1 / -1; }
+.cs-slot .half { grid-column: span 2; }
+.cs-slot .cs-remove { position: absolute; top: 40px; right: 12px; }
 /* Add Member */
 .cs-find { display: grid; gap: 8px; padding: 12px; border-radius: 12px; background: #f2f7fa; }
 .cs-found { display: grid; gap: 4px; list-style: none; }
@@ -272,6 +280,36 @@
 .cv-section .article-grid { margin-top: 24px; }
 .cv-section .see-all { height: 38px; margin-top: 28px; padding: 0 18px 0 22px; gap: 8px; border-radius: 19px; font-size: 14px; line-height: 20px; }
 .cv-section .see-all img { width: 15px; height: 15px; }
+/* ---------- Schedule: a panel in the welcome card's colours with two lists.
+   A row: when (small), the name, and the place at the right ---------- */
+.cv-schedule {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px 64px;
+  width: 100%;
+  margin-top: 24px;
+  padding: 32px 40px 28px;
+  border-radius: 24px;
+  color: #fff;
+  background:
+    radial-gradient(50% 90% at 100% 0%, rgba(132, 189, 0, .4), transparent 70%),
+    linear-gradient(110deg, #003d64, #006298 60%, #0b7f86);
+}
+.cv-schedule h3 { font-size: 18px; font-weight: 700; line-height: 1.4; }
+.cv-slots { margin-top: 10px; list-style: none; }
+.cv-slot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 3px 20px;
+  padding: 14px 0;
+  border-top: 1px solid rgba(255, 255, 255, .28);
+}
+.cv-slot-when { grid-column: 1 / -1; font-size: 13px; line-height: 1.5; color: #d5e8f2; }
+.cv-slot-title { font-size: 15px; font-weight: 600; line-height: 1.45; overflow-wrap: anywhere; }
+.cv-slot-place { max-width: 180px; font-size: 14px; line-height: 1.55; text-align: right; overflow-wrap: anywhere; }
+.cv-slot-none { padding: 14px 0; border-top: 1px solid rgba(255, 255, 255, .28); font-size: 14px; line-height: 1.5; color: #d5e8f2; }
+@media (max-width: 800px) { .cv-schedule { grid-template-columns: minmax(0, 1fr); } }
+
 #members { padding-bottom: 96px; }
 .cv-members {
   display: grid;
@@ -334,6 +372,10 @@
   .cv-section .see-all { height: 34px; margin-top: 20px; padding: 0 12px 0 16px; font-size: 13px; }
   .cv-members { grid-template-columns: minmax(0, 1fr); margin-top: 24px; }
   .cv-member { padding: 12px 14px; }
+  .cv-schedule { gap: 28px; margin-top: 20px; padding: 22px 20px 14px; border-radius: 20px; }
+  .cv-schedule h3 { font-size: 16px; }
+  .cv-slot-title { font-size: 14.5px; }
+  .cv-slot-place { max-width: 120px; font-size: 13px; line-height: 1.6; }
   #members { padding-bottom: 64px; }
 }
 @media (max-width: 640px) {
@@ -345,6 +387,7 @@
   .cs-foot { flex-wrap: wrap; justify-content: flex-end; padding: 12px 18px; }
   .cs-msg:not(:empty) { flex-basis: 100%; }
   .cs-cover { height: 110px; }
+  .cs-slot { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   /* The role under the name */
   .cs-member { display: grid; grid-template-columns: 42px minmax(0, 1fr) 34px; gap: 8px 10px; padding: 10px 6px 10px 10px; }
   .cs-member .cs-role { grid-area: 2 / 2; }

@@ -123,7 +123,7 @@
   const href = (id) => "community-view.html?id=" + encodeURIComponent(id);
 
   // PLACEHOLDERS for what was not set yet: leader, members, place,
-  // founding date, About. The same for every community. Only
+  // founding date, About, schedule. The same for every community. Only
   // GMF Basketball has a photo (the one in the Figma frame).
   const COVERS = { "community-v1-2": "assets/community-basketball.jpg" };
   const ABOUT = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi sed ante non nisl tempus finibus. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.\n\nNemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit.";
@@ -138,12 +138,36 @@
   const ROLES = { leader: "Leader", vice: "Vice Leader", member: "Member" };
   // Saved before there were roles: p.leader, the leader's place in members
   const withRole = (p) => (m, i) => ({ ...m, role: ROLES[m.role] ? m.role : i === or(p.leader, 0) ? "leader" : "member" });
+  // Schedule: what comes back (regular) and what is on one date (events).
+  //   regular { title, place, every: a key of EVERY, day: 0 (Sunday)–6, from, to }
+  //   events  { title, place, date: "2026-12-31", from, to }   (times "17:00" or "")
+  const DAYS = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+  const EVERY = { week: "Setiap minggu", two: "2 minggu sekali", month: "Sebulan sekali" };
+  const inDays = (n) => {
+    const d = new Date();
+    d.setDate(d.getDate() + n);
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  };
+  const at = "GMF AeroAsia";
+  const SCHEDULE = () => ({
+    regular: [
+      { title: "Kumpul rutin", place: at, every: "week", day: 2, from: "17:00", to: "19:00" },
+      { title: "Kegiatan akhir pekan", place: at, every: "two", day: 6, from: "07:00", to: "09:00" },
+      { title: "Evaluasi bulanan", place: at, every: "month", day: 5, from: "16:30", to: "17:30" },
+    ],
+    events: [
+      { title: "Sambutan member baru", place: at, date: inDays(10), from: "16:00", to: "17:30" },
+      { title: "Community gathering", place: at, date: inDays(24), from: "08:00", to: "12:00" },
+      { title: "Kegiatan bersama antarkomunitas", place: at, date: inDays(45), from: "07:00", to: "11:00" },
+    ],
+  });
   const details = (p) => ({
     cover: or(p.cover, COVERS[p.id] || ""),
     place: or(p.place, "GMF AeroAsia"),
     founded: or(p.founded, "2026-12-16"),
     members: or(p.members, DUMMIES).map(withRole(p)), // { id (nopeg), name, unit, email, photo, role: a key of ROLES }
     about: ABOUT,
+    schedule: p.schedule || SCHEDULE(),
   });
 
   // A row card of the See All list: logo left, name and note right, its
@@ -159,5 +183,5 @@
     return c;
   };
 
-  window.NEXCommunities = { all, get, href, GROUPS, CATEGORIES, ROLES, DUMMIES, category, logo, face, details, card };
+  window.NEXCommunities = { all, get, href, GROUPS, CATEGORIES, ROLES, DUMMIES, DAYS, EVERY, inDays, category, logo, face, details, card };
 })();

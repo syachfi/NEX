@@ -89,6 +89,21 @@
       </a>
     </section>
 
+    <!-- What comes back every week or month, and what is on one date -->
+    <section class="lp-section cv-section" id="schedule" hidden>
+      <h2 class="lp-section-title">Schedule</h2>
+      <div class="cv-schedule">
+        <div>
+          <h3>Regular Meetup</h3>
+          <ul class="cv-slots cv-regular"></ul>
+        </div>
+        <div>
+          <h3>Upcoming Events</h3>
+          <ul class="cv-slots cv-events"></ul>
+        </div>
+      </div>
+    </section>
+
     <section class="lp-section cv-section" id="members" data-node-id="2646:1703" hidden>
       <h2 class="lp-section-title">Members</h2>
       <ul class="cv-members"></ul>
@@ -97,7 +112,7 @@
 
   <p class="cv-toast" role="status"></p>
 
-  <!-- Setting: everything of this community that can be changed, in three
+  <!-- Setting: everything of this community that can be changed, in four
        tabs (community-setting.js) -->
   <dialog class="cv-dialog" aria-labelledby="cv-dialog-title">
     <form class="cs-form" novalidate>
@@ -110,6 +125,7 @@
       <div class="cs-tabs" role="tablist" aria-label="Bagian">
         <button class="cs-tab" type="button" role="tab" data-tab="look" id="cs-tab-look" aria-controls="cs-look">Tampilan</button>
         <button class="cs-tab" type="button" role="tab" data-tab="about" id="cs-tab-about" aria-controls="cs-about">Tentang</button>
+        <button class="cs-tab" type="button" role="tab" data-tab="plan" id="cs-tab-plan" aria-controls="cs-plan">Schedule</button>
         <button class="cs-tab" type="button" role="tab" data-tab="people" id="cs-tab-people" aria-controls="cs-people">Member</button>
       </div>
 
@@ -167,6 +183,25 @@
             <span class="cs-label">About</span>
             <textarea name="about" rows="9" placeholder="Deskripsi lengkap komunitas, tampil di halaman ini. Untuk paragraf baru, beri satu baris kosong."></textarea>
           </label>
+        </div>
+
+        <div class="cs-panel" id="cs-plan" role="tabpanel" aria-labelledby="cs-tab-plan" hidden>
+          <div class="cs-field">
+            <div class="cs-people-head">
+              <span class="cs-label">Regular Meetup</span>
+              <button class="cs-add" type="button" data-add="regular">+ Add Meetup</button>
+            </div>
+            <span class="cs-hint">Kegiatan yang berulang, misalnya latihan tiap minggu.</span>
+            <ul class="cs-slots" data-list="regular"></ul>
+          </div>
+          <div class="cs-field">
+            <div class="cs-people-head">
+              <span class="cs-label">Upcoming Events</span>
+              <button class="cs-add" type="button" data-add="events">+ Add Event</button>
+            </div>
+            <span class="cs-hint">Acara pada satu tanggal. Setelah tanggalnya lewat, otomatis tidak tampil lagi di halaman.</span>
+            <ul class="cs-slots" data-list="events"></ul>
+          </div>
         </div>
 
         <div class="cs-panel" id="cs-people" role="tabpanel" aria-labelledby="cs-tab-people" hidden>

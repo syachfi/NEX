@@ -1,5 +1,5 @@
 /* One community (community-view.html?id=…). What is not set yet (leader,
-   members, place, founding date, About) shows placeholders
+   members, place, founding date, About, schedule) shows placeholders
    (NEXCommunities.details); all of it is edited with "Setting"
    (community-setting.js). Runs before learning.js, which fills the Recent
    Activities cards. */
@@ -55,6 +55,21 @@
     // About: its own long text, not the short note of the cards. An empty
     // line starts a new paragraph.
     $(".cv-about-text").replaceChildren(...(p.about || d.about).split(/\n\s*\n/).map((t) => el("p", "", t.trim())));
+    // Schedule: meetups from Monday to Sunday, events by date (past ones are
+    // left out)
+    const hours = (x) => [x.from, x.to].filter(Boolean).map((t) => t.replace(":", ".")).join("–");
+    const often = (x) => (x.every === "week" ? "Setiap " + C.DAYS[x.day] : C.DAYS[x.day] + ", " + C.EVERY[x.every].toLowerCase());
+    const fill = (sel, list, when, none) => $(sel).replaceChildren(...(list.length ? list.map((x) => {
+      const li = el("li", "cv-slot");
+      li.append(el("p", "cv-slot-when", [when(x), hours(x)].filter(Boolean).join(" · ")), el("p", "cv-slot-title", x.title), el("p", "cv-slot-place", x.place));
+      return li;
+    }) : [el("li", "cv-slot-none", none)]));
+    const by = (key) => (a, b) => (key(a) < key(b) ? -1 : key(a) > key(b) ? 1 : 0);
+    const regular = [...d.schedule.regular].sort(by((x) => ((x.day + 6) % 7) + x.from));
+    const events = d.schedule.events.filter((x) => x.date >= C.inDays(0)).sort(by((x) => x.date + x.from));
+    $("#schedule").hidden = !regular.length && !events.length;
+    fill(".cv-regular", regular, often, "Belum ada kegiatan rutin.");
+    fill(".cv-events", events, (x) => window.NEXContent.formatDate(x.date), "Belum ada acara yang akan datang.");
     // Members: the leader first, then vice leaders, then the others
     const order = Object.keys(C.ROLES).flatMap((r) => d.members.filter((m) => m.role === r));
     $("#members").hidden = !order.length;
