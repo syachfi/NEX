@@ -186,7 +186,8 @@
       </div>
     </section>
 
-    <!-- Recent Activities (NEX Community): the same as Article: picture, title and the full text -->
+    <!-- Recent Activities (NEX Community): the same as Article: picture, title and the full text,
+         and the community it belongs to (also shown on that community's page) -->
     <section class="mc-panel" id="panel-activity" role="tabpanel" aria-labelledby="tab-activity" data-kind="activity" hidden>
       <form class="mc-form" novalidate>
         <h2 class="mc-form-title">Upload Recent Activity</h2>
@@ -202,6 +203,10 @@
         <label class="mc-field">
           <span>Judul</span>
           <input type="text" name="title" maxlength="140" placeholder="Judul aktivitas" required />
+        </label>
+        <label class="mc-field">
+          <span>Komunitas <em class="mc-optional">(boleh dikosongkan)</em></span>
+          <select name="community"><option value="">Bukan dari komunitas tertentu</option></select>
         </label>
         <label class="mc-field">
           <span>Isi</span>

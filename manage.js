@@ -13,8 +13,20 @@
   const tabs = [...document.querySelectorAll(".mc-tab")];
   const panels = [...document.querySelectorAll(".mc-panel")];
 
+  // Recent Activities ▸ Komunitas: the communities as they are now (they may
+  // have been changed on the GMF Community tab)
+  const fillCommunities = () => {
+    const sel = document.querySelector('#panel-activity [name="community"]');
+    const was = sel.value;
+    sel.length = 1;
+    NEXCommunities.all().forEach((p) => sel.add(new Option(p.title, p.id)));
+    sel.value = was;
+    if (sel.selectedIndex < 0) sel.value = "";
+  };
+
   // ---------- Tabs (the open one is kept in ?tab=… for reloads) ----------
   const show = (name) => {
+    if (name === "activity") fillCommunities();
     tabs.forEach((t) => {
       const on = t.dataset.tab === name;
       t.setAttribute("aria-selected", String(on));
@@ -51,7 +63,7 @@
     // GMF Community (NEX Community): logo (may be empty), name, category, note
     community:     { fields: ["title", "group", "description"], optional: ["description"], main: "title", sub: "community", thumb: "logo", missing: "Isi nama dan pilih kategori komunitasnya.", imageOptional: true },
     // Recent Activities (NEX Community): the same as Article
-    activity:      { fields: ["title", "body"],    main: "title", sub: "body",    thumb: "article", missing: "Isi judul dan isinya.", byAccount: true },
+    activity:      { fields: ["title", "community", "body"], optional: ["community"],    main: "title", sub: "body",    thumb: "article", missing: "Isi judul dan isinya.", byAccount: true },
     bestPractice:  { fields: ["caption", "description"], optional: ["description"], main: "caption", sub: "byline", thumb: "bp", missing: "Isi caption-nya.", byAccount: true },
     inspirational: { fields: ["title", "description"], optional: ["description"], main: "title", sub: "byline", thumb: "is", missing: "Isi judulnya.", video: true, byAccount: true },
     // Retirement Stories: videos like Inspirational. "Diunggah oleh" is typed

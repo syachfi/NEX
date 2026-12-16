@@ -69,7 +69,9 @@
   document.querySelectorAll(".article-grid").forEach((grid) => {
     const A = (window.NEXTextPosts || {})[grid.dataset.kind || "article"];
     if (!A) return;
-    const list = A.all();
+    // data-community (community-view.html): only that community's activities
+    const only = grid.dataset.community;
+    const list = A.all().filter((p) => !only || p.community === only);
     if (!list.length) {
       // Three grey cards: picture, date, 2-line title, 3-line text
       grid.classList.add("ghost");
@@ -130,6 +132,7 @@
       const s = el("article", "bp-slide");
       s.dataset.date = p.date;
       s.dataset.caption = p.title; // read out by screen readers
+      s.dataset.href = CM.href(p.id); // the middle one opens its page
       s.post = p;
       s.appendChild(CM.face(p));
       stage0.insertBefore(s, arrow);

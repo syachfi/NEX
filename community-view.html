@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-page">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEX – GMF Community</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="components/header.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="article.css" />
+  <link rel="stylesheet" href="learning.css" />
+  <link rel="stylesheet" href="community.css" />
+  <link rel="stylesheet" href="community-view.css" />
+</head>
+<body>
+  <!-- One community (community-view.html?id=…), opened from the GMF
+       Community carousel and its See All list. Structure from Figma's
+       "NEX Community - Community Home" (2646:1627): welcome card, About and
+       Leader Profile, Recent Activities, Members; the look is this site's.
+       Left out for now: Follow and Edit buttons, IG Feeds.
+       Filled by community-view.js. -->
+  <nex-header active="community" sticky></nex-header>
+
+  <main data-node-id="2646:1627">
+    <div class="ap cv-top">
+      <nav class="ap-crumbs" aria-label="Lokasi">
+        <a href="community.html">NEX Community</a>
+        <span aria-hidden="true">›</span>
+        <a href="gmf-community.html">GMF Community</a>
+        <span aria-hidden="true">›</span>
+        <span class="cv-crumb-now" aria-current="page"></span>
+      </nav>
+
+      <div class="ap-empty cv-missing" hidden>
+        <p class="ap-empty-title">Komunitas tidak ditemukan</p>
+        <p class="ap-empty-text">Mungkin sudah dihapus, atau ditambahkan di browser lain.</p>
+        <a class="ap-empty-clear" href="gmf-community.html">Lihat semua komunitas</a>
+      </div>
+
+      <section class="cv-hero" data-node-id="2646:1648" hidden>
+        <div class="cv-logo"></div>
+        <div class="cv-welcome">
+          <h1><span>Welcome to</span> <strong class="cv-name"></strong></h1>
+          <ul class="cv-facts">
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5" /><path d="M2.5 19.5c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M15.5 4.9a3.5 3.5 0 0 1 0 6.2M18 13.9c2.1.8 3.5 2.8 3.5 5.6" /></svg>
+              <span class="cv-count"></span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" /><path d="M3.5 10h17M8 2.8v4M16 2.8v4" /></svg>
+              <span>Founded at <time class="cv-founded"></time></span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.5s7-6.3 7-11.6a7 7 0 1 0-14 0c0 5.3 7 11.6 7 11.6z" /><circle cx="12" cy="9.8" r="2.6" /></svg>
+              <span class="cv-place"></span>
+            </li>
+          </ul>
+        </div>
+        <div class="cv-leader">
+          <p class="cv-leader-label">Leader</p>
+          <span class="cv-avatar" aria-hidden="true"></span>
+          <div>
+            <p class="cv-leader-name"></p>
+            <p class="cv-leader-mail"></p>
+          </div>
+        </div>
+      </section>
+
+      <div class="cv-about" data-node-id="2646:1669" hidden>
+        <section>
+          <h2><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v5.5M12 7.6v.1" /></svg>About</h2>
+          <p class="cv-about-text"></p>
+        </section>
+        <section>
+          <h2><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v5.5M12 7.6v.1" /></svg>Leader Profile</h2>
+          <p class="cv-leader-text"></p>
+        </section>
+      </div>
+    </div>
+
+    <!-- The activities whose "Komunitas" on Manage Content is this one;
+         grey cards while there is none -->
+    <section class="lp-section cv-section" id="recent-activities" hidden>
+      <h2 class="lp-section-title">Recent Activities</h2>
+      <div class="article-grid" data-kind="activity"></div>
+      <a class="see-all" href="activity.html">
+        <span>See All</span>
+        <img src="assets/icon-arrow-right.png" alt="" />
+      </a>
+    </section>
+
+    <section class="lp-section cv-section" id="members" data-node-id="2646:1703" hidden>
+      <h2 class="lp-section-title">Members</h2>
+      <ul class="cv-members"></ul>
+    </section>
+  </main>
+
+  <script src="components/header.js"></script>
+  <script src="components/content-store.js"></script>
+  <script src="components/articles.js"></script>
+  <script src="components/communities.js"></script>
+  <script src="community-view.js"></script>
+  <script src="learning.js"></script>
+</body>
+</html>

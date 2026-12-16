@@ -19,6 +19,10 @@
  *   NEXCommunities.card(p)      → a row card of the See All list
  *                                 (gmf-community.html)
  *
+ *   NEXCommunities.get(id), .href(id) → one community, the link to its page
+ *   NEXCommunities.logo(p)      → its logo, or its initials
+ *   NEXCommunities.details(p)   → the rest of its page (community-view.html)
+ *
  * Needs components/content-store.js first.
  */
 (function () {
@@ -113,10 +117,28 @@
     return box;
   };
 
+  const get = (id) => all().find((p) => p.id === id);
+  const href = (id) => "community-view.html?id=" + encodeURIComponent(id);
+
+  // PLACEHOLDERS for what a community does not have yet: leader, members,
+  // place, founding date, long texts. The same for every community. Only
+  // GMF Basketball has a photo (the one in the Figma frame).
+  const COVERS = { "community-v1-2": "assets/community-basketball.jpg" };
+  const LOREM = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi sed ante non nisl tempus finibus. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.";
+  const details = (p) => ({
+    cover: COVERS[p.id] || "",
+    place: "GMF AeroAsia",
+    founded: "2026-12-16",
+    leader: { name: "John Doe", email: "john.doe@gmf-aeroasia.co.id" },
+    members: Array.from({ length: 12 }, (_, i) => ({ name: i % 2 ? "Jane Doe" : "John Doe", role: i ? "Member" : "Leader" })),
+    lorem: LOREM,
+  });
+
   // A row card of the See All list: logo left, name and note right, its
-  // category on a label in the top right corner
+  // category on a label in the top right corner; opens its page
   const card = (p) => {
-    const c = el("article", "cl-card");
+    const c = el("a", "cl-card");
+    c.href = href(p.id);
     const frame = el("div", "cl-frame");
     frame.append(logo(p));
     const body = el("div", "cl-body");
@@ -125,5 +147,5 @@
     return c;
   };
 
-  window.NEXCommunities = { all, GROUPS, CATEGORIES, category, face, card };
+  window.NEXCommunities = { all, get, href, GROUPS, CATEGORIES, category, logo, face, details, card };
 })();

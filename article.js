@@ -13,7 +13,17 @@
   const KIND = cfg.kind || "article";
   const NOUN = cfg.noun || "artikel";
   const A = window.NEXTextPosts[KIND]; // uploads (components/articles.js)
-  const all = A.all();
+  // activity.html?community=…: only that community's activities, with the
+  // community in the path at the top
+  const com = KIND === "activity" && window.NEXCommunities && NEXCommunities.get(new URLSearchParams(location.search).get("community"));
+  const all = A.all().filter((p) => !com || p.community === com.id);
+  if (com) {
+    const here = document.querySelector('.ap-crumbs [aria-current="page"]');
+    const link = document.createElement("a");
+    link.href = NEXCommunities.href(com.id);
+    link.textContent = com.title;
+    here.before(link, here.previousElementSibling.cloneNode(true));
+  }
 
   const grid = document.querySelector(".ap-grid");
   const pages = document.querySelector(".ap-pages");

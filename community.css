@@ -181,6 +181,13 @@
   border: 1px solid #e3e9ee;
   border-radius: 14px;
   background: #fff;
+  text-decoration: none;
+  transition: border-color .25s ease, box-shadow .25s ease;
+}
+.cl-card:focus-visible { outline: 2px solid var(--nex-blue); outline-offset: 3px; }
+@media (hover: hover) {
+  .cl-card:hover { border-color: #b9cfde; box-shadow: 0 8px 24px rgba(0, 61, 100, .09); }
+  .cl-card:hover .cl-name { text-decoration-color: #84bd00; }
 }
 .cl-frame {
   flex: none;
@@ -214,7 +221,7 @@
   -webkit-line-clamp: 2;
   overflow: hidden;
 }
-.cl-name { font-size: 15px; font-weight: 600; line-height: 1.35; color: var(--nex-blue); }
+.cl-name { font-size: 15px; font-weight: 600; line-height: 1.35; color: var(--nex-blue); text-decoration: underline 2px transparent; text-underline-offset: 4px; transition: text-decoration-color .25s ease; }
 .cl-note { margin-top: 4px; font-size: 13px; line-height: 1.5; color: #44525e; }
 @media (max-width: 1000px) { .cl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) {

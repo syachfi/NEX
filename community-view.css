@@ -1,0 +1,153 @@
+/* ==========================================================================
+   One community (community-view.html). Structure from Figma's "Community
+   Home" (2646:1627); page top from article.css, sections from learning.css.
+   ========================================================================== */
+.cv-top { padding-bottom: 0; }
+.cv-top [hidden], .cv-section[hidden] { display: none; }
+
+/* ---------- Welcome card: facts bottom left, logo top right, leader bottom
+   right. Photo when the community has one, else NEX blue to teal. ---------- */
+.cv-hero {
+  position: relative;
+  display: grid;
+  grid-template: "logo logo" auto "welcome leader" 1fr / minmax(0, 1fr) auto;
+  gap: 24px;
+  min-height: 440px;
+  margin-top: 24px;
+  padding: 36px 40px;
+  border-radius: 24px;
+  color: #fff;
+  background:
+    radial-gradient(60% 90% at 100% 0%, rgba(132, 189, 0, .55), transparent 70%),
+    linear-gradient(110deg, #003d64, #006298 55%, #0b7f86);
+  overflow: hidden;
+}
+/* Dark blue over the photo, so the white text stays readable on it */
+.cv-hero.has-photo {
+  background:
+    linear-gradient(to top, rgba(0, 40, 70, .72), rgba(0, 40, 70, 0) 65%),
+    linear-gradient(to right, rgba(0, 40, 70, .78), rgba(0, 40, 70, .05) 70%),
+    var(--photo) center / cover;
+}
+.cv-logo {
+  grid-area: logo;
+  justify-self: end;
+  width: 112px;
+  height: 112px;
+  border-radius: 18px;
+  background: #fff;
+  overflow: hidden;
+}
+.cv-logo .cm-logo { display: block; width: 100%; height: 100%; object-fit: contain; }
+.cv-logo .cm-mono { height: 100%; font-size: 38px; }
+.cv-welcome { grid-area: welcome; align-self: end; min-width: 0; }
+.cv-welcome h1 { font-weight: 600; }
+.cv-welcome h1 span { display: block; font-size: 30px; line-height: 1.25; }
+.cv-name {
+  display: block;
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1.15;
+  overflow-wrap: break-word;
+}
+.cv-facts { display: grid; gap: 12px; margin-top: 22px; list-style: none; font-size: 16px; line-height: 24px; }
+.cv-facts li { display: flex; align-items: center; gap: 12px; }
+.cv-facts svg,
+.cv-about svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cv-leader { grid-area: leader; align-self: end; display: grid; justify-items: end; gap: 12px; text-align: right; }
+.cv-leader-label { font-size: 18px; font-weight: 700; }
+.cv-leader-name { font-size: 17px; font-weight: 600; line-height: 1.4; }
+.cv-leader-mail { font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
+.cv-avatar {
+  flex: none;
+  display: block;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #dcebf4;
+  overflow: hidden;
+}
+.cv-avatar svg { display: block; width: 100%; height: 100%; fill: #7fa9c4; }
+.cv-leader .cv-avatar { width: 64px; height: 64px; }
+
+/* ---------- About | Leader Profile ---------- */
+.cv-about {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px clamp(32px, 4.5vw, 64px);
+  margin-top: 48px;
+}
+.cv-about h2 { display: flex; align-items: center; gap: 10px; font-size: 26px; font-weight: 600; line-height: 1.3; }
+.cv-about svg { width: 28px; height: 28px; color: #84bd00; }
+.cv-about p { margin-top: 12px; font-size: 15px; line-height: 1.75; color: #2b3a45; white-space: pre-line; }
+
+/* ---------- Members: 3 a row ---------- */
+#members { min-height: 0; padding-bottom: 96px; }
+.cv-members {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 1.6vw, 24px);
+  width: 100%;
+  margin-top: calc(36 * var(--s));
+  list-style: none;
+}
+.cv-member {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  padding: 16px 20px;
+  border: 1px solid #e3e9ee;
+  border-radius: 14px;
+  background: #fff;
+}
+.cv-member > div { min-width: 0; }
+.cv-member-name { font-size: 16px; font-weight: 600; line-height: 1.4; }
+.cv-member-role { font-size: 13px; line-height: 1.5; color: #44525e; }
+
+@media (max-width: 1000px) { .cv-members { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  .cv-top .ap-crumbs { flex-wrap: wrap; }
+  .cv-hero {
+    grid-template: "logo" auto "welcome" auto "leader" auto / minmax(0, 1fr);
+    gap: 20px;
+    min-height: 0;
+    margin-top: 16px;
+    padding: 24px 22px;
+    border-radius: 20px;
+  }
+  .cv-hero.has-photo { background: linear-gradient(to top, rgba(0, 40, 70, .88), rgba(0, 40, 70, .6) 70%, rgba(0, 40, 70, .2)), var(--photo) center / cover; }
+  .cv-logo { justify-self: start; width: 84px; height: 84px; border-radius: 14px; }
+  .cv-logo .cm-mono { font-size: 28px; }
+  .cv-welcome h1 span { font-size: 20px; }
+  .cv-name { font-size: 32px; }
+  .cv-facts { margin-top: 16px; gap: 8px; font-size: 14px; }
+  .cv-facts svg { width: 20px; height: 20px; }
+  .cv-leader {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    justify-items: start;
+    gap: 8px 12px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, .3);
+    text-align: left;
+  }
+  .cv-leader-label { grid-column: 1 / -1; font-size: 14px; }
+  .cv-leader .cv-avatar { width: 48px; height: 48px; }
+  .cv-about { grid-template-columns: minmax(0, 1fr); margin-top: 32px; }
+  .cv-about h2 { font-size: 20px; }
+  .cv-about svg { width: 24px; height: 24px; }
+  .cv-about p { margin-top: 8px; font-size: 14px; }
+  .cv-members { grid-template-columns: minmax(0, 1fr); margin-top: 24px; }
+  .cv-member { padding: 12px 14px; }
+  #members { padding-bottom: 64px; }
+}
