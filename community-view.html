@@ -202,11 +202,18 @@
             <span class="cs-hint">Acara pada satu tanggal. Setelah tanggalnya lewat, otomatis pindah ke Archive.</span>
             <ul class="cs-slots" data-list="events"></ul>
           </div>
-          <!-- Past events: only here for now, not on the page (undecided) -->
-          <div class="cs-field cs-archive" hidden>
-            <span class="cs-label">Archive <span class="cs-archive-count"></span></span>
-            <span class="cs-hint">Acara yang sudah lewat. Tidak tampil di halaman komunitas.</span>
-            <ul class="cs-slots" data-list="archive"></ul>
+          <!-- Past events, to look at only: here for now, not on the page
+               (undecided) -->
+          <div class="cs-field">
+            <button class="cs-add cs-archive" type="button" aria-expanded="false" aria-controls="cs-archived">
+              Archive <span class="cs-archive-count"></span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+            </button>
+            <div class="cs-archived" id="cs-archived" hidden>
+              <span class="cs-hint">Acara yang sudah lewat, tidak bisa diubah. Terhapus permanen setahun setelah tanggalnya.</span>
+              <ul class="cs-slots"></ul>
+              <p class="cs-none">Belum ada acara yang lewat.</p>
+            </div>
           </div>
         </div>
 

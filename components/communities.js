@@ -174,6 +174,16 @@
     if (last >= 2 && at[last] - at[0] === last) return names[0] + "–" + names[last];
     return names.join(", ");
   };
+  // An event is kept for a year after its date (Archive on Setting ▸
+  // Schedule), then deleted for good
+  const yearAgo = inDays(0).replace(/^\d+/, (y) => y - 1);
+  all().forEach((p) => {
+    const events = p.schedule && p.schedule.events.filter((x) => x.date > yearAgo);
+    if (!events || events.length === p.schedule.events.length) return;
+    try {
+      store.update("community", p.id, { schedule: { ...p.schedule, events } });
+    } catch (e) { /* storage not writable: again next time */ }
+  });
   const details = (p) => ({
     cover: or(p.cover, COVERS[p.id] || ""),
     place: or(p.place, "GMF AeroAsia"),

@@ -199,18 +199,44 @@
   let planBefore = "";
   // A short row each; "Edit" opens its fields in place, one at a time
   let opened = null;
-  // Three lists: events whose date has passed stand in the archive, the
-  // latest first (they stay in plan.events: a new date brings them back)
   const isPast = (x) => !!x.date && x.date < C.inDays(0);
-  const LISTS = {
-    regular: () => plan.regular,
-    events: () => plan.events.filter((x) => !isPast(x)),
-    archive: () => plan.events.filter(isPast).sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0)),
+  // Saved events whose date has passed: apart from the plan, to look at
+  // only (deleted after a year, see components/communities.js)
+  let archive = [];
+  const archiveBtn = $(".cs-archive");
+  const archiveBox = $(".cs-archived");
+  const showArchive = (on) => {
+    archiveBox.hidden = !on;
+    archiveBtn.setAttribute("aria-expanded", String(on));
   };
+  archiveBtn.addEventListener("click", () => {
+    showArchive(archiveBox.hidden);
+    if (!archiveBox.hidden) archiveBox.scrollIntoView({ block: "nearest" });
+  });
+  const summary = (x) => {
+    const text = document.createElement("div");
+    text.className = "cs-who";
+    text.append(span("cs-who-name", x.title.trim() || "Belum diberi nama"), page.when(x), span("cs-who-about", x.place));
+    return text;
+  };
+  const drawArchive = () => {
+    $(".cs-archive-count").textContent = "(" + archive.length + ")";
+    archiveBox.querySelector(".cs-none").hidden = archive.length > 0;
+    archiveBox.querySelector(".cs-slots").replaceChildren(...archive.map((x) => {
+      const li = document.createElement("li");
+      li.className = "cs-slot-row";
+      const text = summary(x);
+      if (x.note) text.append(span("cs-who-about cs-slot-note", x.note));
+      li.append(text);
+      return li;
+    }));
+  };
+  const PAST = "Tanggal ini sudah lewat. Setelah disimpan, acaranya masuk Archive dan tidak bisa diubah lagi.";
   const slotOf = (x) => [...dialog.querySelectorAll(".cs-slots > li")].find((li) => li.planItem === x);
   const openSlot = (x) => {
     opened = x;
-    Object.keys(LISTS).forEach(drawSlots);
+    drawSlots("regular");
+    drawSlots("events");
   };
   const field = (label, control, cls) => {
     const l = document.createElement("label");
@@ -218,15 +244,9 @@
     l.append(span("cs-label", label), control);
     return l;
   };
-  const drawSlots = (name) => {
-    const ul = $('.cs-slots[data-list="' + name + '"]');
-    const kind = name === "regular" ? "regular" : "events";
-    const items = LISTS[name]();
-    if (name === "archive") {
-      $(".cs-archive").hidden = !items.length;
-      $(".cs-archive-count").textContent = "(" + items.length + ")";
-    }
-    ul.replaceChildren(...items.map((x, i) => {
+  const drawSlots = (kind) => {
+    const ul = $('.cs-slots[data-list="' + kind + '"]');
+    ul.replaceChildren(...plan[kind].map((x, i) => {
       const li = document.createElement("li");
       li.planItem = x;
       li.className = "cs-slot";
@@ -254,15 +274,14 @@
       del.setAttribute("aria-label", "Hapus " + (x.title || "jadwal ini"));
       del.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>';
       del.addEventListener("click", () => {
-        plan[kind].splice(plan[kind].indexOf(x), 1);
-        drawSlots(name);
-        (ul.querySelectorAll(".cs-remove")[Math.min(i, items.length - 2)] || $('[data-add="' + kind + '"]')).focus();
+        plan[kind].splice(i, 1);
+        drawSlots(kind);
+        (ul.querySelectorAll(".cs-remove")[Math.min(i, plan[kind].length - 1)] || $('[data-add="' + kind + '"]')).focus();
       });
       if (x !== opened) {
         li.className = "cs-slot-row";
-        const text = document.createElement("div");
-        text.className = "cs-who";
-        text.append(span("cs-who-name", x.title.trim() || "Belum diberi nama"), page.when(x), span("cs-who-about", x.place));
+        const text = summary(x);
+        if (isPast(x)) text.append(span("cs-hint", PAST));
         const edit = document.createElement("button");
         edit.type = "button";
         edit.className = "cs-edit";
@@ -284,12 +303,12 @@
       done.textContent = "OK";
       done.addEventListener("click", () => {
         openSlot(null);
-        slotOf(x).querySelector(".cs-edit").focus(); // maybe in the other list now
+        slotOf(x).querySelector(".cs-edit").focus();
       });
       li.append(field(kind === "events" ? "Nama acara" : "Nama kegiatan", input("title", "text"), "wide"), del);
       if (kind === "events") {
         const date = input("date", "date");
-        const past = span("cs-hint cs-past", "Tanggal ini sudah lewat, jadi acaranya masuk Archive.");
+        const past = span("cs-hint cs-past", PAST);
         const check = () => { past.hidden = !isPast(x); };
         date.addEventListener("input", check);
         check();
@@ -361,6 +380,10 @@
     f.about.value = p.about || "";
     members = d.members.map((m) => ({ id: m.id || "", name: m.name, unit: m.unit || "", email: m.email || "", photo: m.photo || "", role: m.role }));
     plan = JSON.parse(JSON.stringify(d.schedule));
+    archive = plan.events.filter(isPast).sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+    plan.events = plan.events.filter((x) => !isPast(x));
+    drawArchive();
+    showArchive(false);
     planBefore = JSON.stringify(plan);
     openSlot(null);
     drawPictures();
@@ -402,7 +425,7 @@
     }
     const tidy = (list) => list.map((x) => ({ ...x, title: x.title.trim(), place: x.place.trim(), ...(x.note === undefined ? {} : { note: x.note.trim() }) }));
     // The example schedule is not saved as the community's own until changed
-    const own = JSON.stringify(plan) !== planBefore ? { schedule: { regular: tidy(plan.regular), events: tidy(plan.events) } } : {};
+    const own = JSON.stringify(plan) !== planBefore ? { schedule: { regular: tidy(plan.regular), events: [...tidy(plan.events), ...archive] } } : {};
     saveBtn.disabled = true;
     try {
       store.update("community", page.id, {

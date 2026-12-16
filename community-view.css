@@ -174,6 +174,12 @@
 .cs-edit { flex: none; min-height: 34px; padding: 0 16px; border: 1px solid var(--line); border-radius: 17px; background: #fff; font: 600 13px/1 var(--font); color: var(--nex-blue); cursor: pointer; }
 .cs-done { grid-column: 1 / -1; justify-self: end; min-width: 72px; }
 @media (hover: hover) { .cs-edit:hover { border-color: var(--nex-blue); background: #f2f7fa; } }
+.cs-slot-note { white-space: pre-line; overflow-wrap: anywhere; }
+.cs-archive { gap: 5px; }
+.cs-archive svg { width: 16px; height: 16px; margin-right: -4px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: rotate .2s ease; }
+.cs-archive[aria-expanded="true"] svg { rotate: 180deg; }
+.cs-archived { display: grid; gap: 8px; }
+.cs-archived .cs-slot-row { background: #f5f7f9; }
 .cs-slot .wide { grid-column: 1 / -1; padding-right: 44px; }
 .cs-slot .full, .cs-past { grid-column: 1 / -1; }
 .cs-slot .half { grid-column: span 2; }
