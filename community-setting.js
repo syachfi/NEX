@@ -203,16 +203,13 @@
   // Saved events whose date has passed: apart from the plan, to look at
   // only (deleted after a year, see components/communities.js)
   let archive = [];
-  const archiveBtn = $(".cs-archive");
-  const archiveBox = $(".cs-archived");
-  const showArchive = (on) => {
-    archiveBox.hidden = !on;
-    archiveBtn.setAttribute("aria-expanded", String(on));
-  };
-  archiveBtn.addEventListener("click", () => {
-    showArchive(archiveBox.hidden);
-    if (!archiveBox.hidden) archiveBox.scrollIntoView({ block: "nearest" });
+  const archiveBox = document.querySelector(".cv-archive"); // a window over this one
+  $(".cs-archive").addEventListener("click", () => {
+    archiveBox.showModal();
+    archiveBox.querySelector(".cv-archive-body").scrollTop = 0;
   });
+  archiveBox.querySelector(".cv-dialog-close").addEventListener("click", () => archiveBox.close());
+  archiveBox.addEventListener("click", (e) => { if (e.target === archiveBox) archiveBox.close(); }); // beside it
   const summary = (x) => {
     const text = document.createElement("div");
     text.className = "cs-who";
@@ -383,7 +380,6 @@
     archive = plan.events.filter(isPast).sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
     plan.events = plan.events.filter((x) => !isPast(x));
     drawArchive();
-    showArchive(false);
     planBefore = JSON.stringify(plan);
     openSlot(null);
     drawPictures();

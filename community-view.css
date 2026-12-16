@@ -175,11 +175,24 @@
 .cs-done { grid-column: 1 / -1; justify-self: end; min-width: 72px; }
 @media (hover: hover) { .cs-edit:hover { border-color: var(--nex-blue); background: #f2f7fa; } }
 .cs-slot-note { white-space: pre-line; overflow-wrap: anywhere; }
-.cs-archive { gap: 5px; }
-.cs-archive svg { width: 16px; height: 16px; margin-right: -4px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: rotate .2s ease; }
-.cs-archive[aria-expanded="true"] svg { rotate: 180deg; }
-.cs-archived { display: grid; gap: 8px; }
-.cs-archived .cs-slot-row { background: #f5f7f9; }
+.cs-archive { gap: 7px; }
+.cs-archive svg { width: 17px; height: 17px; margin-left: -2px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+/* Archive: a smaller window over Setting, as tall as its list */
+.cv-archive {
+  --line: rgba(0, 98, 152, .2);
+  width: min(540px, calc(100vw - 32px));
+  max-height: min(600px, calc(100vh - 64px));
+  margin: auto;
+  border: 0;
+  border-radius: 20px;
+  color: var(--nex-blue);
+  overflow: hidden;
+}
+.cv-archive[open] { display: flex; flex-direction: column; }
+.cv-archive::backdrop { background: rgba(0, 30, 50, .45); }
+.cv-archive > .cs-hint { padding: 4px 28px 14px; border-bottom: 1px solid var(--line); }
+.cv-archive-body { min-height: 0; padding: 18px 28px 26px; overflow-y: auto; overscroll-behavior: contain; outline-offset: -2px; }
+.cv-archive .cs-slot-row { background: #f5f7f9; }
 .cs-slot .wide { grid-column: 1 / -1; padding-right: 44px; }
 .cs-slot .full, .cs-past { grid-column: 1 / -1; }
 .cs-slot .half { grid-column: span 2; }
@@ -417,6 +430,9 @@
   .cv-dialog { border-radius: 16px; }
   .cv-dialog-head { padding: 12px 10px 0 18px; }
   .cv-dialog-head h2 { font-size: 20px; }
+  .cv-archive { border-radius: 16px; }
+  .cv-archive > .cs-hint { padding: 2px 18px 12px; }
+  .cv-archive-body { padding: 14px 18px 20px; }
   .cs-tabs { gap: 18px; margin-top: 2px; padding: 0 18px; }
   .cs-body { padding: 18px 18px 24px; }
   .cs-foot { flex-wrap: wrap; justify-content: flex-end; padding: 12px 18px; }

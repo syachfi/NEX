@@ -202,19 +202,11 @@
             <span class="cs-hint">Acara pada satu tanggal. Setelah tanggalnya lewat, otomatis pindah ke Archive.</span>
             <ul class="cs-slots" data-list="events"></ul>
           </div>
-          <!-- Past events, to look at only: here for now, not on the page
-               (undecided) -->
-          <div class="cs-field">
-            <button class="cs-add cs-archive" type="button" aria-expanded="false" aria-controls="cs-archived">
-              Archive <span class="cs-archive-count"></span>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
-            </button>
-            <div class="cs-archived" id="cs-archived" hidden>
-              <span class="cs-hint">Acara yang sudah lewat, tidak bisa diubah. Terhapus permanen setahun setelah tanggalnya.</span>
-              <ul class="cs-slots"></ul>
-              <p class="cs-none">Belum ada acara yang lewat.</p>
-            </div>
-          </div>
+          <!-- Opens the window with the past events (.cv-archive below) -->
+          <button class="cs-add cs-archive" type="button" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 4.5h17v4h-17zM5 8.5v11h14v-11M10 12.5h4" /></svg>
+            Archive <span class="cs-archive-count"></span>
+          </button>
         </div>
 
         <div class="cs-panel" id="cs-people" role="tabpanel" aria-labelledby="cs-tab-people" hidden>
@@ -242,6 +234,22 @@
         <button class="cs-save" type="submit">Simpan</button>
       </div>
     </form>
+  </dialog>
+
+  <!-- Archive: past events, to look at only. Opens over Setting; not on the
+       page for now (undecided) -->
+  <dialog class="cv-archive" aria-labelledby="cv-archive-title">
+    <div class="cv-dialog-head">
+      <h2 id="cv-archive-title">Archive</h2>
+      <button class="cv-dialog-close" type="button" aria-label="Tutup">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+      </button>
+    </div>
+    <p class="cs-hint">Acara yang sudah lewat, tidak bisa diubah. Terhapus permanen setahun setelah tanggalnya.</p>
+    <div class="cv-archive-body" tabindex="0" role="group" aria-label="Acara yang sudah lewat">
+      <ul class="cs-slots"></ul>
+      <p class="cs-none">Belum ada acara yang lewat.</p>
+    </div>
   </dialog>
 
   <script src="components/header.js"></script>
