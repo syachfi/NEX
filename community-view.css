@@ -166,8 +166,8 @@
   background: #fff;
 }
 .cv-member > div { min-width: 0; }
-.cv-member-name { font-size: 14.5px; font-weight: 600; line-height: 1.4; }
-.cv-member-role { font-size: 12.5px; line-height: 1.5; color: #44525e; }
+.cv-member-name { font-size: 15px; font-weight: 600; line-height: 1.4; }
+.cv-member-role { font-size: 13px; line-height: 1.5; color: #44525e; }
 
 @media (max-width: 1000px) { .cv-members { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) {
@@ -200,11 +200,11 @@
   .cv-leader-label { grid-column: 1 / -1; font-size: 13px; }
   .cv-leader .cv-avatar { width: 42px; height: 42px; }
   .cv-about { margin-top: 36px; }
-  .cv-about h2 { gap: 8px; font-size: 21px; }
+  .cv-about h2 { gap: 8px; font-size: 20px; }
   .cv-about svg { width: 22px; height: 22px; }
-  .cv-about p { margin-top: 10px; font-size: 14px; line-height: 1.7; }
+  .cv-about p { margin-top: 10px; font-size: 14.5px; line-height: 1.7; }
   .cv-section { padding-top: 44px; }
-  .cv-section .lp-section-title { font-size: 21px; }
+  .cv-section .lp-section-title { font-size: 20px; }
   .cv-section .see-all { height: 34px; margin-top: 20px; padding: 0 12px 0 16px; font-size: 13px; }
   .cv-members { grid-template-columns: minmax(0, 1fr); margin-top: 24px; }
   .cv-member { padding: 12px 14px; }
