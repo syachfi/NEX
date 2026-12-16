@@ -11,7 +11,7 @@
   --bp-inset: 0px;
   /* padding 32 + title 81 + gap 36 + count 12 + 20px + gap 40 + See All 49 + padding 32 */
   --bp-chrome: calc(282 * var(--s) + 20px);
-  --bp-tall: 2.1; /* 1.53 wide; the logo ends 57% down */
+  --bp-tall: 2.1; /* 1.53 wide; the logo ends 68% down */
   --bp-row: 5; /* less than the five cards: the outer two run off the ends */
   --bp-r: 0.09;
   --bp-phone: 1.95;
@@ -23,13 +23,13 @@
   border: 1px solid rgba(0, 61, 100, .13);
   /* Starts below the logo, so a logo with a white background has no edge.
      Dark blue text is readable on all of it. */
-  background: linear-gradient(to bottom, #fff 55%, #f1f8e1 61%, #cde597 70%, #a3cf45 80%, #8ac20c 91%, #84bd00) border-box;
+  background: linear-gradient(to bottom, #fff 69%, #eef6da 74%, #c9e38e 81%, #a0cd40 88%, #8ac20c 95%, #84bd00) border-box;
 }
 .cm-carousel .cm-face > .cm-logo,
 .cm-face > .cm-mono {
-  width: calc(1.08 * var(--bp-u));
-  height: calc(1.08 * var(--bp-u));
-  margin: calc(0.1 * var(--bp-u)) auto 0;
+  width: calc(1.35 * var(--bp-u));
+  height: calc(1.35 * var(--bp-u));
+  margin: calc(0.08 * var(--bp-u)) auto 0;
 }
 .cm-carousel .cm-face > .cm-logo { object-fit: contain; border-radius: calc(0.05 * var(--bp-u)); }
 .cm-mono {
@@ -71,6 +71,7 @@
 .cm-note p {
   min-height: 0;
   font-size: max(calc(0.06 * var(--bp-u)), 12.5px);
+  text-wrap: pretty; /* no single word on the last line */
   font-weight: 500;
   line-height: 1.5;
   color: #003d64;
