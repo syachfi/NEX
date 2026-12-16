@@ -53,20 +53,20 @@ html.scroll-page body {
   align-self: center;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  height: 44px;
+  gap: 6px;
+  height: 34px;
   margin-top: 8px;
-  padding: 0 22px 0 18px;
+  padding: 0 15px 0 12px;
   border: 0;
-  border-radius: 22px;
+  border-radius: 17px;
   background: #84bd00;
-  font: 700 15px var(--font);
+  font: 600 13px var(--font);
   color: var(--nex-blue);
   white-space: nowrap;
   cursor: pointer;
   transition: filter .2s ease;
 }
-.ap-add svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; }
+.ap-add svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; }
 .ap-add:hover { filter: brightness(1.06); }
 .ap-add:focus-visible { outline: 2px solid var(--nex-blue); outline-offset: 2px; }
 /* A card with its "⋯" (outside the link) */
