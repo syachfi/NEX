@@ -19,10 +19,11 @@
     // Retirement Stories: the same as Inspirational; under the video
     // "Diunggah oleh" and the typed uploader (a name, unit or division)
     "retirement": { X: [0, 1.4265, 2.3], K: [1, 0.5906, 0.5906], kind: "retirement", video: true, by: "Diunggah oleh " },
-    // GMF Community (NEX Community page): name and note on the
+    // GMF Community (NEX Community page): every community (slots), with
+    // "1 / 26" instead of dots when there are many; name and note on the
     // card itself (components/communities.js). The outermost posts run off
     // the row's ends.
-    "community": { X: [0, 1.477, 2.689, 3.8], K: [1, 0.8, 0.654, 0.654], kind: "community" },
+    "community": { X: [0, 1.477, 2.689, 3.8], K: [1, 0.8, 0.654, 0.654], kind: "community", slots: Infinity },
   };
 
   // Every post is uploaded on Manage Content (components/content-store.js),
@@ -101,7 +102,7 @@
   });
 
   document.querySelectorAll("[data-carousel]").forEach((root) => {
-    const { X, K, kind, video: videos, by: byLabel = "" } = LAYOUTS[root.dataset.carousel] || LAYOUTS["best-practice"];
+    const { X, K, kind, video: videos, by: byLabel = "", slots = SLOTS } = LAYOUTS[root.dataset.carousel] || LAYOUTS["best-practice"];
     const vis = X.length - 2; // positions in view on each side
 
     // The newest uploaded posts fill the SLOTS slots.
@@ -125,7 +126,7 @@
       });
     }
     const CM = kind === "community" && window.NEXCommunities;
-    if (CM) CM.all().slice(0, SLOTS).forEach((p) => {
+    if (CM) CM.all().forEach((p) => {
       const s = el("article", "bp-slide");
       s.dataset.date = p.date;
       s.dataset.caption = p.title; // read out by screen readers
@@ -150,7 +151,7 @@
     // Newest post first (data-date, YYYY-MM-DD): it starts in the middle and
     // › goes to older posts. Posts without a date keep their place at the end.
     let slides = newestFirst([...root.querySelectorAll(".bp-slide")])
-      .filter((s, i) => i < SLOTS || (s.remove(), false));
+      .filter((s, i) => i < slots || (s.remove(), false));
     // No post yet: grey posts in the same places and grey bars for the
     // caption. It still moves like a real one (on its own, arrows, dots,
     // swipe), so its motion can be seen; nothing opens.
@@ -191,7 +192,9 @@
       dots.appendChild(d);
       return d;
     });
-    if (n > 1) caption.after(dots);
+    // Too many for dots: "1 / 26"
+    const counter = n > 10 ? el("p", "bp-count") : null;
+    if (n > 1) caption.after(counter || dots);
 
     // Video carousels (Inspirational and Retirement Stories): each post gets
     // a ▶ button and its length. A click on the middle video opens it large
@@ -283,6 +286,7 @@
         if (k === cur) d.setAttribute("aria-current", "true");
         else d.removeAttribute("aria-current");
       });
+      if (counter) counter.textContent = (cur + 1) + " / " + n;
       caption.classList.add("changing");
       const d = slides[cur].dataset;
       const shown = fields.length ? fields.some((x) => x.textContent) : caption.textContent;

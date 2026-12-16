@@ -8,8 +8,8 @@
    ========================================================================== */
 .cm-carousel {
   --bp-inset: 0px;
-  /* padding 32 + title 81 + gap 36 + dots 20 + 8 + gap 40 + See All 49 + padding 32 */
-  --bp-chrome: calc(298 * var(--s));
+  /* padding 32 + title 81 + gap 36 + count 12 + 20px + gap 40 + See All 49 + padding 32 */
+  --bp-chrome: calc(282 * var(--s) + 20px);
   --bp-tall: 1.94; /* 1.53 wide: the square logo takes the top 79% */
   --bp-row: 5; /* less than the five cards: the outer two run off the ends */
   --bp-r: 0.09;
@@ -109,6 +109,16 @@
 .cm-carousel .bp-arrow:focus-visible { border-radius: 50%; }
 
 .cm-carousel .bp-dots { margin-top: calc(20 * var(--s)); }
+/* "1 / 26" in the place of the dots */
+.bp-count {
+  margin-top: calc(12 * var(--s));
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  text-align: center;
+  color: var(--nex-blue);
+  font-variant-numeric: tabular-nums;
+}
 
 /* The row fades to white at both ends (under the arrows) */
 @media (min-width: 901px) {
