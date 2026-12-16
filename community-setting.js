@@ -197,6 +197,15 @@
   // ---------- Schedule ----------
   let plan = { regular: [], events: [] }; // see components/communities.js
   let planBefore = "";
+  // A short row each; "Edit" opens its fields in place, one at a time
+  let opened = null;
+  const slotList = (kind) => $('.cs-slots[data-list="' + kind + '"]');
+  const openSlot = (x) => {
+    opened = x;
+    drawSlots("regular");
+    drawSlots("events");
+  };
+  const PAST = "Sudah lewat, tidak tampil di halaman.";
   const field = (label, control, cls) => {
     const l = document.createElement("label");
     l.className = "cs-field" + (cls ? " " + cls : "");
@@ -204,7 +213,7 @@
     return l;
   };
   const drawSlots = (kind) => {
-    const ul = $('.cs-slots[data-list="' + kind + '"]');
+    const ul = slotList(kind);
     ul.replaceChildren(...plan[kind].map((x, i) => {
       const li = document.createElement("li");
       li.className = "cs-slot";
@@ -236,10 +245,39 @@
         drawSlots(kind);
         (ul.querySelectorAll(".cs-remove")[Math.min(i, plan[kind].length - 1)] || $('[data-add="' + kind + '"]')).focus();
       });
+      if (x !== opened) {
+        li.className = "cs-slot-row";
+        const text = document.createElement("div");
+        text.className = "cs-who";
+        text.append(span("cs-who-name", x.title.trim() || "Belum diberi nama"), page.when(x), span("cs-who-about", x.place));
+        if (x.date && x.date < C.inDays(0)) text.append(span("cs-hint", PAST));
+        const edit = document.createElement("button");
+        edit.type = "button";
+        edit.className = "cs-edit";
+        edit.textContent = "Edit";
+        edit.setAttribute("aria-label", "Edit " + (x.title || "jadwal ini"));
+        edit.addEventListener("click", () => {
+          openSlot(x);
+          const now = ul.children[i];
+          now.querySelector("input").focus({ preventScroll: true });
+          now.scrollIntoView({ block: "nearest" });
+        });
+        li.append(text, edit, del);
+        return li;
+      }
+      // Folds the fields again; saving is still "Simpan"
+      const done = document.createElement("button");
+      done.type = "button";
+      done.className = "cs-edit cs-done";
+      done.textContent = "OK";
+      done.addEventListener("click", () => {
+        openSlot(null);
+        ul.children[i].querySelector(".cs-edit").focus();
+      });
       li.append(field(kind === "events" ? "Nama acara" : "Nama kegiatan", input("title", "text"), "wide"), del);
       if (kind === "events") {
         const date = input("date", "date");
-        const past = span("cs-hint cs-past", "Sudah lewat, tidak tampil di halaman.");
+        const past = span("cs-hint cs-past", PAST);
         const check = () => { past.hidden = !x.date || x.date >= C.inDays(0); };
         date.addEventListener("input", check);
         check();
@@ -270,6 +308,7 @@
         li.append(days, field("Berulang", select("every", Object.entries(C.EVERY), String), "half"),
           field("Mulai", input("from", "time")), field("Selesai", input("to", "time")), field("Tempat", input("place", "text"), "full"));
       }
+      li.append(done);
       return li;
     }));
   };
@@ -277,8 +316,8 @@
     const kind = b.dataset.add;
     // On top, where it is seen; the page puts them in order
     plan[kind].unshift({ title: "", place: f.place.value.trim(), ...(kind === "events" ? { date: "", note: "" } : { every: "week", days: [] }), from: "", to: "" });
-    drawSlots(kind);
-    $('.cs-slots[data-list="' + kind + '"] input').focus();
+    openSlot(plan[kind][0]);
+    slotList(kind).querySelector("input").focus();
   }));
   // The first thing that is not right: [kind, place in the list, field, why]
   const planWrong = () => {
@@ -311,8 +350,7 @@
     members = d.members.map((m) => ({ id: m.id || "", name: m.name, unit: m.unit || "", email: m.email || "", photo: m.photo || "", role: m.role }));
     plan = JSON.parse(JSON.stringify(d.schedule));
     planBefore = JSON.stringify(plan);
-    drawSlots("regular");
-    drawSlots("events");
+    openSlot(null);
     drawPictures();
     drawMembers();
     toggleFind(false);
@@ -346,7 +384,10 @@
     const wrong = (tab, field, why) => { show(tab); field.focus(); say(why, true); };
     if (!text("title")) return wrong("look", f.title, "Isi nama komunitasnya.");
     const bad = planWrong();
-    if (bad) return wrong("plan", dialog.querySelectorAll('.cs-slots[data-list="' + bad[0] + '"] > li')[bad[1]].querySelector('[data-key="' + bad[2] + '"]'), bad[3]);
+    if (bad) {
+      openSlot(plan[bad[0]][bad[1]]);
+      return wrong("plan", slotList(bad[0]).children[bad[1]].querySelector('[data-key="' + bad[2] + '"]'), bad[3]);
+    }
     const tidy = (list) => list.map((x) => ({ ...x, title: x.title.trim(), place: x.place.trim(), ...(x.note === undefined ? {} : { note: x.note.trim() }) }));
     // The example schedule is not saved as the community's own until changed
     const own = JSON.stringify(plan) !== planBefore ? { schedule: { regular: tidy(plan.regular), events: tidy(plan.events) } } : {};

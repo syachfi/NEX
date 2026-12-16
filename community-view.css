@@ -163,10 +163,17 @@
 .cs-who-about:empty { display: none; }
 .cs-mail { font-size: 12.5px; line-height: 1.4; overflow-wrap: anywhere; }
 .cs-people-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-/* Schedule: one meetup or event in a box */
+/* Schedule: a row per meetup or event; "Edit" turns it into its fields */
 .cs-slots { display: grid; gap: 10px; list-style: none; }
 .cs-slots:empty { display: none; }
 .cs-slot { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; padding: 14px; border: 1px solid var(--line); border-radius: 12px; }
+.cs-slot { border-color: #b9d77a; }
+.cs-slot-row { display: flex; align-items: center; gap: 6px; padding: 12px 10px 12px 16px; border: 1px solid var(--line); border-radius: 12px; }
+.cs-slot-row .cs-who { gap: 2px; }
+.cs-slot-row .cv-slot-when { color: #44525e; }
+.cs-edit { flex: none; min-height: 34px; padding: 0 16px; border: 1px solid var(--line); border-radius: 17px; background: #fff; font: 600 13px/1 var(--font); color: var(--nex-blue); cursor: pointer; }
+.cs-done { grid-column: 1 / -1; justify-self: end; min-width: 72px; }
+@media (hover: hover) { .cs-edit:hover { border-color: var(--nex-blue); background: #f2f7fa; } }
 .cs-slot .wide { grid-column: 1 / -1; padding-right: 44px; }
 .cs-slot .full, .cs-past { grid-column: 1 / -1; }
 .cs-slot .half { grid-column: span 2; }
