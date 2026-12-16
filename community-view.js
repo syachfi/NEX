@@ -45,7 +45,7 @@
     $(".cv-founded").closest("li").hidden = !d.founded;
     $(".cv-place").textContent = d.place;
     $(".cv-place").closest("li").hidden = !d.place;
-    const boss = d.members[d.leader];
+    const boss = d.members.find((m) => m.role === "leader");
     $(".cv-leader").hidden = !boss;
     if (boss) {
       avatar($(".cv-leader .cv-avatar"), boss.photo);
@@ -55,15 +55,15 @@
     // About: its own long text, not the short note of the cards. An empty
     // line starts a new paragraph.
     $(".cv-about-text").replaceChildren(...(p.about || d.about).split(/\n\s*\n/).map((t) => el("p", "", t.trim())));
-    // Members, the leader first
-    const order = boss ? [boss, ...d.members.filter((m) => m !== boss)] : d.members;
+    // Members: the leader first, then vice leaders, then the others
+    const order = Object.keys(C.ROLES).flatMap((r) => d.members.filter((m) => m.role === r));
     $("#members").hidden = !order.length;
     $(".cv-members").replaceChildren(...order.map((m) => {
       const li = el("li", "cv-member");
       const av = avatar(el("span", "cv-avatar"), m.photo);
       av.setAttribute("aria-hidden", "true");
       const t = el("div");
-      t.append(el("p", "cv-member-name", m.name), el("p", "cv-member-role", m === boss ? "Leader" : "Member"));
+      t.append(el("p", "cv-member-name", m.name), el("p", "cv-member-role", C.ROLES[m.role]));
       li.append(av, t);
       return li;
     }));

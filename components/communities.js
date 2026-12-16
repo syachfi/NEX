@@ -130,12 +130,15 @@
   // What is saved with Setting wins; a place or date saved empty stays empty
   const DUMMIES = Array.from({ length: 12 }, (_, i) => ({ name: i % 2 ? "Jane Doe" : "John Doe", photo: "", email: i ? "" : "john.doe@gmf-aeroasia.co.id" }));
   const or = (v, other) => (v === undefined ? other : v);
+  // Roles of members, in the order they are listed. One leader at most.
+  const ROLES = { leader: "Leader", vice: "Vice Leader", member: "Member" };
+  // Saved before there were roles: p.leader, the leader's place in members
+  const withRole = (p) => (m, i) => ({ ...m, role: ROLES[m.role] ? m.role : i === or(p.leader, 0) ? "leader" : "member" });
   const details = (p) => ({
     cover: or(p.cover, COVERS[p.id] || ""),
     place: or(p.place, "GMF AeroAsia"),
     founded: or(p.founded, "2026-12-16"),
-    members: or(p.members, DUMMIES), // { name, photo, email }
-    leader: or(p.leader, 0), // place in members, -1 = none
+    members: or(p.members, DUMMIES).map(withRole(p)), // { name, photo, email, role: a key of ROLES }
     about: ABOUT,
   });
 
@@ -152,5 +155,5 @@
     return c;
   };
 
-  window.NEXCommunities = { all, get, href, GROUPS, CATEGORIES, category, logo, face, details, card };
+  window.NEXCommunities = { all, get, href, GROUPS, CATEGORIES, ROLES, category, logo, face, details, card };
 })();

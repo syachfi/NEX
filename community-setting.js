@@ -18,8 +18,8 @@
   const list = $(".cs-members");
 
   let cover, logo;      // data URL (or a file of the site), "" = none
-  let members = [];     // [{ name, photo, email }]
-  let leader = 0;       // place in members, -1 = none
+  let members = [];     // [{ name, photo, email, role }]
+  const boss = () => members.find((m) => m.role === "leader");
   let before = "";      // what was there on opening, to notice changes
   let busy = 0;         // pictures still being read
 
@@ -79,7 +79,7 @@
 
   // ---------- Members ----------
   const drawEmail = () => {
-    const m = members[leader];
+    const m = boss();
     $(".cs-email").hidden = !m;
     f.email.value = m ? m.email || "" : "";
     $(".cs-email-of").textContent = (m && m.name.trim()) || "leader";
@@ -93,24 +93,34 @@
       li.innerHTML =
         '<label class="cs-photo" title="Ganti foto"><input type="file" accept="image/*" /><span class="cv-avatar"></span></label>' +
         '<input class="cs-name" type="text" maxlength="60" placeholder="Nama member" />' +
-        '<label class="cs-lead"><input type="radio" name="leader" /><span>Leader</span></label>' +
+        '<select class="cs-role"></select>' +
         '<button class="cs-remove" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button>';
       const who = m.name || "member " + (i + 1);
-      const [photo, name, radio] = li.querySelectorAll("input");
+      const [photo, name] = li.querySelectorAll("input");
+      const role = li.querySelector(".cs-role");
       page.avatar(li.querySelector(".cv-avatar"), m.photo);
       photo.setAttribute("aria-label", "Foto " + who);
       photo.addEventListener("change", () => read(photo, 160, (src) => { m.photo = src; page.avatar(li.querySelector(".cv-avatar"), src); }));
       name.value = m.name;
       name.setAttribute("aria-label", "Nama member " + (i + 1));
-      name.addEventListener("input", () => { m.name = name.value; if (i === leader) drawEmail(); });
-      radio.checked = i === leader;
-      radio.setAttribute("aria-label", "Jadikan " + who + " leader");
-      radio.addEventListener("change", () => { leader = i; drawEmail(); });
+      name.addEventListener("input", () => { m.name = name.value; if (m.role === "leader") drawEmail(); });
+      role.append(...Object.entries(C.ROLES).map(([k, text]) => new Option(text, k)));
+      role.value = m.role;
+      role.setAttribute("aria-label", "Role " + who);
+      role.addEventListener("change", () => {
+        // One leader: the one before becomes a member
+        const old = role.value === "leader" && boss();
+        if (old) {
+          old.role = "member";
+          list.children[members.indexOf(old)].querySelector(".cs-role").value = "member";
+        }
+        m.role = role.value;
+        drawEmail();
+      });
       const del = li.querySelector(".cs-remove");
       del.setAttribute("aria-label", "Hapus " + who);
       del.addEventListener("click", () => {
         members.splice(i, 1);
-        leader = leader === i ? -1 : leader > i ? leader - 1 : leader;
         drawMembers();
         (list.querySelectorAll(".cs-remove")[Math.min(i, members.length - 1)] || $(".cs-add")).focus();
       });
@@ -118,16 +128,15 @@
     }));
     drawEmail();
   };
-  f.email.addEventListener("input", () => { if (members[leader]) members[leader].email = f.email.value; });
+  f.email.addEventListener("input", () => { if (boss()) boss().email = f.email.value; });
   $(".cs-add").addEventListener("click", () => {
-    members.push({ name: "", photo: "", email: "" });
-    if (members.length === 1) leader = 0;
+    members.push({ name: "", photo: "", email: "", role: members.length ? "member" : "leader" });
     drawMembers();
     list.lastElementChild.querySelector(".cs-name").focus();
   });
 
   // ---------- Open, close ----------
-  const state = () => JSON.stringify([cover, logo, members, leader, ...["title", "founded", "place", "group", "description", "about"].map((k) => f[k].value)]);
+  const state = () => JSON.stringify([cover, logo, members, ...["title", "founded", "place", "group", "description", "about"].map((k) => f[k].value)]);
   const open = () => {
     const p = C.get(page.id);
     const d = C.details(p);
@@ -140,8 +149,7 @@
     f.group.value = C.category(p);
     f.description.value = p.description || "";
     f.about.value = p.about || "";
-    members = d.members.map((m) => ({ name: m.name, photo: m.photo || "", email: m.email || "" }));
-    leader = d.leader;
+    members = d.members.map((m) => ({ name: m.name, photo: m.photo || "", email: m.email || "", role: m.role }));
     drawPictures();
     drawMembers();
     say("");
@@ -175,14 +183,13 @@
     if (!text("title")) return wrong("look", f.title, "Isi nama komunitasnya.");
     const blank = members.findIndex((m) => !m.name.trim());
     if (blank >= 0) return wrong("people", list.children[blank].querySelector(".cs-name"), "Isi nama member, atau hapus barisnya.");
-    if (members[leader] && !f.email.checkValidity()) return wrong("people", f.email, "Email leader belum benar.");
+    if (boss() && !f.email.checkValidity()) return wrong("people", f.email, "Email leader belum benar.");
     saveBtn.disabled = true;
     try {
       store.update("community", page.id, {
         title: text("title"), image: logo, cover, founded: f.founded.value, place: text("place"),
         group: f.group.value, description: text("description"), about: text("about"),
-        members: members.map((m) => ({ name: m.name.trim(), photo: m.photo, email: (m.email || "").trim() })),
-        leader,
+        members: members.map((m) => ({ name: m.name.trim(), photo: m.photo, email: (m.email || "").trim(), role: m.role })),
       });
       page.render();
       dialog.close();

@@ -159,8 +159,7 @@
 .cs-member { display: flex; align-items: center; gap: 12px; }
 .cs-photo { position: relative; flex: none; border-radius: 50%; }
 .cs-photo .cv-avatar { width: 42px; height: 42px; }
-.cs-lead { flex: none; display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; cursor: pointer; }
-.cs-lead input { width: 18px; height: 18px; accent-color: var(--nex-blue); }
+.cs-role { flex: none; width: 132px; min-height: 44px; padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: #fff; font: 400 14px/1.5 var(--font); color: #1d1d1d; cursor: pointer; }
 .cs-remove { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border: 0; border-radius: 50%; background: none; color: #b3261e; cursor: pointer; }
 .cs-remove svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
 .cs-add { margin-top: 6px; }
@@ -332,8 +331,12 @@
   .cs-foot { flex-wrap: wrap; justify-content: flex-end; padding: 12px 18px; }
   .cs-msg:not(:empty) { flex-basis: 100%; }
   .cs-cover { height: 110px; }
-  .cs-member { gap: 8px; }
+  /* The role under the name */
+  .cs-member { display: grid; grid-template-columns: 42px minmax(0, 1fr) 34px; gap: 6px 10px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+  .cs-member .cs-role { grid-area: 2 / 2; }
+  .cs-member .cs-remove { grid-area: 1 / 3; }
   /* 16px: iPhones zoom in on smaller text boxes */
-  .cs-field > input, .cs-field > select, .cs-field > textarea, .cs-name { font-size: 16px; }
+  .cs-field > input, .cs-field > select, .cs-field > textarea, .cs-name, .cs-role { font-size: 16px; }
+  .cs-role { width: 100%; padding: 10px; }
 }
 @media (max-width: 400px) { .cs-two { grid-template-columns: minmax(0, 1fr); } }
