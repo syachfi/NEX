@@ -132,16 +132,11 @@
 .cv-avatar svg { display: block; width: 100%; height: 100%; fill: #7fa9c4; }
 .cv-leader .cv-avatar { width: 64px; height: 64px; }
 
-/* ---------- About | Leader Profile ---------- */
-.cv-about {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 32px clamp(32px, 4.5vw, 64px);
-  margin-top: 48px;
-}
-.cv-about h2 { display: flex; align-items: center; gap: 10px; font-size: 26px; font-weight: 600; line-height: 1.3; }
-.cv-about svg { width: 28px; height: 28px; color: #84bd00; }
-.cv-about p { margin-top: 12px; font-size: 15px; line-height: 1.75; color: #2b3a45; white-space: pre-line; }
+/* ---------- About: the community at length ---------- */
+.cv-about { margin-top: 56px; }
+.cv-about h2 { display: flex; align-items: center; gap: 12px; font-size: 32px; font-weight: 700; line-height: 1.3; }
+.cv-about svg { width: 32px; height: 32px; color: #84bd00; }
+.cv-about p { margin-top: 16px; font-size: 17px; line-height: 1.8; color: #2b3a45; white-space: pre-line; overflow-wrap: break-word; }
 
 /* ---------- Members: 3 a row ---------- */
 #members { min-height: 0; padding-bottom: 96px; }
@@ -197,10 +192,10 @@
   }
   .cv-leader-label { grid-column: 1 / -1; font-size: 14px; }
   .cv-leader .cv-avatar { width: 48px; height: 48px; }
-  .cv-about { grid-template-columns: minmax(0, 1fr); margin-top: 32px; }
-  .cv-about h2 { font-size: 20px; }
-  .cv-about svg { width: 24px; height: 24px; }
-  .cv-about p { margin-top: 8px; font-size: 14px; }
+  .cv-about { margin-top: 36px; }
+  .cv-about h2 { gap: 10px; font-size: 24px; }
+  .cv-about svg { width: 26px; height: 26px; }
+  .cv-about p { margin-top: 12px; font-size: 15px; line-height: 1.75; }
   .cv-members { grid-template-columns: minmax(0, 1fr); margin-top: 24px; }
   .cv-member { padding: 12px 14px; }
   #members { padding-bottom: 64px; }

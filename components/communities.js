@@ -6,8 +6,9 @@
  * Hobby) are put in once per browser as posts of kind
  * "community" (NEXContent.seed). After that they are edited, removed or
  * added on Manage Content ▸ GMF Community. A community has: title (its
- * name), image (its logo; empty until one is uploaded) and description
- * (a short note, may be empty) and group (its category, a key
+ * name), image (its logo; empty until one is uploaded), description (a
+ * short note for the cards, may be empty), about (the long text on its own
+ * page, may be empty) and group (its category, a key
  * of CATEGORIES).
  *
  *   NEXCommunities.all()        → newest first; the starting list in slide order
@@ -124,14 +125,14 @@
   // place, founding date, long texts. The same for every community. Only
   // GMF Basketball has a photo (the one in the Figma frame).
   const COVERS = { "community-v1-2": "assets/community-basketball.jpg" };
-  const LOREM = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi sed ante non nisl tempus finibus. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.";
+  const ABOUT = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi sed ante non nisl tempus finibus. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.\n\nNemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit.";
   const details = (p) => ({
     cover: COVERS[p.id] || "",
     place: "GMF AeroAsia",
     founded: "2026-12-16",
     leader: { name: "John Doe", email: "john.doe@gmf-aeroasia.co.id" },
     members: Array.from({ length: 12 }, (_, i) => ({ name: i % 2 ? "Jane Doe" : "John Doe", role: i ? "Member" : "Leader" })),
-    lorem: LOREM,
+    about: ABOUT,
   });
 
   // A row card of the See All list: logo left, name and note right, its

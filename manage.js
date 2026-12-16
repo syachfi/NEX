@@ -60,8 +60,8 @@
   // whether it takes a video (Inspirational Stories) instead of a picture.
   const KINDS = {
     article:       { fields: ["title", "body"],    main: "title", sub: "body",    thumb: "article", missing: "Isi judul dan isi artikelnya.", byAccount: true },
-    // GMF Community (NEX Community): logo (may be empty), name, category, note
-    community:     { fields: ["title", "group", "description"], optional: ["description"], main: "title", sub: "community", thumb: "logo", missing: "Isi nama dan pilih kategori komunitasnya.", imageOptional: true },
+    // GMF Community (NEX Community): logo (may be empty), name, category, short note (cards), about (its page)
+    community:     { fields: ["title", "group", "description", "about"], optional: ["description", "about"], main: "title", sub: "community", thumb: "logo", missing: "Isi nama dan pilih kategori komunitasnya.", imageOptional: true },
     // Recent Activities (NEX Community): the same as Article
     activity:      { fields: ["title", "community", "body"], optional: ["community"],    main: "title", sub: "body",    thumb: "article", missing: "Isi judul dan isinya.", byAccount: true },
     bestPractice:  { fields: ["caption", "description"], optional: ["description"], main: "caption", sub: "byline", thumb: "bp", missing: "Isi caption-nya.", byAccount: true },

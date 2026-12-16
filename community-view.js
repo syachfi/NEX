@@ -36,8 +36,9 @@
   $(".cv-avatar").innerHTML = PERSON;
   $(".cv-leader-name").textContent = d.leader.name;
   $(".cv-leader-mail").textContent = d.leader.email;
-  $(".cv-about-text").textContent = p.description || d.lorem;
-  $(".cv-leader-text").textContent = d.lorem;
+  // About: its own long text, not the short note of the cards. An empty
+  // line starts a new paragraph.
+  $(".cv-about-text").append(...(p.about || d.about).split(/\n\s*\n/).map((t) => el("p", "", t.trim())));
 
   $(".article-grid").dataset.community = p.id;
   $("#recent-activities .see-all").href = "activity.html?community=" + encodeURIComponent(p.id);

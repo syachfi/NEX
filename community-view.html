@@ -17,9 +17,9 @@
 <body>
   <!-- One community (community-view.html?id=…), opened from the GMF
        Community carousel and its See All list. Structure from Figma's
-       "NEX Community - Community Home" (2646:1627): welcome card, About and
-       Leader Profile, Recent Activities, Members; the look is this site's.
-       Left out for now: Follow and Edit buttons, IG Feeds.
+       "NEX Community - Community Home" (2646:1627): welcome card, About,
+       Recent Activities, Members; the look is this site's.
+       Left out: Leader Profile; for now also Follow, Edit and IG Feeds.
        Filled by community-view.js. -->
   <nex-header active="community" sticky></nex-header>
 
@@ -72,16 +72,10 @@
         </div>
       </section>
 
-      <div class="cv-about" data-node-id="2646:1669" hidden>
-        <section>
-          <h2><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v5.5M12 7.6v.1" /></svg>About</h2>
-          <p class="cv-about-text"></p>
-        </section>
-        <section>
-          <h2><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v5.5M12 7.6v.1" /></svg>Leader Profile</h2>
-          <p class="cv-leader-text"></p>
-        </section>
-      </div>
+      <section class="cv-about" data-node-id="2646:1670" hidden>
+        <h2><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v5.5M12 7.6v.1" /></svg>About</h2>
+        <div class="cv-about-text"></div>
+      </section>
     </div>
 
     <!-- The activities whose "Komunitas" on Manage Content is this one;
