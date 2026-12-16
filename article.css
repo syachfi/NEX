@@ -45,6 +45,33 @@ html.scroll-page body {
 }
 .ap-count { margin-top: 4px; font-size: 16px; opacity: .7; }
 
+/* "Tambah Article": in line with the title, at the avatar */
+.ap-head:has(.ap-add) { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 20px; }
+.ap-head:has(.ap-add) > :is(.ap-crumbs, .ap-count) { grid-column: 1 / -1; }
+.ap-add {
+  grid-area: 2 / 2;
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  margin-top: 8px;
+  padding: 0 22px 0 18px;
+  border: 0;
+  border-radius: 22px;
+  background: #84bd00;
+  font: 700 15px var(--font);
+  color: var(--nex-blue);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: filter .2s ease;
+}
+.ap-add svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; }
+.ap-add:hover { filter: brightness(1.06); }
+.ap-add:focus-visible { outline: 2px solid var(--nex-blue); outline-offset: 2px; }
+/* A card with its "⋯" (outside the link) */
+.ap-item { position: relative; min-width: 0; }
+
 /* ---------- Search (left) and sort (right) ---------- */
 .ap-tools {
   display: flex;

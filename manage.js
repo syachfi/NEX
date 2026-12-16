@@ -2,7 +2,10 @@
    Stories tabs, the upload form of each, and the list of posts uploaded so
    far, each with Edit (the post opens in the form; a new picture or video
    is optional) and Hapus.
-   Storage: components/content-store.js. */
+   Storage: components/content-store.js.
+   Also runs the form alone, in a <dialog> on a See All page (article.html):
+   no tabs and no list there; components/post-dialog.js opens it through
+   panel.NEXForm and hears "nex-saved" and "nex-cancel". */
 (() => {
   const store = window.NEXContent;
   const el = (tag, cls) => {
@@ -48,7 +51,7 @@
     });
   });
   const start = new URLSearchParams(location.search).get("tab");
-  show(tabs.some((t) => t.dataset.tab === start) ? start : tabs[0].dataset.tab);
+  if (tabs.length) show(tabs.some((t) => t.dataset.tab === start) ? start : tabs[0].dataset.tab);
 
   const today = () => {
     const d = new Date();
@@ -79,6 +82,8 @@
     const conf = KINDS[kind];
     // Where the posts show: NEX Community for Recent Activities, else NEX Learning
     const PAGE = kind === "activity" || kind === "community" ? "NEX Community" : "NEX Learning";
+    const inDialog = !!panel.closest("dialog");
+    const tell = (name, detail) => panel.dispatchEvent(new CustomEvent(name, { detail }));
     const form = panel.querySelector(".mc-form");
     const drop = form.querySelector(".mc-drop");
     const file = form.querySelector('input[type="file"]');
@@ -100,7 +105,7 @@
     const cancel = el("button", "mc-cancel");
     cancel.type = "button";
     cancel.textContent = "Batal";
-    cancel.hidden = true;
+    cancel.hidden = !inDialog;
     submit.before(cancel);
 
     // Progress while uploading: a bar and "45% · 120 MB dari 270 MB"
@@ -282,7 +287,8 @@
         reset();
         render();
         say("Ter-upload. Sudah tampil di " + PAGE + ".");
-        hideProgress(true);
+        hideProgress(!inDialog);
+        tell("nex-saved", "add");
       } catch (err) {
         if (post) store.remove(kind, post.id);
         hideProgress();
@@ -314,13 +320,13 @@
         drop.classList.add("has-image");
       }
       drop.dataset.duration = conf.video ? store.formatDuration(duration) : "";
-      formTitle.textContent = "Edit " + newTitle.replace(/^Upload /, "");
+      formTitle.textContent = "Edit " + newTitle.replace(/^(Upload|Tambah) /, "");
       submit.textContent = "Simpan perubahan";
       cancel.hidden = false;
       form.classList.add("editing");
       say(conf.video ? "Pilih video baru hanya kalau mau mengganti videonya." : "Pilih gambar baru hanya kalau mau menggantinya.");
       render();
-      form.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (!inDialog) form.scrollIntoView({ behavior: "smooth", block: "start" });
       form.elements[conf.fields[0]].focus({ preventScroll: true });
     };
     const stopEdit = () => {
@@ -328,11 +334,25 @@
       reset();
       formTitle.textContent = newTitle;
       submit.textContent = submitText;
-      cancel.hidden = true;
+      cancel.hidden = !inDialog;
       form.classList.remove("editing");
       render();
     };
-    cancel.addEventListener("click", () => { stopEdit(); say(""); });
+    cancel.addEventListener("click", () => {
+      if (inDialog) return tell("nex-cancel");
+      stopEdit();
+      say("");
+    });
+    // For components/post-dialog.js
+    const state = () => JSON.stringify(conf.fields.map((k) => form.elements[k].value));
+    let opened = { text: "", image: null };
+    const keep = () => { opened = { text: state(), image }; };
+    panel.NEXForm = {
+      add: () => { stopEdit(); say(""); keep(); form.elements[conf.fields[0]].focus(); },
+      edit: (p) => { startEdit(p); keep(); },
+      dirty: () => state() !== opened.text || image !== opened.image || !!video,
+      busy: () => form.classList.contains("busy"),
+    };
     const saveEdit = async (text) => {
       const id = editing.id;
       const changes = { image, ...text };
@@ -358,9 +378,10 @@
           store.update(kind, id, changes);
         }
         progress("Selesai", 1, 1);
-        hideProgress(true);
+        hideProgress(!inDialog);
         stopEdit();
         say("Perubahan disimpan. Sudah tampil di " + PAGE + ".");
+        tell("nex-saved", "edit");
       } catch (err) {
         hideProgress();
         say("Penyimpanan browser penuh. Hapus beberapa post lalu coba lagi.", true);
@@ -368,6 +389,7 @@
     };
 
     const render = () => {
+      if (!list) return; // the form alone, in a dialog
       const posts = store.list(kind);
       list.textContent = "";
       count.textContent = posts.length ? `(${posts.length})` : "";

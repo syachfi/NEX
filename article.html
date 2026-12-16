@@ -11,14 +11,15 @@
   <link rel="stylesheet" href="components/header.css" />
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="article.css" />
+  <link rel="stylesheet" href="manage.css" />
 </head>
 <body>
   <!-- Article list: "See All" of the Article section on NEX Learning. No Figma
        design yet; built in the same style as NEX Learning (same cards).
        9 posts a page (3 rows of 3), newest first, with a search, a sort and
        page numbers (?page=N). A card opens the article (article-view.html).
-       Sample posts are in components/articles.js; posts uploaded
-       on Manage Content join them (this browser only). -->
+       "Tambah Article" (top right) opens the upload form; the "⋯" of a card
+       edits or deletes it (components/post-dialog.js). Kept in this browser only. -->
   <nex-header active="learning" sticky></nex-header>
 
   <main class="ap">
@@ -30,6 +31,10 @@
       </nav>
       <h1 class="ap-title">Article</h1>
       <p class="ap-count" aria-live="polite"></p>
+      <button class="ap-add" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+        <span>Tambah Article</span>
+      </button>
     </header>
 
     <div class="ap-tools">
@@ -57,9 +62,46 @@
     <nav class="ap-pages" aria-label="Halaman"></nav>
   </main>
 
+  <!-- The same form as Manage Content ▸ Article (manage.js, manage.css) -->
+  <dialog class="mc-dialog" aria-labelledby="mc-dialog-title">
+    <button class="mc-dialog-close" type="button" aria-label="Tutup">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+    </button>
+    <div class="mc-dialog-body">
+    <section class="mc-panel" data-kind="article">
+      <form class="mc-form" novalidate>
+        <h2 class="mc-form-title" id="mc-dialog-title">Tambah Article</h2>
+        <label class="mc-drop mc-drop--article">
+          <input type="file" name="image" accept="image/*" />
+          <span class="mc-drop-hint">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" /></svg>
+            <strong>Pilih gambar</strong>
+            <span>atau tarik ke sini · JPG, PNG, WebP</span>
+          </span>
+          <img class="mc-drop-preview" alt="" hidden />
+        </label>
+        <label class="mc-field">
+          <span>Judul</span>
+          <input type="text" name="title" maxlength="140" placeholder="Judul article" required />
+        </label>
+        <label class="mc-field">
+          <span>Isi artikel</span>
+          <textarea name="body" rows="12" placeholder="Tulis isi lengkap artikel. Untuk paragraf baru, beri satu baris kosong." required></textarea>
+        </label>
+        <div class="mc-actions">
+          <p class="mc-msg" aria-live="polite"></p>
+          <button class="mc-submit" type="submit">Simpan</button>
+        </div>
+      </form>
+    </section>
+    </div>
+  </dialog>
+
   <script src="components/header.js"></script>
   <script src="components/content-store.js"></script>
   <script src="components/articles.js"></script>
+  <script src="manage.js"></script>
+  <script src="components/post-dialog.js"></script>
   <script src="article.js"></script>
 </body>
 </html>

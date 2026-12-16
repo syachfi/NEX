@@ -16,7 +16,11 @@
   // activity.html?community=…: only that community's activities, with the
   // community in the path at the top
   const com = KIND === "activity" && window.NEXCommunities && NEXCommunities.get(new URLSearchParams(location.search).get("community"));
-  const all = A.all().filter((p) => !com || p.community === com.id);
+  const load = () => A.all().filter((p) => !com || p.community === com.id);
+  let all = load();
+  // Adding, editing and deleting on this page (components/post-dialog.js);
+  // pages without it point to Manage Content
+  const manage = window.NEXPostDialog || null;
   if (com) {
     const here = document.querySelector('.ap-crumbs [aria-current="page"]');
     const link = document.createElement("a");
@@ -29,6 +33,11 @@
   const pages = document.querySelector(".ap-pages");
   const count = document.querySelector(".ap-count");
   const empty = document.querySelector(".ap-empty");
+  const emptyTitle = empty.querySelector(".ap-empty-title");
+  const emptyText = empty.querySelector(".ap-empty-text");
+  const emptyBtn = empty.querySelector(".ap-empty-clear");
+  const noMatch = [emptyTitle, emptyText, emptyBtn].map((e) => e.textContent); // a search without results
+  const tools = document.querySelector(".ap-tools");
   const search = document.querySelector(".ap-search input");
   const sort = document.querySelector(".ap-sort select");
   const fmt = (iso) => (store ? store.formatDate(iso) : iso);
@@ -60,7 +69,10 @@
     // Who wrote it: "Name · UNIT" (older articles kept no name)
     const by = [p.name, p.unit].filter(Boolean).join(" · ");
     if (by) a.append(el("p", "ap-by", by));
-    return a;
+    if (!manage) return a;
+    const item = el("div", "ap-item");
+    item.append(a, manage.menu(p));
+    return item;
   };
 
   // Page numbers: ‹ 1 2 3 … ›, with … when there are many pages
@@ -94,6 +106,14 @@
       ? `${list.length} dari ${all.length} ${NOUN}`
       : `${all.length} ${NOUN}`;
     empty.hidden = list.length > 0;
+    // No article at all: no search or sort, and a button to add the first one
+    const none = !all.length;
+    tools.hidden = none;
+    emptyTitle.textContent = none ? cfg.empty || "Belum ada article" : noMatch[0];
+    emptyText.textContent = !none ? noMatch[1]
+      : manage ? "Klik tombol di bawah untuk menambahkan yang pertama."
+        : (cfg.label || "Article") + " yang di-upload di Manage Content akan tampil di sini.";
+    emptyBtn.textContent = !none ? noMatch[2] : manage ? "Tambah " + (cfg.label || "Article") : "Upload di Manage Content";
 
     pages.replaceChildren();
     if (last > 1) {
@@ -115,22 +135,26 @@
 
   search.addEventListener("input", () => show(1));
   sort.addEventListener("change", () => show(1));
-  document.querySelector(".ap-empty-clear").addEventListener("click", () => {
+  emptyBtn.addEventListener("click", () => {
+    if (!all.length) {
+      if (manage) manage.add();
+      else location.href = "manage.html?tab=" + KIND;
+      return;
+    }
     search.value = "";
     show(1);
     search.focus();
   });
-  show(page);
-
-  // No article yet: no search or sort, a note with a link to Manage Content
-  if (!all.length) {
-    document.querySelector(".ap-tools").hidden = true;
-    empty.querySelector(".ap-empty-title").textContent = cfg.empty || "Belum ada article";
-    empty.querySelector(".ap-empty-text").textContent = (cfg.label || "Article") + " yang di-upload di Manage Content akan tampil di sini.";
-    const link = document.createElement("a");
-    link.className = "ap-empty-clear";
-    link.href = "manage.html?tab=" + KIND;
-    link.textContent = "Upload di Manage Content";
-    empty.querySelector(".ap-empty-clear").replaceWith(link);
+  if (manage) {
+    document.querySelector(".ap-add").addEventListener("click", manage.add);
+    manage.onChange = (what) => {
+      all = load();
+      if (what === "add") { // the new one is first on the first page
+        search.value = "";
+        sort.value = "new";
+      }
+      show(what === "add" ? 1 : page, what === "add");
+    };
   }
+  show(page);
 })();
