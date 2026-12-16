@@ -66,11 +66,13 @@ html.scroll-page body {
 @keyframes bm-in { from { opacity: 0; translate: 0 16px; } }
 .bm-thumb {
   border-radius: 16px 16px 0 0;
-  border-bottom: 1px solid rgba(0, 98, 152, .1); /* keeps a white picture apart from the box */
+  position: relative;
   background: #d9d9d9;
   overflow: hidden;
   transition: filter .3s ease;
 }
+/* A hairline over its edge: a white picture stays apart from the page and the box */
+.bm-thumb::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(0, 61, 100, .12); pointer-events: none; }
 .bm-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale .5s ease; }
 
 /* Who and when: initials circle, the name, and "UNIT • date" under it */
