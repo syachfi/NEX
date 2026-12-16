@@ -58,7 +58,7 @@
     // Schedule: meetups from Monday to Sunday, events by date (past ones are
     // left out)
     const hours = (x) => [x.from, x.to].filter(Boolean).map((t) => t.replace(":", ".")).join("–");
-    const often = (x) => (x.every === "week" ? "Setiap " + C.DAYS[x.day] : C.DAYS[x.day] + ", " + C.EVERY[x.every].toLowerCase());
+    const often = (x) => (x.every === "week" ? "Setiap " + C.daysText(x.days) : C.daysText(x.days).replace(/^hari$/, "Setiap hari") + ", " + C.EVERY[x.every].toLowerCase());
     const fill = (sel, list, when, none) => $(sel).replaceChildren(...(list.length ? list.map((x) => {
       const li = el("li", "cv-slot");
       li.append(el("p", "cv-slot-when", [when(x), hours(x)].filter(Boolean).join(" · ")), el("p", "cv-slot-title", x.title), el("p", "cv-slot-place", x.place));
@@ -66,7 +66,7 @@
       return li;
     }) : [el("li", "cv-slot-none", none)]));
     const by = (key) => (a, b) => (key(a) < key(b) ? -1 : key(a) > key(b) ? 1 : 0);
-    const regular = [...d.schedule.regular].sort(by((x) => ((x.day + 6) % 7) + x.from));
+    const regular = [...d.schedule.regular].sort(by((x) => C.WEEK.indexOf(x.days[0]) + x.from));
     const events = d.schedule.events.filter((x) => x.date >= C.inDays(0)).sort(by((x) => x.date + x.from));
     $("#schedule").hidden = !regular.length && !events.length;
     fill(".cv-regular", regular, often, "Belum ada kegiatan rutin.");

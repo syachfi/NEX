@@ -245,10 +245,30 @@
         check();
         li.append(field("Tanggal", date, "half"), field("Mulai", input("from", "time")), field("Selesai", input("to", "time")), field("Tempat", input("place", "text"), "full"), field("Keterangan", input("note", "long"), "full"), past);
       } else {
-        // Monday first
-        const days = [1, 2, 3, 4, 5, 6, 0].map((n) => [n, C.DAYS[n]]);
-        li.append(field("Berulang", select("every", Object.entries(C.EVERY), String), "half"), field("Hari", select("day", days, Number), "half"),
-          field("Mulai", input("from", "time")), field("Selesai", input("to", "time")), field("Tempat", input("place", "text"), "half"));
+        // One button per day, Monday first; any number of them can be on
+        const days = document.createElement("div");
+        days.className = "cs-field full";
+        days.setAttribute("role", "group");
+        days.setAttribute("aria-label", "Hari");
+        const row = document.createElement("div");
+        row.className = "cs-days";
+        row.append(...C.WEEK.map((n, k) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "cs-day";
+          b.textContent = C.DAYS[n];
+          if (!k) b.dataset.key = "days";
+          b.setAttribute("aria-pressed", String(x.days.includes(n)));
+          b.addEventListener("click", () => {
+            const on = !x.days.includes(n);
+            x.days = C.WEEK.filter((d) => (d === n ? on : x.days.includes(d)));
+            b.setAttribute("aria-pressed", String(on));
+          });
+          return b;
+        }));
+        days.append(span("cs-label", "Hari (bisa lebih dari satu)"), row);
+        li.append(days, field("Berulang", select("every", Object.entries(C.EVERY), String), "half"),
+          field("Mulai", input("from", "time")), field("Selesai", input("to", "time")), field("Tempat", input("place", "text"), "full"));
       }
       return li;
     }));
@@ -256,7 +276,7 @@
   dialog.querySelectorAll("[data-add]").forEach((b) => b.addEventListener("click", () => {
     const kind = b.dataset.add;
     // On top, where it is seen; the page puts them in order
-    plan[kind].unshift({ title: "", place: f.place.value.trim(), ...(kind === "events" ? { date: "", note: "" } : { every: "week", day: 1 }), from: "", to: "" });
+    plan[kind].unshift({ title: "", place: f.place.value.trim(), ...(kind === "events" ? { date: "", note: "" } : { every: "week", days: [] }), from: "", to: "" });
     drawSlots(kind);
     $('.cs-slots[data-list="' + kind + '"] input').focus();
   }));
@@ -265,6 +285,7 @@
     for (const kind of ["regular", "events"]) {
       for (const [i, x] of plan[kind].entries()) {
         if (!x.title.trim()) return [kind, i, "title", "Isi namanya, atau hapus jadwal ini."];
+        if (kind === "regular" && !x.days.length) return [kind, i, "days", "Pilih minimal satu hari."];
         if (kind === "events" && !x.date) return [kind, i, "date", "Isi tanggal acaranya."];
         if (x.to && !x.from) return [kind, i, "from", "Isi jam mulainya."];
         if (x.to && x.to <= x.from) return [kind, i, "to", "Jam selesai harus setelah jam mulai."];

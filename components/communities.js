@@ -139,7 +139,8 @@
   // Saved before there were roles: p.leader, the leader's place in members
   const withRole = (p) => (m, i) => ({ ...m, role: ROLES[m.role] ? m.role : i === or(p.leader, 0) ? "leader" : "member" });
   // Schedule: what comes back (regular) and what is on one date (events).
-  //   regular { title, place, every: a key of EVERY, day: 0 (Sunday)–6, from, to }
+  //   regular { title, place, every: a key of EVERY,
+  //             days: one or more of 1 (Monday)–6, 0 (Sunday), in that order, from, to }
   //   events  { title, place, date: "2026-12-31", from, to, note }   (times "17:00" or "")
   const DAYS = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
   const EVERY = { week: "Setiap minggu", two: "2 minggu sekali", month: "Sebulan sekali" };
@@ -151,9 +152,9 @@
   const at = "GMF AeroAsia";
   const SCHEDULE = () => ({
     regular: [
-      { title: "Kumpul rutin", place: at, every: "week", day: 2, from: "17:00", to: "19:00" },
-      { title: "Kegiatan akhir pekan", place: at, every: "two", day: 6, from: "07:00", to: "09:00" },
-      { title: "Evaluasi bulanan", place: at, every: "month", day: 5, from: "16:30", to: "17:30" },
+      { title: "Kumpul rutin", place: at, every: "week", days: [2, 4], from: "17:00", to: "19:00" },
+      { title: "Kegiatan akhir pekan", place: at, every: "two", days: [6], from: "07:00", to: "09:00" },
+      { title: "Evaluasi bulanan", place: at, every: "month", days: [5], from: "16:30", to: "17:30" },
     ],
     events: [
       { title: "Sambutan member baru", place: at, date: inDays(10), from: "16:00", to: "17:30", note: "Perkenalan member baru, pengenalan kegiatan komunitas, dan sesi tanya jawab." },
@@ -161,13 +162,25 @@
       { title: "Kegiatan bersama antarkomunitas", place: at, date: inDays(45), from: "07:00", to: "11:00", note: "Kegiatan gabungan dengan komunitas lain di GMF." },
     ],
   });
+  // Saved before a meetup could be on several days: day, a single one
+  const withDays = (s) => ({ ...s, regular: s.regular.map(({ day, ...x }) => ({ ...x, days: x.days || [day] })) });
+  // [2, 4] → "Selasa & Kamis", [1, 2, 3, 4, 5] → "Senin–Jumat"
+  const WEEK = [1, 2, 3, 4, 5, 6, 0];
+  const daysText = (days) => {
+    const names = days.map((n) => DAYS[n]);
+    const last = names.length - 1;
+    const at = days.map((n) => WEEK.indexOf(n));
+    if (last === 6) return "hari";
+    if (last >= 2 && at[last] - at[0] === last) return names[0] + "–" + names[last];
+    return last ? names.slice(0, last).join(", ") + " & " + names[last] : names[0];
+  };
   const details = (p) => ({
     cover: or(p.cover, COVERS[p.id] || ""),
     place: or(p.place, "GMF AeroAsia"),
     founded: or(p.founded, "2026-12-16"),
     members: or(p.members, DUMMIES).map(withRole(p)), // { id (nopeg), name, unit, email, photo, role: a key of ROLES }
     about: ABOUT,
-    schedule: p.schedule || SCHEDULE(),
+    schedule: withDays(p.schedule || SCHEDULE()),
   });
 
   // A row card of the See All list: logo left, name and note right, its
@@ -183,5 +196,5 @@
     return c;
   };
 
-  window.NEXCommunities = { all, get, href, GROUPS, CATEGORIES, ROLES, DUMMIES, DAYS, EVERY, inDays, category, logo, face, details, card };
+  window.NEXCommunities = { all, get, href, GROUPS, CATEGORIES, ROLES, DUMMIES, DAYS, WEEK, daysText, EVERY, inDays, category, logo, face, details, card };
 })();

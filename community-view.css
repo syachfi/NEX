@@ -171,6 +171,11 @@
 .cs-slot .full, .cs-past { grid-column: 1 / -1; }
 .cs-slot .half { grid-column: span 2; }
 .cs-slot .cs-remove { position: absolute; top: 40px; right: 12px; }
+/* The days of a meetup: white, green when chosen */
+.cs-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.cs-day { min-height: 38px; padding: 0 2px; border: 1px solid var(--line); border-radius: 10px; background: #fff; font: 600 13px/1 var(--font); color: var(--nex-blue); cursor: pointer; transition: background .15s ease, border-color .15s ease; }
+.cs-day[aria-pressed="true"] { border-color: #84bd00; background: #84bd00; color: #003d64; }
+@media (hover: hover) { .cs-day[aria-pressed="false"]:hover { border-color: #84bd00; background: #f6faec; } }
 /* Add Member */
 .cs-find { display: grid; gap: 8px; padding: 12px; border-radius: 12px; background: #f2f7fa; }
 .cs-found { display: grid; gap: 4px; list-style: none; }
@@ -404,6 +409,8 @@
   .cs-msg:not(:empty) { flex-basis: 100%; }
   .cs-cover { height: 110px; }
   .cs-slot { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cs-days { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .cs-day { min-height: 42px; }
   /* The role under the name */
   .cs-member { display: grid; grid-template-columns: 42px minmax(0, 1fr) 34px; gap: 8px 10px; padding: 10px 6px 10px 10px; }
   .cs-member .cs-role { grid-area: 2 / 2; }
