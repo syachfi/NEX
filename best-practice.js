@@ -67,7 +67,6 @@
     who.querySelector(".bm-avatar").setAttribute("aria-hidden", "true");
     fillWho(who, p, shortDate(p.date));
     a.append(thumb, who, el("p", "bm-caption", p.caption));
-    a.addEventListener("animationend", () => a.classList.add("in"), { once: true });
     a.addEventListener("click", (e) => {
       if (e.ctrlKey || e.metaKey || e.shiftKey) return; // open in a new tab
       e.preventDefault();
@@ -76,6 +75,7 @@
     // "⋯" on it, reactions and 💬 under it (💬 opens the post, with its comments)
     const c = { a, box: manage.wrap(a, p), ready };
     c.box.append(NEXSocial.bar(p.id, { onComment: () => open(p) }));
+    c.box.addEventListener("animationend", () => c.box.classList.add("in"), { once: true });
     cards.set(p.id, c);
     return c;
   };
@@ -89,7 +89,7 @@
     // New cards fade in one after another (--i); after that never again,
     // also when a resize moves them to other columns (.in)
     list.forEach((c, i) => {
-      c.a.style.setProperty("--i", i);
+      c.box.style.setProperty("--i", i);
       shortest().appendChild(c.box);
     });
   };

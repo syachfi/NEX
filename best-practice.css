@@ -48,19 +48,25 @@ html.scroll-page body {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: calc(var(--gap) + 12px); /* a little more room: text sits under each picture */
+  gap: var(--gap);
 }
-.bm-card {
-  display: block;
-  color: inherit;
-  text-decoration: none;
-  animation: bm-in .5s ease both;
+/* One card: the picture on top, then who, caption and reactions on a very
+   light blue-grey joined to it */
+.bm-col .ap-item {
+  --pad: 14px;
+  border-radius: 16px;
+  background: #f3f6f9;
+  animation: bm-in .5s ease backwards; /* (not "both": the emoji bubble must stay above the next cards) */
   animation-delay: calc(var(--i, 0) * 45ms);
 }
-.bm-card.in { animation: none; }
+.bm-col .ap-item.in { animation: none; }
+.bm-card { display: block; color: inherit; text-decoration: none; }
+.bm-card .bm-who, .bm-card .bm-caption { padding: 0 var(--pad); }
+.bm-col .so { margin: 4px 0 0 calc(var(--pad) - 9px); padding-bottom: 8px; }
 @keyframes bm-in { from { opacity: 0; translate: 0 16px; } }
 .bm-thumb {
-  border-radius: 16px;
+  border-radius: 16px 16px 0 0;
+  border-bottom: 1px solid rgba(0, 98, 152, .1); /* keeps a white picture apart from the box */
   background: #d9d9d9;
   overflow: hidden;
   transition: filter .3s ease;
@@ -359,7 +365,7 @@ html.scroll-page body {
 .bm-view-next svg { transform: scaleX(-1); }
 
 @media (prefers-reduced-motion: reduce) {
-  .bm-card, .bm-view[open] { animation: none; }
+  .bm-col .ap-item, .bm-view[open] { animation: none; }
   .bm-thumb img { transition: none; }
 }
 
@@ -381,6 +387,8 @@ html.scroll-page body {
   .bm-sub { font-size: 11px; }
   .bm-unit:not(:empty)::after { width: 3px; height: 3px; margin: 0 5px; }
   .bm-caption { font-size: 13px; }
+  .bm-col .ap-item { --pad: 10px; }
+  .bm-col .so { margin-top: 2px; padding-bottom: 5px; }
   /* Full screen: picture on top, the text below; the whole box scrolls */
   .bm-view { width: 100vw; height: 100dvh; margin: 0; }
   /* A column filling the screen: with little text the comment box still
