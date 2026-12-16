@@ -45,12 +45,23 @@
       </a>
     </section>
 
-    <!-- GMF Community: every community on this page, rows of 6
-         (components/communities.js): logo in a Figma-style frame, name,
-         note. Grey cards while there is none. No See All page. -->
+    <!-- GMF Community: every community in a carousel like NEX Learning's
+         (learning.js, data-carousel="community"): the logo large, fading
+         into the name and note; under it a row of small logos, a click goes
+         to that community. Grey cards while there is none. No See All. -->
     <section class="lp-section" id="gmf-community" data-nav-section="GMF Community">
       <h2 class="lp-section-title">GMF Community</h2>
-      <div class="cm-grid cm-home"></div>
+      <div class="bp-carousel cm-carousel" data-carousel="community" aria-roledescription="carousel" aria-label="GMF Community">
+        <div class="bp-stage">
+          <button class="bp-arrow bp-prev" type="button" aria-label="Sebelumnya">
+            <svg viewBox="0 0 14 24" aria-hidden="true"><path d="M12 2 2 12l10 10" /></svg>
+          </button>
+          <button class="bp-arrow bp-next" type="button" aria-label="Berikutnya">
+            <svg viewBox="0 0 14 24" aria-hidden="true"><path d="M12 2 2 12l10 10" /></svg>
+          </button>
+        </div>
+        <p class="bp-caption" aria-live="polite"></p>
+      </div>
     </section>
   </main>
 
@@ -58,7 +69,6 @@
   <script src="components/content-store.js"></script>
   <script src="components/articles.js"></script>
   <script src="components/communities.js"></script>
-  <script src="community.js"></script>
   <script src="learning.js"></script>
 </body>
 </html>

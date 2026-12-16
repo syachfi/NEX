@@ -1,109 +1,179 @@
 /* ==========================================================================
-   GMF Community cards (community.html: all of them, in one section).
-   A compact row card: on the left a small white square (thin border), the
-   community's logo filling it (components/communities.js). No logo yet:
-   the community's initials in one of the NEX logo's colours.
-   On the right the name (2 lines at most), then the note (2 lines; lorem
-   ipsum until one is written). 3 cards a row; 2 on tablets, 1 on phones.
+   GMF Community (community.html): a carousel like NEX Learning's
+   (learning.css, learning.js). Each card is white, a little taller than 4:5: the community's
+   logo fills the width at the top and fades into white, where the name
+   (2 lines at most) and the note (3 lines) sit. No logo yet: large
+   initials in one of the NEX logo's colours. The side cards show the name
+   only. Under the cards a row of small logos, one per community.
    ========================================================================== */
-.cm-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(14px, 1.6vw, 24px);
+.cm-carousel {
+  --bp-inset: 0px;
+  /* padding 32 + title 81 + gap 36 + gap 24 + logos + padding 32 */
+  --bp-chrome: calc(205 * var(--s) + 60px);
+  --bp-tall: 1.94; /* 1.53 wide: the square logo takes the top 79% */
+  --bp-row: 5; /* less than the five cards: the outer two run off the ends */
+  --bp-r: 0.09;
+  --bp-phone: 1.95;
 }
-.cm-card {
-  min-width: 0;
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 14px 18px 14px 14px;
-  border: 1px solid #e3e9ee;
-  border-radius: 14px;
+
+/* ---------- The card ---------- */
+.cm-face {
+  position: relative;
+  border: 1px solid #dde5eb;
   background: #fff;
-  color: var(--nex-blue);
-  transition: border-color .25s ease, box-shadow .25s ease, translate .25s ease;
 }
-.cm-frame {
-  flex: none;
-  width: 72px;
-  height: 72px;
+.cm-carousel .cm-face > .cm-logo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+.cm-mono {
   display: grid;
   place-items: center;
-  border-radius: 10px;
-  overflow: hidden;
-  background: #fff;
-  box-shadow: inset 0 0 0 1px #e3e9ee; /* under the logo, which covers it */
-}
-.cm-logo {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform .35s ease;
-}
-/* Initials while there is no logo */
-.cm-mono {
-  font-size: 22px;
   font-weight: 700;
-  letter-spacing: .02em;
   line-height: 1;
+  letter-spacing: .02em;
 }
+.cm-face > .cm-mono { aspect-ratio: 1; font-size: calc(0.5 * var(--bp-u)); }
 .cm-mono--blue  { color: #00609c; }
 .cm-mono--green { color: #5b8a00; }
 .cm-mono--teal  { color: #1f8679; }
 
-.cm-body { min-width: 0; flex: 1; }
+/* Name and note over the logo's lower part. The fade is solid white where
+   the logo ends (79% down the card), so its edge never shows. */
+.cm-body {
+  position: absolute;
+  inset: auto 0 0;
+  min-height: 56%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: calc(0.36 * var(--bp-u)) calc(0.1 * var(--bp-u)) calc(0.09 * var(--bp-u));
+  background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,.1) 11%, rgba(255,255,255,.4) 24%, rgba(255,255,255,.77) 37%, rgba(255,255,255,.95) 48%, #fff 59%);
+  text-align: center;
+}
 .cm-name {
-  font-size: 15px;
+  flex: none;
+  font-size: max(calc(0.094 * var(--bp-u)), 16px);
   font-weight: 600;
-  line-height: 1.35;
+  line-height: 1.25;
+  color: var(--nex-blue);
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   overflow: hidden;
-  text-decoration: underline 2px transparent;
-  text-underline-offset: 4px;
-  transition: text-decoration-color .25s ease;
 }
+/* The note folds away on the side cards, so their name sits at the bottom */
 .cm-note {
-  margin-top: 4px;
-  font-size: 13px;
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows .45s ease, opacity .3s ease;
+}
+.cm-note p {
+  min-height: 0;
+  font-size: max(calc(0.06 * var(--bp-u)), 12.5px);
   line-height: 1.5;
-  color: #1f2d38;
-  opacity: .75;
+  color: #44525e;
   display: -webkit-box;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 3;
   overflow: hidden;
 }
-@media (hover: hover) {
-  .cm-card:hover {
-    border-color: #cfdbe4;
-    box-shadow: 0 8px 24px rgba(0, 61, 100, .08);
-    translate: 0 -2px;
+.cm-note p::before { content: ""; display: block; height: 6px; } /* gap to the name, folds too */
+.bp-slide[data-pos="0"] .cm-note { grid-template-rows: 1fr; opacity: 1; }
+
+/* Read out only: the card already shows the name */
+.cm-carousel .bp-caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  margin: 0;
+  clip-path: inset(50%);
+}
+
+/* Arrows on a white disc: they sit on the logos, of any colour */
+.cm-carousel .bp-arrow {
+  width: 44px;
+  height: 44px;
+  margin-top: -22px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 12px rgba(0, 61, 100, .16);
+}
+.cm-carousel .bp-prev { left: calc(var(--bp-arrow-x, 40px) - 22px); }
+.cm-carousel .bp-next { right: calc(var(--bp-arrow-x, 40px) - 22px); }
+.cm-carousel .bp-arrow svg { width: 10px; height: 18px; }
+.cm-carousel .bp-arrow:focus-visible { border-radius: 50%; }
+
+/* The row fades to white at both ends (under the arrows) */
+@media (min-width: 901px) {
+  .cm-carousel .bp-slide::before,
+  .cm-carousel .bp-slide::after { display: none; }
+  .cm-carousel .bp-stage::before,
+  .cm-carousel .bp-stage::after {
+    content: "";
+    position: absolute;
+    z-index: 15;
+    inset: 0 auto 0 0;
+    width: 17%;
+    background: linear-gradient(to right, #fff, rgba(255,255,255,.6) 45%, rgba(255,255,255,0));
+    pointer-events: none;
   }
-  .cm-card:hover .cm-logo { transform: scale(1.06); }
-  .cm-card:hover .cm-name { text-decoration-color: #84bd00; } /* green, as the header menu underline */
+  .cm-carousel .bp-stage::after { inset: 0 0 0 auto; transform: scaleX(-1); }
 }
 
-/* Grey while there is none (NEX Community section) */
-.cm-grid.ghost .cm-frame { background: #e6e9ec; }
-.cm-grid.ghost .cm-name { display: grid; gap: 8px; }
+/* ---------- The small logos: 26 fit the row on a desktop; more, or a
+   smaller screen: the row scrolls, the current one kept in the middle ---- */
+.cm-picks {
+  --gap: 6px;
+  position: relative; /* offsetLeft in learning.js */
+  display: flex;
+  justify-content: safe center;
+  gap: var(--gap);
+  margin-top: calc(28 * var(--s) - 4px);
+  padding: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.cm-picks::-webkit-scrollbar { display: none; }
+.cm-pick {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: none;
+  width: clamp(36px, calc((100cqw - 8px - 25 * var(--gap)) / 26), 46px);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 1px solid #dde5eb;
+  border-radius: 8px;
+  background: #fff;
+  font: inherit;
+  overflow: hidden;
+  cursor: pointer;
+  opacity: .6;
+  transition: opacity .2s ease, box-shadow .2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.cm-pick .cm-logo { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cm-pick .cm-mono { height: 100%; font-size: 13px; }
+.cm-pick.on { opacity: 1; border-color: transparent; box-shadow: 0 0 0 2px var(--nex-blue); }
+.cm-pick:focus-visible { opacity: 1; outline: 2px solid #84bd00; outline-offset: 2px; }
+@media (hover: hover) { .cm-pick:hover { opacity: 1; } }
 
-/* On NEX Community: every community */
-.lp-section .cm-grid { width: 100%; margin-top: calc(36 * var(--s)); } /* as the Article cards */
-#gmf-community { padding-bottom: calc(80 * var(--s)); }
+@media (max-width: 900px) {
+  .cm-carousel .bp-arrow { width: 36px; height: 36px; margin-top: -18px; }
+  .cm-carousel .bp-prev { left: 10px; }
+  .cm-carousel .bp-next { right: 10px; }
+  .cm-carousel .bp-arrow svg { width: 8px; height: 14px; }
+  .cm-picks { margin: 16px calc(-1 * var(--hdr-pad-x)) 0; padding-inline: var(--hdr-pad-x); }
+  .cm-pick { width: 44px; }
+}
 @media (prefers-reduced-motion: reduce) {
-  .cm-card, .cm-logo { transition: none; }
+  .cm-note, .cm-pick { transition: none; }
 }
-
-@media (max-width: 1000px) {
-  .cm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width: 640px) {
-  .cm-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-  .cm-card { gap: 14px; padding: 12px 14px 12px 12px; }
-  .cm-frame { width: 60px; height: 60px; }
-  .cm-mono { font-size: 19px; }
-  .cm-name { font-size: 14px; }
-  .cm-note { font-size: 12.5px; }
+/* Tablets: the side cards whole beside the middle one */
+@media (min-width: 641px) and (max-width: 900px) {
+  .cm-carousel { --bp-phone: 3.3; }
 }

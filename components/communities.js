@@ -10,8 +10,8 @@
  * (a short note, may be empty).
  *
  *   NEXCommunities.all()        → newest first; the starting list in slide order
- *   NEXCommunities.card(p)      → the card: logo (or initials) left, name
- *                                 and note right
+ *   NEXCommunities.face(p)      → a slide's content (logo, name, note)
+ *   NEXCommunities.logo(p)      → its logo, or its initials
  *
  * Needs components/content-store.js first.
  */
@@ -58,39 +58,37 @@
     return TONES[h % TONES.length];
   };
 
-  // One card: the frame (logo, or initials) on the left; name and note on
-  // the right.
-  const card = (p, k) => {
-    const el = (tag, cls, text) => {
-      const e = document.createElement(tag);
-      if (cls) e.className = cls;
-      if (text) e.textContent = text;
-      return e;
-    };
-    const c = el("article", "cm-card");
-    if (k !== undefined) c.style.setProperty("--i", k);
-    const frame = el("div", "cm-frame");
+  const el = (tag, cls, text) => {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text) e.textContent = text;
+    return e;
+  };
+  // The logo, or the initials while there is none
+  const logo = (p) => {
     if (p.image) {
       const img = el("img", "cm-logo");
       img.src = p.image;
-      img.alt = "Logo " + p.title;
-      img.loading = "lazy";
-      frame.appendChild(img);
-    } else {
-      frame.classList.add("cm-mono", "cm-mono--" + tone(p.title));
-      frame.setAttribute("aria-hidden", "true");
-      frame.textContent = initials(p.title);
+      img.alt = "";
+      img.draggable = false;
+      return img;
     }
+    const m = el("span", "cm-mono cm-mono--" + tone(p.title), initials(p.title));
+    m.setAttribute("aria-hidden", "true");
+    return m;
+  };
+  // What a slide shows: the logo large, fading into the name and note at
+  // the bottom. Lorem ipsum while no note is written on Manage Content
+  // (shown only, not saved).
+  const face = (p) => {
+    const box = el("div", "bp-thumb cm-face");
     const body = el("div", "cm-body");
-    body.append(el("h3", "cm-name", p.title));
-    // Every card has a note under the name: lorem ipsum until one is
-    // written on Manage Content (shown only, not saved)
-    const note = el("p", "cm-note", p.description || NOTE_PLACEHOLDER);
-    if (!p.description) note.classList.add("cm-note--empty");
-    body.append(note);
-    c.append(frame, body);
-    return c;
+    const note = el("div", "cm-note");
+    note.append(el("p", "", p.description || NOTE_PLACEHOLDER));
+    body.append(el("h3", "cm-name", p.title), note);
+    box.append(logo(p), body);
+    return box;
   };
 
-  window.NEXCommunities = { all, card };
+  window.NEXCommunities = { all, logo, face };
 })();
