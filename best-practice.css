@@ -118,9 +118,9 @@ html.scroll-page body {
 
 /* No post yet */
 .bm-empty { margin-top: 64px; text-align: center; }
+.bm-empty[hidden] { display: none; }
 .bm-empty-title { font-size: 22px; font-weight: 600; }
 .bm-empty-text { margin-top: 6px; margin-bottom: 20px; font-size: 15px; opacity: .7; }
-.bm-empty .bm-more { display: inline-flex; align-items: center; text-decoration: none; }
 
 /* "Muat lebih banyak" */
 .bm-more-wrap { margin-top: 56px; text-align: center; }

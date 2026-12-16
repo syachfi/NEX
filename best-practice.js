@@ -8,23 +8,25 @@
   const store = window.NEXContent;
   if (!BP) return;
   const STEP = 12; // posts at first, and added by "Muat lebih banyak"
-  const all = BP.all();
+  const manage = window.NEXPostDialog; // adding, editing, deleting (components/post-dialog.js)
+  let all = BP.all();
   const grid = document.querySelector(".bm-grid");
   const more = document.querySelector(".bm-more");
   const PV = window.NEXPostView;
   const { shortDate, longDate, colour, el, fillWho } = PV;
 
-  document.querySelector(".bm-count").textContent = `${all.length} post`;
-  // No post yet: a note with a link to Manage Content
-  if (!all.length) {
-    const box = el("div", "bm-empty");
-    box.append(el("p", "bm-empty-title", "Belum ada best practice"), el("p", "bm-empty-text", "Best practice yang di-upload di Manage Content akan tampil di sini."));
-    const link = el("a", "bm-more", "Upload di Manage Content");
-    link.href = "manage.html?tab=best-practice";
-    box.appendChild(link);
-    grid.replaceWith(box);
-    return;
-  }
+  // No post yet: a note with a button to add the first one
+  const none = el("div", "bm-empty");
+  const addFirst = el("button", "bm-more", "Add Content");
+  addFirst.type = "button";
+  addFirst.addEventListener("click", manage.add);
+  none.append(el("p", "bm-empty-title", "Belum ada best practice"), el("p", "bm-empty-text", "Klik tombol di bawah untuk menambahkan yang pertama."), addFirst);
+  grid.after(none);
+  const top = () => {
+    document.querySelector(".bm-count").textContent = `${all.length} post`;
+    none.hidden = all.length > 0;
+  };
+  top();
 
   // ---------- Cards (made once, then moved between columns) ----------
   const cards = new Map();
@@ -61,7 +63,7 @@
       e.preventDefault();
       open(k);
     });
-    const c = { a, ready };
+    const c = { a, box: manage.wrap(a, p), ready };
     cards.set(p.id, c);
     return c;
   };
@@ -76,7 +78,7 @@
     // also when a resize moves them to other columns (.in)
     list.forEach((c, i) => {
       c.a.style.setProperty("--i", i);
-      shortest().appendChild(c.a);
+      shortest().appendChild(c.box);
     });
   };
   const layout = () => {
@@ -84,16 +86,32 @@
     grid.replaceChildren(...cols);
     place(all.slice(0, shown).map((p, k) => card(p, k)));
   };
-  const showMore = async () => {
+  let turn = 0; // a change while pictures are still loading starts over
+  const showMore = async (n) => {
+    const mine = turn;
     const from = shown;
-    shown = Math.min(all.length, shown + STEP);
+    shown = Math.min(all.length, shown + n);
     const add = all.slice(from, shown).map((p, k) => card(p, from + k));
     await Promise.all(add.map((c) => c.ready));
+    if (mine !== turn) return;
     if (!cols.length) layout();
     else place(add);
     more.hidden = shown >= all.length;
   };
-  more.addEventListener("click", showMore);
+  more.addEventListener("click", () => showMore(STEP));
+  manage.onChange = async (what) => {
+    const n = Math.max(STEP, shown); // as many as were in view
+    all = BP.all();
+    top();
+    turn++;
+    cards.clear();
+    shown = 0;
+    cols = [];
+    const y = scrollY;
+    await showMore(n);
+    if (what === "add") scrollTo({ top: 0, behavior: "smooth" });
+    else scrollTo(0, y);
+  };
   let lastCount = colCount();
   window.addEventListener("resize", () => {
     if (colCount() !== lastCount) { lastCount = colCount(); layout(); }
@@ -111,7 +129,7 @@
   const open = (k) => { if (all[k]) viewer.open(all[k], { list: () => all }); };
 
   // Start: the first 12; ?id=… (from NEX Learning) opens that post
-  showMore().then(() => {
+  showMore(STEP).then(() => {
     const id = new URLSearchParams(location.search).get("id");
     const k = id ? all.findIndex((p) => p.id === id) : -1;
     if (k >= 0) open(k);

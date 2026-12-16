@@ -19,8 +19,9 @@
   const load = () => A.all().filter((p) => !com || p.community === com.id);
   let all = load();
   // Adding, editing and deleting on this page (components/post-dialog.js);
-  // pages without it point to Manage Content
-  const manage = window.NEXPostDialog || null;
+  // on a community's list the new activity is of that community
+  const manage = window.NEXPostDialog;
+  if (com) manage.preset = { community: com.id };
   if (com) {
     const here = document.querySelector('.ap-crumbs [aria-current="page"]');
     const link = document.createElement("a");
@@ -69,10 +70,7 @@
     // Who wrote it: "Name · UNIT" (older articles kept no name)
     const by = [p.name, p.unit].filter(Boolean).join(" · ");
     if (by) a.append(el("p", "ap-by", by));
-    if (!manage) return a;
-    const item = el("div", "ap-item");
-    item.append(a, manage.menu(p));
-    return item;
+    return manage.wrap(a, p);
   };
 
   // Page numbers: ‹ 1 2 3 … ›, with … when there are many pages
@@ -110,10 +108,8 @@
     const none = !all.length;
     tools.hidden = none;
     emptyTitle.textContent = none ? cfg.empty || "Belum ada article" : noMatch[0];
-    emptyText.textContent = !none ? noMatch[1]
-      : manage ? "Klik tombol di bawah untuk menambahkan yang pertama."
-        : (cfg.label || "Article") + " yang di-upload di Manage Content akan tampil di sini.";
-    emptyBtn.textContent = !none ? noMatch[2] : manage ? "Add Content" : "Upload di Manage Content";
+    emptyText.textContent = none ? "Klik tombol di bawah untuk menambahkan yang pertama." : noMatch[1];
+    emptyBtn.textContent = none ? "Add Content" : noMatch[2];
 
     pages.replaceChildren();
     if (last > 1) {
@@ -136,25 +132,18 @@
   search.addEventListener("input", () => show(1));
   sort.addEventListener("change", () => show(1));
   emptyBtn.addEventListener("click", () => {
-    if (!all.length) {
-      if (manage) manage.add();
-      else location.href = "manage.html?tab=" + KIND;
-      return;
-    }
+    if (!all.length) return manage.add();
     search.value = "";
     show(1);
     search.focus();
   });
-  if (manage) {
-    document.querySelector(".ap-add").addEventListener("click", manage.add);
-    manage.onChange = (what) => {
-      all = load();
-      if (what === "add") { // the new one is first on the first page
-        search.value = "";
-        sort.value = "new";
-      }
-      show(what === "add" ? 1 : page, what === "add");
-    };
-  }
+  manage.onChange = (what) => {
+    all = load();
+    if (what === "add") { // the new one is first on the first page
+      search.value = "";
+      sort.value = "new";
+    }
+    show(what === "add" ? 1 : page, what === "add");
+  };
   show(page);
 })();

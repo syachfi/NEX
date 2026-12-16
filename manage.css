@@ -406,8 +406,13 @@ a.mc-edit { text-decoration: none; }
 .mc-dialog .mc-panel { display: block; margin: 0; }
 .mc-dialog .mc-form-title { font-size: 22px; font-weight: 700; padding: 24px 48px 0 0; }
 .mc-dialog .mc-form.editing { padding-left: 0; border-left: 0; }
-.mc-dialog .mc-drop--article { width: min(100%, 380px); }
-/* The buttons stay in view while the fields scroll */
+.mc-dialog .mc-drop--article,
+.mc-dialog .mc-drop--is { width: min(100%, 380px); }
+.mc-dialog .mc-drop--bp { width: min(100%, 220px); }
+.mc-dialog .mc-drop--logo { width: min(100%, 180px); }
+/* The buttons, and the progress of an upload above them, stay in view while
+   the fields scroll */
+.mc-dialog .mc-progress { position: sticky; bottom: 73px; z-index: 4; margin: 0 -28px -18px; padding: 12px 28px; background: #fff; }
 .mc-dialog .mc-actions { position: sticky; bottom: 0; z-index: 4; margin: 0 -28px; padding: 14px 28px; border-top: 1px solid var(--line); background: #fff; gap: 10px; }
 .mc-dialog-close {
   -webkit-appearance: none;
@@ -429,8 +434,37 @@ a.mc-edit { text-decoration: none; }
 .mc-dialog-close svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 .mc-dialog-close:focus-visible { outline: 2px solid var(--nex-blue); }
 
+/* ---------- On the See All pages ---------- */
+/* "Add Content": in line with the title, at the avatar */
+:is(.ap-head, .bm-head):has(.ap-add) { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 20px; }
+:is(.ap-head, .bm-head):has(.ap-add) > :is(.ap-crumbs, .ap-count, .bm-crumbs, .bm-count) { grid-column: 1 / -1; }
+.ap-add {
+  grid-area: 2 / 2;
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  margin-top: 8px;
+  padding: 0 15px 0 12px;
+  border: 0;
+  border-radius: 17px;
+  background: #84bd00;
+  font: 600 13px var(--font);
+  color: var(--nex-blue);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: filter .2s ease;
+}
+.ap-add svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; }
+.ap-add:hover { filter: brightness(1.06); }
+.ap-add:focus-visible { outline: 2px solid var(--nex-blue); outline-offset: 2px; }
+/* A card with its "⋯" (outside the link) */
+.ap-item { position: relative; min-width: 0; }
+
 /* "⋯" on a card: Edit, Hapus */
 .mc-more { position: absolute; top: 12px; right: 12px; z-index: 2; }
+.mc-more:has([aria-expanded="true"]) { z-index: 5; } /* above the "⋯" of other cards */
 .mc-more-btn {
   display: grid;
   place-items: center;
@@ -454,13 +488,27 @@ a.mc-edit { text-decoration: none; }
   background: #fff;
   box-shadow: 0 8px 28px rgba(0, 40, 70, .22);
 }
-.mc-more-list button { display: block; width: 100%; padding: 10px 12px; border: 0; border-radius: 8px; background: none; text-align: left; font: 600 14px var(--font); color: var(--nex-blue); cursor: pointer; }
+.mc-more-list :is(button, a) { display: block; width: 100%; padding: 10px 12px; border: 0; border-radius: 8px; background: none; text-align: left; font: 600 14px var(--font); color: var(--nex-blue); text-decoration: none; cursor: pointer; }
 .mc-more-list .mc-more-del { color: #c0392b; }
-.mc-more button:focus-visible { outline: 2px solid var(--nex-blue); outline-offset: 2px; }
+.mc-more :is(button, a):focus-visible { outline: 2px solid var(--nex-blue); outline-offset: 2px; }
+/* Smaller on small cards (4 a row) */
+.bm-card + .mc-more,
+.iv-card + .mc-more { top: 8px; right: 8px; }
+.bm-card + .mc-more .mc-more-btn,
+.iv-card + .mc-more .mc-more-btn { width: 32px; height: 32px; }
+.bm-card + .mc-more .mc-more-list,
+.iv-card + .mc-more .mc-more-list { top: 38px; }
+/* GMF Community: in the bottom right corner, under the category label */
+.cl-card { height: 100%; }
+.ap-item .cl-body { padding-right: 26px; }
+.cl-card + .mc-more { top: auto; bottom: 8px; right: 8px; }
+.cl-card + .mc-more .mc-more-btn { width: 30px; height: 30px; background: none; box-shadow: none; }
+.cl-card + .mc-more .mc-more-list { top: 34px; z-index: 3; }
 @media (hover: hover) {
+  .cl-card + .mc-more .mc-more-btn:hover { background: #eef4f8; }
   .mc-dialog-close:hover { background: #eef4f8; }
   .mc-more-btn:hover { background: #fff; }
-  .mc-more-list button:hover { background: #f2f7fa; }
+  .mc-more-list :is(button, a):hover { background: #f2f7fa; }
   .mc-more-list .mc-more-del:hover { background: #fdf0ee; }
 }
 /* "Berhasil ditambahkan." */
@@ -482,11 +530,17 @@ a.mc-edit { text-decoration: none; }
 }
 .mc-toast.on { opacity: 1; translate: -50% 0; }
 @media (max-width: 640px) {
+  /* Long titles need the whole width: the button goes to the row under it,
+     beside the number of posts */
+  :is(.ap-head, .bm-head):has(.ap-add) > :is(.ap-title, .bm-title) { grid-column: 1 / -1; }
+  :is(.ap-head, .bm-head):has(.ap-add) > :is(.ap-count, .bm-count) { grid-area: 3 / 1; align-self: center; }
+  .ap-add { grid-area: 3 / 2; margin-top: 4px; }
   .mc-dialog { border-radius: 16px; }
   .mc-dialog-body { padding: 0 18px; }
   .mc-dialog .mc-form-title { font-size: 20px; padding-top: 18px; }
   .mc-dialog-close { top: 10px; right: 10px; }
   .mc-dialog .mc-actions { flex-wrap: wrap; margin: 0 -18px; padding: 12px 18px; }
+  .mc-dialog .mc-progress { bottom: 69px; margin: 0 -18px -18px; padding: 12px 18px; }
   .mc-dialog .mc-msg:not(:empty) { flex-basis: 100%; }
   .mc-dialog .mc-field :is(input, select, textarea) { font-size: 16px; }
 }

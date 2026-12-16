@@ -1,14 +1,18 @@
 /*
  * NEXPostDialog — adding, editing and deleting posts on a "See All" page
- * (article.html; the other See All pages can follow).
+ * (Article, Best Practice, Inspirational and Retirement Stories, Recent
+ * Activities, GMF Community).
  *
  * The page holds <dialog class="mc-dialog"> with the section's upload form
  * (.mc-panel, the same form as on Manage Content, run by manage.js), so load
- * manage.css, and manage.js before this file. null without that dialog.
+ * manage.css, and manage.js before this file. The page's "Add Content"
+ * button (.ap-add) opens it.
  *
+ *   NEXPostDialog.preset = {}  → fields filled in on adding, e.g. { community }
  *   NEXPostDialog.add()        → opens the empty form
  *   NEXPostDialog.edit(post)   → opens the form filled with a post
- *   NEXPostDialog.menu(post)   → the "⋯" button of a card, with Edit and Hapus
+ *   NEXPostDialog.wrap(card, post, settingHref) → the card with a "⋯" button:
+ *                                Edit (or a link "Setting") and Hapus
  *   NEXPostDialog.onChange = (what) => …   after "add", "edit" or "delete"
  */
 window.NEXPostDialog = (() => {
@@ -16,7 +20,7 @@ window.NEXPostDialog = (() => {
   const panel = dialog && dialog.querySelector(".mc-panel");
   const form = panel && panel.NEXForm;
   if (!form) return null;
-  const api = { onChange: () => {} };
+  const api = { onChange: () => {}, preset: null };
 
   const toastBox = document.createElement("p");
   toastBox.className = "mc-toast";
@@ -34,7 +38,7 @@ window.NEXPostDialog = (() => {
   const open = (post) => {
     dialog.showModal();
     if (post) form.edit(post);
-    else form.add();
+    else form.add(api.preset);
     dialog.querySelector(".mc-dialog-body").scrollTop = 0;
   };
   const close = () => {
@@ -44,6 +48,8 @@ window.NEXPostDialog = (() => {
   };
   api.add = () => open(null);
   api.edit = (post) => open(post);
+  const addBtn = document.querySelector(".ap-add");
+  if (addBtn) addBtn.addEventListener("click", api.add);
   dialog.querySelector(".mc-dialog-close").addEventListener("click", close);
   panel.addEventListener("nex-cancel", close);
   panel.addEventListener("nex-saved", (e) => {
@@ -77,15 +83,15 @@ window.NEXPostDialog = (() => {
     btn.focus();
   });
 
-  api.menu = (post) => {
+  const menu = (post, settingHref) => {
     const name = post.title || post.caption || "post ini";
     const box = document.createElement("div");
     box.className = "mc-more";
     box.innerHTML =
       '<button class="mc-more-btn" type="button" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2" /><circle cx="12" cy="12" r="2" /><circle cx="19" cy="12" r="2" /></svg></button>' +
-      '<div class="mc-more-list" hidden><button type="button">Edit</button><button class="mc-more-del" type="button">Hapus</button></div>';
-    const [btn, edit, del] = box.querySelectorAll("button");
-    btn.setAttribute("aria-label", "Edit atau hapus " + name);
+      '<div class="mc-more-list" hidden>' + (settingHref ? '<a>Setting</a>' : '<button type="button">Edit</button>') + '<button class="mc-more-del" type="button">Hapus</button></div>';
+    const [btn, edit, del] = box.querySelectorAll("button, a");
+    btn.setAttribute("aria-label", (settingHref ? "Setting" : "Edit") + " atau hapus " + name);
     btn.addEventListener("click", () => {
       const was = opened === box;
       shut();
@@ -94,7 +100,8 @@ window.NEXPostDialog = (() => {
       box.querySelector(".mc-more-list").hidden = false;
       btn.setAttribute("aria-expanded", "true");
     });
-    edit.addEventListener("click", () => { shut(); open(post); });
+    if (settingHref) edit.href = settingHref;
+    else edit.addEventListener("click", () => { shut(); open(post); });
     del.addEventListener("click", () => {
       shut();
       if (!confirm("Hapus \"" + name + "\"?")) return;
@@ -103,6 +110,12 @@ window.NEXPostDialog = (() => {
       api.onChange("delete");
     });
     return box;
+  };
+  api.wrap = (card, post, settingHref) => {
+    const item = document.createElement("div");
+    item.className = "ap-item";
+    item.append(card, menu(post, settingHref)); // the "⋯" beside the link, not in it
+    return item;
   };
   return api;
 })();

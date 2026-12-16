@@ -3,7 +3,7 @@
    far, each with Edit (the post opens in the form; a new picture or video
    is optional) and Hapus.
    Storage: components/content-store.js.
-   Also runs the form alone, in a <dialog> on a See All page (article.html):
+   Also runs the form alone, in a <dialog> on each See All page:
    no tabs and no list there; components/post-dialog.js opens it through
    panel.NEXForm and hears "nex-saved" and "nex-cancel". */
 (() => {
@@ -19,7 +19,7 @@
   // Recent Activities ▸ Komunitas: the communities as they are now (they may
   // have been changed on the GMF Community tab)
   const fillCommunities = () => {
-    const sel = document.querySelector('#panel-activity [name="community"]');
+    const sel = document.querySelector('.mc-panel[data-kind="activity"] [name="community"]');
     const was = sel.value;
     sel.length = 1;
     NEXCommunities.all().forEach((p) => sel.add(new Option(p.title, p.id)));
@@ -347,9 +347,18 @@
     const state = () => JSON.stringify(conf.fields.map((k) => form.elements[k].value));
     let opened = { text: "", image: null };
     const keep = () => { opened = { text: state(), image }; };
+    const ready = () => { if (kind === "activity") fillCommunities(); };
     panel.NEXForm = {
-      add: () => { stopEdit(); say(""); keep(); form.elements[conf.fields[0]].focus(); },
-      edit: (p) => { startEdit(p); keep(); },
+      // preset: fields already filled in, e.g. { community: id }
+      add: (preset) => {
+        ready();
+        stopEdit();
+        say("");
+        Object.entries(preset || {}).forEach(([k, v]) => { form.elements[k].value = v; });
+        keep();
+        form.elements[conf.fields[0]].focus();
+      },
+      edit: (p) => { ready(); startEdit(p); keep(); },
       dirty: () => state() !== opened.text || image !== opened.image || !!video,
       busy: () => form.classList.contains("busy"),
     };

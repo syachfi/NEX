@@ -3,9 +3,9 @@
      data-kind      the kind of post on Manage Content (default inspirational)
      data-feature   "false": no large newest video at the top, only the grid
      data-by        a label over who posted it, e.g. "Diunggah oleh"
-                    (Retirement Stories: typed on Manage Content, free text)
+                    (Retirement Stories: typed on uploading, free text)
      data-empty     the "Belum ada …" title when nothing is uploaded yet
-   Every video uploaded on Manage Content, newest first. The newest one large at the top (only with
+   Every video uploaded, newest first. The newest one large at the top (only with
    no search and "Terbaru"), the others in a grid of 4, 12 at a time with
    "Muat lebih banyak". The search filters on title, name, unit and description. A card opens
    the video large and plays it; comments under the title, as on Best
@@ -19,13 +19,19 @@
   const PAGE = KIND === "inspirational" ? "inspirational.html" : KIND + ".html";
   const FEATURE = cfg.feature !== "false";
   const BY = cfg.by || "";
-  const all = store.list(KIND);
+  let all = store.list(KIND);
+  const manage = window.NEXPostDialog; // adding, editing, deleting (components/post-dialog.js)
 
   const slot = document.querySelector(".iv-feature-slot");
   const grid = document.querySelector(".iv-grid");
   const more = document.querySelector(".iv-more");
   const count = document.querySelector(".ap-count");
   const empty = document.querySelector(".ap-empty");
+  const emptyTitle = empty.querySelector(".ap-empty-title");
+  const emptyText = empty.querySelector(".ap-empty-text");
+  const emptyBtn = empty.querySelector(".ap-empty-clear");
+  const noMatch = [emptyTitle, emptyText, emptyBtn].map((e) => e.textContent); // a search without results
+  const tools = document.querySelector(".ap-tools");
   const search = document.querySelector(".ap-search input");
   const sort = document.querySelector(".ap-sort select");
 
@@ -85,7 +91,7 @@
     a.style.setProperty("--i", k);
     opener(a, p);
     a.append(cover(p), el("h2", "iv-card-title", p.title), meta(p, "iv-meta"));
-    return a;
+    return manage.wrap(a, p);
   };
   const feature = (p) => {
     const a = el("a", "iv-feature");
@@ -96,7 +102,7 @@
     const d = (p.description || "").replace(/\s+/g, " ").trim();
     if (d) text.appendChild(el("p", "iv-feature-desc", d));
     a.append(cover(p, "iv-thumb--large"), text);
-    return a;
+    return manage.wrap(a, p);
   };
 
   // ---------- The list ----------
@@ -115,6 +121,12 @@
     showMore();
     count.textContent = q ? `${list.length} dari ${all.length} video` : `${all.length} video`;
     empty.hidden = list.length > 0;
+    // No video at all: no search or sort, and a button to add the first one
+    const none = !all.length;
+    tools.hidden = none;
+    emptyTitle.textContent = none ? cfg.empty || "Belum ada inspirational story" : noMatch[0];
+    emptyText.textContent = none ? "Klik tombol di bawah untuk menambahkan yang pertama." : noMatch[1];
+    emptyBtn.textContent = none ? "Add Content" : noMatch[2];
   }
   function showMore() {
     const rest = featured ? list.slice(1) : list;
@@ -126,23 +138,24 @@
   more.addEventListener("click", showMore);
   search.addEventListener("input", show);
   sort.addEventListener("change", show);
-  document.querySelector(".ap-empty-clear").addEventListener("click", () => {
+  emptyBtn.addEventListener("click", () => {
+    if (!all.length) return manage.add();
     search.value = "";
     show();
     search.focus();
   });
   show();
-
-  // No video yet: no search or sort, a note with a link to Manage Content
-  if (!all.length) {
-    document.querySelector(".ap-tools").hidden = true;
-    empty.querySelector(".ap-empty-title").textContent = cfg.empty || "Belum ada inspirational story";
-    empty.querySelector(".ap-empty-text").textContent = "Video yang di-upload di Manage Content akan tampil di sini.";
-    const link = el("a", "ap-empty-clear", "Upload di Manage Content");
-    link.href = "manage.html?tab=" + KIND;
-    empty.querySelector(".ap-empty-clear").replaceWith(link);
-    return;
-  }
+  manage.onChange = (what) => {
+    all = store.list(KIND);
+    const had = shown; // as many as were in view, so the page keeps its place
+    if (what === "add") {
+      search.value = "";
+      sort.value = "new";
+    }
+    show();
+    while (shown < had && !more.hidden) showMore();
+    if (what === "add") scrollTo({ top: 0, behavior: "smooth" });
+  };
 
   // ---------- One video, large (components/video-view.js) ----------
   // ‹ › and ← → follow the list as it is shown (search and sort included)

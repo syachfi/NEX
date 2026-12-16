@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="article.css" />
   <link rel="stylesheet" href="community.css" />
+  <link rel="stylesheet" href="manage.css" />
 </head>
 <body>
   <!-- GMF Community list: "See All" of the GMF Community section on NEX
@@ -31,6 +32,10 @@
       </nav>
       <h1 class="ap-title">GMF Community</h1>
       <p class="ap-count" aria-live="polite"></p>
+      <button class="ap-add" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+        <span>Add Content</span>
+      </button>
     </header>
 
     <div class="ap-tools">
@@ -50,9 +55,53 @@
 
   </main>
 
+  <!-- Add Content, and Edit under the "⋯" of a card (components/post-dialog.js):
+       the same form as Manage Content ▸ GMF Community (manage.js, manage.css) -->
+  <dialog class="mc-dialog" aria-labelledby="mc-dialog-title">
+    <button class="mc-dialog-close" type="button" aria-label="Tutup">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+    </button>
+    <div class="mc-dialog-body">
+    <section class="mc-panel" data-kind="community">
+      <form class="mc-form" novalidate>
+        <h2 class="mc-form-title" id="mc-dialog-title">Tambah Komunitas</h2>
+        <label class="mc-drop mc-drop--logo">
+          <input type="file" name="image" accept="image/*" />
+          <span class="mc-drop-hint">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" /></svg>
+            <strong>Pilih logo</strong>
+            <span>boleh dikosongkan · PNG, JPG, WebP</span>
+          </span>
+          <img class="mc-drop-preview" alt="" hidden />
+        </label>
+        <label class="mc-field">
+          <span>Nama komunitas</span>
+          <input type="text" name="title" maxlength="80" placeholder="Mis. GMF Basketball" required />
+        </label>
+        <label class="mc-field">
+          <span>Kategori</span>
+          <select name="group" required>
+            <option value="">Pilih kategori</option>
+            <option value="sport">Sport</option>
+            <option value="hobby">Hobby</option>
+            <option value="art">Art</option>
+          </select>
+        </label>
+        <p class="mc-hint">Foto latar, keterangan, About, leader dan member diisi lewat <strong>Setting</strong> di halaman komunitasnya.</p>
+        <div class="mc-actions">
+          <p class="mc-msg" aria-live="polite"></p>
+          <button class="mc-submit" type="submit">Simpan</button>
+        </div>
+      </form>
+    </section>
+    </div>
+  </dialog>
+
   <script src="components/header.js"></script>
   <script src="components/content-store.js"></script>
   <script src="components/communities.js"></script>
+  <script src="manage.js"></script>
+  <script src="components/post-dialog.js"></script>
   <script src="gmf-community.js"></script>
 </body>
 </html>

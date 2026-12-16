@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="components/header.css" />
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="best-practice.css" />
+  <link rel="stylesheet" href="manage.css" />
 </head>
 <body>
   <!-- Best Practice: "See All" of the Best Practice section on NEX Learning.
@@ -18,7 +19,7 @@
        newest first from left to right, then down. Under each: who uploaded
        it, the date and the caption (2 lines). A click opens the post large
        with its full description (?id=<post id>). 12 posts, then "Muat lebih
-       banyak". Posts: components/best-practices.js (samples + uploads). -->
+       banyak". Posts: components/best-practices.js (uploads). -->
   <nex-header active="learning" sticky></nex-header>
 
   <main class="bm">
@@ -30,11 +31,51 @@
       </nav>
       <h1 class="bm-title">Best Practice</h1>
       <p class="bm-count"></p>
+      <button class="ap-add" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+        <span>Add Content</span>
+      </button>
     </header>
 
     <div class="bm-grid"></div>
     <p class="bm-more-wrap"><button type="button" class="bm-more" hidden>Muat lebih banyak</button></p>
   </main>
+
+  <!-- Add Content, and Edit under the "⋯" of a card (components/post-dialog.js):
+       the same form as Manage Content ▸ Best Practice (manage.js, manage.css) -->
+  <dialog class="mc-dialog" aria-labelledby="mc-dialog-title">
+    <button class="mc-dialog-close" type="button" aria-label="Tutup">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+    </button>
+    <div class="mc-dialog-body">
+    <section class="mc-panel" data-kind="bestPractice">
+      <form class="mc-form" novalidate>
+        <h2 class="mc-form-title" id="mc-dialog-title">Tambah Best Practice</h2>
+        <label class="mc-drop mc-drop--bp">
+          <input type="file" name="image" accept="image/*" />
+          <span class="mc-drop-hint">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" /></svg>
+            <strong>Pilih gambar</strong>
+            <span>atau tarik ke sini · bentuk apa saja</span>
+          </span>
+          <img class="mc-drop-preview" alt="" hidden />
+        </label>
+        <label class="mc-field">
+          <span>Caption</span>
+          <input type="text" name="caption" maxlength="120" placeholder="Caption singkat (tampil 2 baris di bawah post)" required />
+        </label>
+        <label class="mc-field">
+          <span>Deskripsi <em class="mc-optional">(boleh dikosongkan)</em></span>
+          <textarea name="description" rows="8" placeholder="Penjelasan lengkap best practice ini. Untuk paragraf baru, beri satu baris kosong."></textarea>
+        </label>
+        <div class="mc-actions">
+          <p class="mc-msg" aria-live="polite"></p>
+          <button class="mc-submit" type="submit">Simpan</button>
+        </div>
+      </form>
+    </section>
+    </div>
+  </dialog>
 
   <!-- One post, large (like Instagram on desktop): picture on the left; on
        the right who / when, then caption, full description and comments,
@@ -87,6 +128,8 @@
   <script src="components/content-store.js"></script>
   <script src="components/best-practices.js"></script>
   <script src="components/post-view.js"></script>
+  <script src="manage.js"></script>
+  <script src="components/post-dialog.js"></script>
   <script src="best-practice.js"></script>
 </body>
 </html>

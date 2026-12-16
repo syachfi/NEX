@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="article.css" />
   <link rel="stylesheet" href="best-practice.css" />
   <link rel="stylesheet" href="inspirational.css" />
+  <link rel="stylesheet" href="manage.css" />
 </head>
 <body>
   <!-- Retirement Stories: "See All" of the Retirement Stories section on
@@ -35,6 +36,10 @@
       </nav>
       <h1 class="ap-title">Retirement Stories</h1>
       <p class="ap-count" aria-live="polite"></p>
+      <button class="ap-add" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+        <span>Add Content</span>
+      </button>
     </header>
 
     <div class="ap-tools">
@@ -66,6 +71,46 @@
       <button type="button" class="bm-more iv-more" hidden>Muat lebih banyak</button>
     </div>
   </main>
+
+  <!-- Add Content, and Edit under the "⋯" of a card (components/post-dialog.js):
+       the same form as Manage Content ▸ Retirement Stories (manage.js, manage.css) -->
+  <dialog class="mc-dialog" aria-labelledby="mc-dialog-title">
+    <button class="mc-dialog-close" type="button" aria-label="Tutup">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+    </button>
+    <div class="mc-dialog-body">
+    <section class="mc-panel" data-kind="retirement">
+      <form class="mc-form" novalidate>
+        <h2 class="mc-form-title" id="mc-dialog-title">Tambah Retirement Story</h2>
+        <label class="mc-drop mc-drop--is">
+          <input type="file" name="image" accept="video/mp4,video/webm,video/quicktime,video/*" />
+          <span class="mc-drop-hint">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" /><path d="m10 9 5 3-5 3z" /></svg>
+            <strong>Pilih video</strong>
+            <span>atau tarik ke sini · MP4, WebM, MOV · maks. 300 MB</span>
+          </span>
+          <img class="mc-drop-preview" alt="" hidden />
+        </label>
+        <label class="mc-field">
+          <span>Judul</span>
+          <input type="text" name="title" maxlength="140" placeholder="Mis. Purna Bakti Bapak/Ibu … – Unit … (tampil 2 baris)" required />
+        </label>
+        <label class="mc-field">
+          <span>Diunggah oleh</span>
+          <input type="text" name="uploader" maxlength="80" placeholder="Mis. Unit THB, Divisi Base Maintenance, atau nama Anda" required />
+        </label>
+        <label class="mc-field">
+          <span>Deskripsi <em class="mc-optional">(boleh dikosongkan)</em></span>
+          <textarea name="description" rows="6" placeholder="Cerita singkat tentang beliau dan video ini. Untuk paragraf baru, beri satu baris kosong."></textarea>
+        </label>
+        <div class="mc-actions">
+          <p class="mc-msg" aria-live="polite"></p>
+          <button class="mc-submit" type="submit">Simpan</button>
+        </div>
+      </form>
+    </section>
+    </div>
+  </dialog>
 
   <!-- One video, large: the video on the left (plays at once), on the right
        who uploaded it and when, the title and length, the description
@@ -114,6 +159,8 @@
   <script src="components/header.js"></script>
   <script src="components/content-store.js"></script>
   <script src="components/video-view.js"></script>
+  <script src="manage.js"></script>
+  <script src="components/post-dialog.js"></script>
   <script src="inspirational.js"></script>
 </body>
 </html>
