@@ -50,19 +50,27 @@ html.scroll-page body {
   flex-direction: column;
   gap: var(--gap);
 }
-/* One card: the picture on top, then who, caption and reactions on a very
-   light blue-grey joined to it */
+/* One card: the picture on top, then who and caption on a very light
+   blue-grey joined to it; the reactions hang on its bottom edge */
 .bm-col .ap-item {
   --pad: 14px;
-  border-radius: 16px;
-  background: #f3f6f9;
   animation: bm-in .5s ease backwards; /* (not "both": the emoji bubble must stay above the next cards) */
   animation-delay: calc(var(--i, 0) * 45ms);
 }
 .bm-col .ap-item.in { animation: none; }
-.bm-card { display: block; color: inherit; text-decoration: none; }
+.bm-card { display: block; padding-bottom: 20px; border-radius: 16px; background: #f3f6f9; color: inherit; text-decoration: none; }
 .bm-card .bm-who, .bm-card .bm-caption { padding: 0 var(--pad); }
-.bm-col .so { margin: 4px 0 0 calc(var(--pad) - 9px); padding-bottom: 8px; }
+/* Reactions and 💬 as small white pills, as on WhatsApp: only their top
+   touches the box, the rest is below it */
+.bm-col .so { gap: 6px; margin: -10px 0 0 10px; }
+.bm-col .so-btn { height: 28px; padding: 0 9px; border: 1px solid #dde6ed; border-radius: 14px; background: #fff; box-shadow: 0 1px 3px rgba(0, 40, 70, .1); }
+.bm-col .so-hand { font-size: 15px; }
+.bm-col .so-talk svg { width: 16px; height: 16px; }
+.bm-col .so-react.mine { border-color: #cfe3a0; background: #eff6dd; }
+@media (hover: hover) {
+  .bm-col .so-btn:hover { background: #eef4f8; }
+  .bm-col .so-react.mine:hover { background: #e4f0c8; }
+}
 @keyframes bm-in { from { opacity: 0; translate: 0 16px; } }
 .bm-thumb {
   border-radius: 16px 16px 0 0;
@@ -390,7 +398,7 @@ html.scroll-page body {
   .bm-unit:not(:empty)::after { width: 3px; height: 3px; margin: 0 5px; }
   .bm-caption { font-size: 13px; }
   .bm-col .ap-item { --pad: 10px; }
-  .bm-col .so { margin-top: 2px; padding-bottom: 5px; }
+  .bm-col .so { gap: 5px; margin-left: 7px; }
   /* Full screen: picture on top, the text below; the whole box scrolls */
   .bm-view { width: 100vw; height: 100dvh; margin: 0; }
   /* A column filling the screen: with little text the comment box still
