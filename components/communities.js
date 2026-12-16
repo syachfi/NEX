@@ -140,7 +140,7 @@
   const withRole = (p) => (m, i) => ({ ...m, role: ROLES[m.role] ? m.role : i === or(p.leader, 0) ? "leader" : "member" });
   // Schedule: what comes back (regular) and what is on one date (events).
   //   regular { title, place, every: a key of EVERY, day: 0 (Sunday)–6, from, to }
-  //   events  { title, place, date: "2026-12-31", from, to }   (times "17:00" or "")
+  //   events  { title, place, date: "2026-12-31", from, to, note }   (times "17:00" or "")
   const DAYS = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
   const EVERY = { week: "Setiap minggu", two: "2 minggu sekali", month: "Sebulan sekali" };
   const inDays = (n) => {
@@ -156,9 +156,9 @@
       { title: "Evaluasi bulanan", place: at, every: "month", day: 5, from: "16:30", to: "17:30" },
     ],
     events: [
-      { title: "Sambutan member baru", place: at, date: inDays(10), from: "16:00", to: "17:30" },
-      { title: "Community gathering", place: at, date: inDays(24), from: "08:00", to: "12:00" },
-      { title: "Kegiatan bersama antarkomunitas", place: at, date: inDays(45), from: "07:00", to: "11:00" },
+      { title: "Sambutan member baru", place: at, date: inDays(10), from: "16:00", to: "17:30", note: "Perkenalan member baru, pengenalan kegiatan komunitas, dan sesi tanya jawab." },
+      { title: "Community gathering", place: at, date: inDays(24), from: "08:00", to: "12:00", note: "Kumpul bersama seluruh member, terbuka juga untuk keluarga." },
+      { title: "Kegiatan bersama antarkomunitas", place: at, date: inDays(45), from: "07:00", to: "11:00", note: "Kegiatan gabungan dengan komunitas lain di GMF." },
     ],
   });
   const details = (p) => ({

@@ -62,6 +62,7 @@
     const fill = (sel, list, when, none) => $(sel).replaceChildren(...(list.length ? list.map((x) => {
       const li = el("li", "cv-slot");
       li.append(el("p", "cv-slot-when", [when(x), hours(x)].filter(Boolean).join(" · ")), el("p", "cv-slot-title", x.title), el("p", "cv-slot-place", x.place));
+      if (x.note) li.append(el("p", "cv-slot-note", x.note));
       return li;
     }) : [el("li", "cv-slot-none", none)]));
     const by = (key) => (a, b) => (key(a) < key(b) ? -1 : key(a) > key(b) ? 1 : 0);

@@ -280,15 +280,18 @@
 .cv-section .article-grid { margin-top: 24px; }
 .cv-section .see-all { height: 38px; margin-top: 28px; padding: 0 18px 0 22px; gap: 8px; border-radius: 19px; font-size: 14px; line-height: 20px; }
 .cv-section .see-all img { width: 15px; height: 15px; }
-/* ---------- Schedule: a panel in the welcome card's colours with two lists.
-   A row: when (small), the name, and the place at the right ---------- */
+/* ---------- Schedule: two panels in the welcome card's colours, meetups above
+   events. A row: when (small), the name, the place at the right, and an
+   event's note under it ---------- */
 .cv-schedule {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 36px 64px;
+  gap: 24px;
   width: 100%;
   margin-top: 24px;
-  padding: 32px 40px 28px;
+}
+.cv-schedule > div {
+  min-width: 0;
+  padding: 28px 40px 18px;
   border-radius: 24px;
   color: #fff;
   background:
@@ -308,7 +311,7 @@
 .cv-slot-title { font-size: 15px; font-weight: 600; line-height: 1.45; overflow-wrap: anywhere; }
 .cv-slot-place { max-width: 180px; font-size: 14px; line-height: 1.55; text-align: right; overflow-wrap: anywhere; }
 .cv-slot-none { padding: 14px 0; border-top: 1px solid rgba(255, 255, 255, .28); font-size: 14px; line-height: 1.5; color: #d5e8f2; }
-@media (max-width: 800px) { .cv-schedule { grid-template-columns: minmax(0, 1fr); } }
+.cv-slot-note { grid-column: 1 / -1; max-width: 760px; font-size: 14px; line-height: 1.6; color: #d5e8f2; white-space: pre-line; overflow-wrap: anywhere; }
 
 #members { padding-bottom: 96px; }
 .cv-members {
@@ -372,7 +375,9 @@
   .cv-section .see-all { height: 34px; margin-top: 20px; padding: 0 12px 0 16px; font-size: 13px; }
   .cv-members { grid-template-columns: minmax(0, 1fr); margin-top: 24px; }
   .cv-member { padding: 12px 14px; }
-  .cv-schedule { gap: 28px; margin-top: 20px; padding: 22px 20px 14px; border-radius: 20px; }
+  .cv-schedule { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 20px; }
+  .cv-schedule > div { padding: 20px 20px 8px; border-radius: 20px; }
+  .cv-slot-note { font-size: 13.5px; }
   .cv-schedule h3 { font-size: 16px; }
   .cv-slot-title { font-size: 14.5px; }
   .cv-slot-place { max-width: 120px; font-size: 13px; line-height: 1.6; }

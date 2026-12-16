@@ -209,10 +209,12 @@
       const li = document.createElement("li");
       li.className = "cs-slot";
       const input = (key, type) => {
-        const n = document.createElement("input");
-        n.type = type;
+        const n = document.createElement(type === "long" ? "textarea" : "input");
+        if (type === "long") n.rows = 3;
+        else n.type = type;
         n.value = x[key] || "";
         if (type === "text") n.maxLength = 80;
+        if (type === "long") n.maxLength = 300;
         n.dataset.key = key;
         n.addEventListener("input", () => { x[key] = n.value; });
         return n;
@@ -241,7 +243,7 @@
         const check = () => { past.hidden = !x.date || x.date >= C.inDays(0); };
         date.addEventListener("input", check);
         check();
-        li.append(field("Tanggal", date, "half"), field("Mulai", input("from", "time")), field("Selesai", input("to", "time")), field("Tempat", input("place", "text"), "full"), past);
+        li.append(field("Tanggal", date, "half"), field("Mulai", input("from", "time")), field("Selesai", input("to", "time")), field("Tempat", input("place", "text"), "full"), field("Keterangan", input("note", "long"), "full"), past);
       } else {
         // Monday first
         const days = [1, 2, 3, 4, 5, 6, 0].map((n) => [n, C.DAYS[n]]);
@@ -254,7 +256,7 @@
   dialog.querySelectorAll("[data-add]").forEach((b) => b.addEventListener("click", () => {
     const kind = b.dataset.add;
     // On top, where it is seen; the page puts them in order
-    plan[kind].unshift({ title: "", place: f.place.value.trim(), ...(kind === "events" ? { date: "" } : { every: "week", day: 1 }), from: "", to: "" });
+    plan[kind].unshift({ title: "", place: f.place.value.trim(), ...(kind === "events" ? { date: "", note: "" } : { every: "week", day: 1 }), from: "", to: "" });
     drawSlots(kind);
     $('.cs-slots[data-list="' + kind + '"] input').focus();
   }));
@@ -324,7 +326,7 @@
     if (!text("title")) return wrong("look", f.title, "Isi nama komunitasnya.");
     const bad = planWrong();
     if (bad) return wrong("plan", dialog.querySelectorAll('.cs-slots[data-list="' + bad[0] + '"] > li')[bad[1]].querySelector('[data-key="' + bad[2] + '"]'), bad[3]);
-    const tidy = (list) => list.map((x) => ({ ...x, title: x.title.trim(), place: x.place.trim() }));
+    const tidy = (list) => list.map((x) => ({ ...x, title: x.title.trim(), place: x.place.trim(), ...(x.note === undefined ? {} : { note: x.note.trim() }) }));
     // The example schedule is not saved as the community's own until changed
     const own = JSON.stringify(plan) !== planBefore ? { schedule: { regular: tidy(plan.regular), events: tidy(plan.events) } } : {};
     saveBtn.disabled = true;
