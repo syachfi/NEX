@@ -199,8 +199,14 @@
               <span class="cs-label">Upcoming Events</span>
               <button class="cs-add" type="button" data-add="events">+ Add Event</button>
             </div>
-            <span class="cs-hint">Acara pada satu tanggal. Setelah tanggalnya lewat, otomatis tidak tampil lagi di halaman.</span>
+            <span class="cs-hint">Acara pada satu tanggal. Setelah tanggalnya lewat, otomatis pindah ke Archive.</span>
             <ul class="cs-slots" data-list="events"></ul>
+          </div>
+          <!-- Past events: only here for now, not on the page (undecided) -->
+          <div class="cs-field cs-archive" hidden>
+            <span class="cs-label">Archive <span class="cs-archive-count"></span></span>
+            <span class="cs-hint">Acara yang sudah lewat. Tidak tampil di halaman komunitas.</span>
+            <ul class="cs-slots" data-list="archive"></ul>
           </div>
         </div>
 

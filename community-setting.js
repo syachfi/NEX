@@ -199,23 +199,36 @@
   let planBefore = "";
   // A short row each; "Edit" opens its fields in place, one at a time
   let opened = null;
-  const slotList = (kind) => $('.cs-slots[data-list="' + kind + '"]');
+  // Three lists: events whose date has passed stand in the archive, the
+  // latest first (they stay in plan.events: a new date brings them back)
+  const isPast = (x) => !!x.date && x.date < C.inDays(0);
+  const LISTS = {
+    regular: () => plan.regular,
+    events: () => plan.events.filter((x) => !isPast(x)),
+    archive: () => plan.events.filter(isPast).sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0)),
+  };
+  const slotOf = (x) => [...dialog.querySelectorAll(".cs-slots > li")].find((li) => li.planItem === x);
   const openSlot = (x) => {
     opened = x;
-    drawSlots("regular");
-    drawSlots("events");
+    Object.keys(LISTS).forEach(drawSlots);
   };
-  const PAST = "Sudah lewat, tidak tampil di halaman.";
   const field = (label, control, cls) => {
     const l = document.createElement("label");
     l.className = "cs-field" + (cls ? " " + cls : "");
     l.append(span("cs-label", label), control);
     return l;
   };
-  const drawSlots = (kind) => {
-    const ul = slotList(kind);
-    ul.replaceChildren(...plan[kind].map((x, i) => {
+  const drawSlots = (name) => {
+    const ul = $('.cs-slots[data-list="' + name + '"]');
+    const kind = name === "regular" ? "regular" : "events";
+    const items = LISTS[name]();
+    if (name === "archive") {
+      $(".cs-archive").hidden = !items.length;
+      $(".cs-archive-count").textContent = "(" + items.length + ")";
+    }
+    ul.replaceChildren(...items.map((x, i) => {
       const li = document.createElement("li");
+      li.planItem = x;
       li.className = "cs-slot";
       const input = (key, type) => {
         const n = document.createElement(type === "long" ? "textarea" : "input");
@@ -241,16 +254,15 @@
       del.setAttribute("aria-label", "Hapus " + (x.title || "jadwal ini"));
       del.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>';
       del.addEventListener("click", () => {
-        plan[kind].splice(i, 1);
-        drawSlots(kind);
-        (ul.querySelectorAll(".cs-remove")[Math.min(i, plan[kind].length - 1)] || $('[data-add="' + kind + '"]')).focus();
+        plan[kind].splice(plan[kind].indexOf(x), 1);
+        drawSlots(name);
+        (ul.querySelectorAll(".cs-remove")[Math.min(i, items.length - 2)] || $('[data-add="' + kind + '"]')).focus();
       });
       if (x !== opened) {
         li.className = "cs-slot-row";
         const text = document.createElement("div");
         text.className = "cs-who";
         text.append(span("cs-who-name", x.title.trim() || "Belum diberi nama"), page.when(x), span("cs-who-about", x.place));
-        if (x.date && x.date < C.inDays(0)) text.append(span("cs-hint", PAST));
         const edit = document.createElement("button");
         edit.type = "button";
         edit.className = "cs-edit";
@@ -258,7 +270,7 @@
         edit.setAttribute("aria-label", "Edit " + (x.title || "jadwal ini"));
         edit.addEventListener("click", () => {
           openSlot(x);
-          const now = ul.children[i];
+          const now = slotOf(x);
           now.querySelector("input").focus({ preventScroll: true });
           now.scrollIntoView({ block: "nearest" });
         });
@@ -272,13 +284,13 @@
       done.textContent = "OK";
       done.addEventListener("click", () => {
         openSlot(null);
-        ul.children[i].querySelector(".cs-edit").focus();
+        slotOf(x).querySelector(".cs-edit").focus(); // maybe in the other list now
       });
       li.append(field(kind === "events" ? "Nama acara" : "Nama kegiatan", input("title", "text"), "wide"), del);
       if (kind === "events") {
         const date = input("date", "date");
-        const past = span("cs-hint cs-past", PAST);
-        const check = () => { past.hidden = !x.date || x.date >= C.inDays(0); };
+        const past = span("cs-hint cs-past", "Tanggal ini sudah lewat, jadi acaranya masuk Archive.");
+        const check = () => { past.hidden = !isPast(x); };
         date.addEventListener("input", check);
         check();
         li.append(field("Tanggal", date, "half"), field("Mulai", input("from", "time")), field("Selesai", input("to", "time")), field("Tempat", input("place", "text"), "full"), field("Keterangan", input("note", "long"), "full"), past);
@@ -317,7 +329,7 @@
     // On top, where it is seen; the page puts them in order
     plan[kind].unshift({ title: "", place: f.place.value.trim(), ...(kind === "events" ? { date: "", note: "" } : { every: "week", days: [] }), from: "", to: "" });
     openSlot(plan[kind][0]);
-    slotList(kind).querySelector("input").focus();
+    slotOf(opened).querySelector("input").focus();
   }));
   // The first thing that is not right: [kind, place in the list, field, why]
   const planWrong = () => {
@@ -386,7 +398,7 @@
     const bad = planWrong();
     if (bad) {
       openSlot(plan[bad[0]][bad[1]]);
-      return wrong("plan", slotList(bad[0]).children[bad[1]].querySelector('[data-key="' + bad[2] + '"]'), bad[3]);
+      return wrong("plan", slotOf(opened).querySelector('[data-key="' + bad[2] + '"]'), bad[3]);
     }
     const tidy = (list) => list.map((x) => ({ ...x, title: x.title.trim(), place: x.place.trim(), ...(x.note === undefined ? {} : { note: x.note.trim() }) }));
     // The example schedule is not saved as the community's own until changed
