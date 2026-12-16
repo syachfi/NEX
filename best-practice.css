@@ -50,37 +50,20 @@ html.scroll-page body {
   flex-direction: column;
   gap: var(--gap);
 }
-/* One card: the picture on top, then who and caption on a very light
-   blue-grey joined to it; the reactions hang on its bottom edge */
+/* (A card's box and reactions: components/social.css, the same on every
+   See All page) */
 .bm-col .ap-item {
-  --pad: 14px;
   animation: bm-in .5s ease backwards; /* (not "both": the emoji bubble must stay above the next cards) */
   animation-delay: calc(var(--i, 0) * 45ms);
 }
 .bm-col .ap-item.in { animation: none; }
-.bm-card { display: block; padding-bottom: 20px; border-radius: 16px; background: #f3f6f9; color: inherit; text-decoration: none; }
-.bm-card .bm-who, .bm-card .bm-caption { padding: 0 var(--pad); }
-/* Reactions and 💬 as small white pills, as on WhatsApp: only their top
-   touches the box, the rest is below it */
-.bm-col .so { gap: 6px; margin: -10px 0 0 10px; }
-.bm-col .so-btn { height: 28px; padding: 0 9px; border: 1px solid #dde6ed; border-radius: 14px; background: #fff; box-shadow: 0 1px 3px rgba(0, 40, 70, .1); }
-.bm-col .so-hand { font-size: 15px; }
-.bm-col .so-talk svg { width: 16px; height: 16px; }
-.bm-col .so-react.mine { border-color: #cfe3a0; background: #eff6dd; }
-@media (hover: hover) {
-  .bm-col .so-btn:hover { background: #eef4f8; }
-  .bm-col .so-react.mine:hover { background: #e4f0c8; }
-}
+.bm-card { display: block; color: inherit; text-decoration: none; }
 @keyframes bm-in { from { opacity: 0; translate: 0 16px; } }
 .bm-thumb {
-  border-radius: 16px 16px 0 0;
-  position: relative;
   background: #d9d9d9;
   overflow: hidden;
   transition: filter .3s ease;
 }
-/* A hairline over its edge: a white picture stays apart from the page and the box */
-.bm-thumb::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(0, 61, 100, .12); pointer-events: none; }
 .bm-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale .5s ease; }
 
 /* Who and when: initials circle, the name, and "UNIT • date" under it */
@@ -397,8 +380,6 @@ html.scroll-page body {
   .bm-sub { font-size: 11px; }
   .bm-unit:not(:empty)::after { width: 3px; height: 3px; margin: 0 5px; }
   .bm-caption { font-size: 13px; }
-  .bm-col .ap-item { --pad: 10px; }
-  .bm-col .so { gap: 5px; margin-left: 7px; }
   /* Full screen: picture on top, the text below; the whole box scrolls */
   .bm-view { width: 100vw; height: 100dvh; margin: 0; }
   /* A column filling the screen: with little text the comment box still

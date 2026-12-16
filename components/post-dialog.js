@@ -114,6 +114,8 @@ window.NEXPostDialog = (() => {
   api.wrap = (card, post, settingHref) => {
     const item = document.createElement("div");
     item.className = "ap-item";
+    // Its turn in the fade-in, now of the whole card
+    item.style.setProperty("--i", card.style.getPropertyValue("--i") || "0");
     item.append(card, menu(post, settingHref)); // the "⋯" beside the link, not in it
     return item;
   };
