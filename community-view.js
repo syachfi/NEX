@@ -58,10 +58,14 @@
     // Schedule: meetups from Monday to Sunday, events by date (past ones are
     // left out)
     const hours = (x) => [x.from, x.to].filter(Boolean).map((t) => t.replace(":", ".")).join("–");
-    const often = (x) => (x.every === "week" ? "Setiap " + C.daysText(x.days) : C.daysText(x.days).replace(/^hari$/, "Setiap hari") + ", " + C.EVERY[x.every].toLowerCase());
+    // "Selasa, Kamis • 17.00–19.00"; not weekly: "Jumat • sebulan sekali • …"
+    const often = (x) => [C.daysText(x.days), x.every === "week" ? "" : C.EVERY[x.every].toLowerCase()];
     const fill = (sel, list, when, none) => $(sel).replaceChildren(...(list.length ? list.map((x) => {
       const li = el("li", "cv-slot");
-      li.append(el("p", "cv-slot-when", [when(x), hours(x)].filter(Boolean).join(" · ")), el("p", "cv-slot-title", x.title), el("p", "cv-slot-place", x.place));
+      // The parts stand apart with the round dot used elsewhere ("UNIT • date")
+      const top = el("p", "cv-slot-when");
+      top.append(...[...when(x), hours(x)].filter(Boolean).flatMap((t, i) => (i ? [" ", el("span", "", t)] : [el("span", "", t)])));
+      li.append(top, el("p", "cv-slot-title", x.title), el("p", "cv-slot-place", x.place));
       if (x.note) li.append(el("p", "cv-slot-note", x.note));
       return li;
     }) : [el("li", "cv-slot-none", none)]));
@@ -70,7 +74,7 @@
     const events = d.schedule.events.filter((x) => x.date >= C.inDays(0)).sort(by((x) => x.date + x.from));
     $("#schedule").hidden = !regular.length && !events.length;
     fill(".cv-regular", regular, often, "Belum ada kegiatan rutin.");
-    fill(".cv-events", events, (x) => window.NEXContent.formatDate(x.date), "Belum ada acara yang akan datang.");
+    fill(".cv-events", events, (x) => [window.NEXContent.formatDate(x.date)], "Belum ada acara yang akan datang.");
     // Members: the leader first, then vice leaders, then the others
     const order = Object.keys(C.ROLES).flatMap((r) => d.members.filter((m) => m.role === r));
     $("#members").hidden = !order.length;

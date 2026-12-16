@@ -324,6 +324,7 @@
   border-top: 1px solid rgba(255, 255, 255, .28);
 }
 .cv-slot-when { grid-column: 1 / -1; font-size: 13px; line-height: 1.5; color: #d5e8f2; }
+.cv-slot-when span + span::before { content: ""; display: inline-block; width: 4px; height: 4px; margin: 0 10px 0 7px; border-radius: 50%; background: currentColor; vertical-align: middle; }
 .cv-slot-title { font-size: 15px; font-weight: 600; line-height: 1.45; overflow-wrap: anywhere; }
 .cv-slot-place { max-width: 180px; font-size: 14px; line-height: 1.55; text-align: right; overflow-wrap: anywhere; }
 .cv-slot-none { padding: 14px 0; border-top: 1px solid rgba(255, 255, 255, .28); font-size: 14px; line-height: 1.5; color: #d5e8f2; }

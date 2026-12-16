@@ -164,15 +164,15 @@
   });
   // Saved before a meetup could be on several days: day, a single one
   const withDays = (s) => ({ ...s, regular: s.regular.map(({ day, ...x }) => ({ ...x, days: x.days || [day] })) });
-  // [2, 4] → "Selasa & Kamis", [1, 2, 3, 4, 5] → "Senin–Jumat"
+  // [2, 4] → "Selasa, Kamis", [1, 2, 3, 4, 5] → "Senin–Jumat"
   const WEEK = [1, 2, 3, 4, 5, 6, 0];
   const daysText = (days) => {
     const names = days.map((n) => DAYS[n]);
     const last = names.length - 1;
     const at = days.map((n) => WEEK.indexOf(n));
-    if (last === 6) return "hari";
+    if (last === 6) return "Setiap hari";
     if (last >= 2 && at[last] - at[0] === last) return names[0] + "–" + names[last];
-    return last ? names.slice(0, last).join(", ") + " & " + names[last] : names[0];
+    return names.join(", ");
   };
   const details = (p) => ({
     cover: or(p.cover, COVERS[p.id] || ""),
