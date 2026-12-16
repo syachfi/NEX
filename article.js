@@ -71,7 +71,7 @@
     const by = [p.name, p.unit].filter(Boolean).join(" · ");
     if (by) a.append(el("p", "ap-by", by));
     const item = manage.wrap(a, p);
-    // 👏 and 💬 under it; 💬 goes to the comments under the text
+    // reactions and 💬 under it; 💬 goes to the comments under the text
     item.append(NEXSocial.bar(p.id, { onComment: () => { location.href = A.href(p.id) + "#komentar"; } }));
     return item;
   };

@@ -1,6 +1,6 @@
-/* 👏 and 💬 under a card, and 👏 with words on a post in full
+/* Reactions and 💬 under a card; reactions on a post in full
    (components/social.js) */
-.so { display: flex; align-items: center; gap: 4px; margin: 8px 0 0 -9px; }
+.so { position: relative; display: flex; align-items: center; gap: 4px; margin: 8px 0 0 -9px; }
 .so-btn {
   -webkit-appearance: none;
   appearance: none;
@@ -20,24 +20,60 @@
 }
 .so-n { font-variant-numeric: tabular-nums; }
 .so-n:empty { display: none; }
-/* Grey until you gave it yourself, then in colour on light green */
-.so-hand { font-size: 16px; line-height: 1; filter: grayscale(1); opacity: .65; transition: filter .15s ease, opacity .15s ease; }
-.so-clap[aria-pressed="true"] { background: rgba(132, 189, 0, .18); }
-.so-clap[aria-pressed="true"] .so-hand { filter: none; opacity: 1; }
+/* Grey while there are none; on light green when yours is among them */
+.so-hand { display: inline-flex; font-size: 16px; line-height: 1; }
+.so-hand span + span { margin-left: -3px; }
+.so-react.none .so-hand { filter: grayscale(1); opacity: .65; }
+.so-react.mine { background: rgba(132, 189, 0, .18); }
+/* The six to choose from */
+.so-pick {
+  position: absolute;
+  z-index: 6;
+  left: 0;
+  bottom: calc(100% + 6px);
+  display: flex;
+  gap: 2px;
+  padding: 5px;
+  border-radius: 26px;
+  background: #fff;
+  box-shadow: 0 6px 26px rgba(0, 40, 70, .24);
+  animation: so-up .18s ease;
+}
+.so-pick[hidden] { display: none; }
+.so-pick.below { top: calc(100% + 6px); bottom: auto; }
+@keyframes so-up { from { opacity: 0; scale: .92; } }
+.so-pick button {
+  -webkit-appearance: none;
+  appearance: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  font-size: 23px;
+  line-height: 1;
+  cursor: pointer;
+  transition: scale .15s ease, background .15s ease;
+}
+.so-pick button[aria-pressed="true"] { background: rgba(132, 189, 0, .28); }
+.so-pick button:focus-visible { outline: 2px solid var(--nex-blue); }
 .so-talk svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linejoin: round; opacity: .75; }
 .so-btn:focus-visible { outline: 2px solid var(--nex-blue); outline-offset: 1px; }
 @media (hover: hover) {
   .so-btn:hover { background: rgba(0, 98, 152, .08); }
-  .so-clap[aria-pressed="true"]:hover { background: rgba(132, 189, 0, .28); }
+  .so-react.mine:hover { background: rgba(132, 189, 0, .28); }
+  .so-pick button:hover { scale: 1.22; }
 }
-.so-clap.pop .so-hand { animation: so-pop .4s ease; }
+.so-react.pop .so-hand { animation: so-pop .4s ease; }
 @keyframes so-pop { 40% { scale: 1.45; rotate: -12deg; } }
-@media (prefers-reduced-motion: reduce) { .so-clap.pop .so-hand { animation-duration: .01s; } }
+@media (prefers-reduced-motion: reduce) { .so-react.pop .so-hand, .so-pick { animation-duration: .01s; } }
 
-/* A post in full: an outlined button with words */
-.so--words { margin: 12px 0 0; }
-.so--words .so-btn { padding: 0 14px 0 11px; border: 1px solid rgba(0, 98, 152, .2); }
-.so--words .so-clap[aria-pressed="true"] { border-color: transparent; }
+/* A post in full (no 💬 beside it) */
+.bm-view-text .so,
+.av-react .so { margin-top: 10px; }
 
 /* The large newest video (Inspirational Stories): in the panel's corner */
 .iv-feature ~ .so { position: absolute; right: 20px; bottom: 16px; margin: 0; }

@@ -83,7 +83,7 @@
       desc.scrollTop = 0;
       desc.hidden = !desc.childElementCount; // no description: only the caption
       talk.show(p.id);
-      clapSlot.replaceChildren(NEXSocial.clap(p.id));
+      reactSlot.replaceChildren(NEXSocial.bar(p.id));
       prev.disabled = k === 0;
       next.disabled = k === all.length - 1;
       setUrl(p.id);
@@ -105,9 +105,9 @@
       if (e.key === "ArrowRight" && cur < all.length - 1) open(cur + 1);
     });
 
-    // ---------- Applause and comments (components/social.js) ----------
+    // ---------- Reactions and comments (components/social.js) ----------
     const talk = NEXSocial.comments(view);
-    const clapSlot = view.querySelector(".bm-view-text").appendChild(el("div"));
+    const reactSlot = view.querySelector(".bm-view-text").appendChild(el("div"));
 
     return {
       open(p, o = {}) {

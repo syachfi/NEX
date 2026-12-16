@@ -1,13 +1,13 @@
 /*
- * Applause and comments of a post (components/content-store.js keeps them,
+ * Reactions and comments of a post (components/content-store.js keeps them,
  * in this browser only). Styles: components/social.css, and the comments'
  * in best-practice.css.
  *
- *   NEXSocial.bar(postId, { onComment })  → the row under a card: 👏 (click
- *        to give or take back) and 💬, each with its number (none at 0);
- *        onComment: what a click on 💬 does
- *   NEXSocial.clap(postId)                → only 👏, with words (a post in full)
- *   Both follow every change by themselves.
+ *   NEXSocial.bar(postId, { onComment })  → the row under a card: the
+ *        reactions (a click opens the six to choose from) and 💬, each with
+ *        its number (none at 0); onComment: what a click on 💬 does. Without
+ *        it there is no 💬 (a post in full: its comments are below).
+ *        It follows every change by itself.
  *
  *   const c = NEXSocial.comments(root)    → the comments in root (markup
  *        .bm-comments + .bm-comment-form, see best-practice.html)
@@ -24,16 +24,21 @@ window.NEXSocial = (() => {
     return e;
   };
 
-  // ---------- 👏 and 💬 ----------
+  // ---------- Reactions and 💬 ----------
   const fill = (box) => {
     const id = box.dataset.post;
-    const n = store.claps(id);
-    const mine = store.clapped(id);
-    const clap = box.querySelector(".so-clap");
-    const words = box.classList.contains("so--words");
-    clap.setAttribute("aria-pressed", String(mine));
-    clap.setAttribute("aria-label", (mine ? "Batalkan applause" : "Beri applause") + (n ? ", " + n + " applause" : ""));
-    clap.querySelector(".so-n").textContent = words ? (n ? n + " applause" : "Beri applause") : n || "";
+    const all = store.reactions(id);
+    const mine = store.myReaction(id);
+    const n = all.reduce((sum, r) => sum + r[1], 0);
+    const btn = box.querySelector(".so-react");
+    // Up to three kinds, the most given first; a grey 👏 while there are none
+    const show = n ? all.slice(0, 3).map((r) => r[0]) : ["👏"];
+    btn.querySelector(".so-hand").replaceChildren(...show.map((r) => el("span", "", r)));
+    btn.classList.toggle("none", !n);
+    btn.classList.toggle("mine", !!mine);
+    btn.setAttribute("aria-label", "Beri reaksi" + (n ? ", " + n + " reaksi" : "") + (mine ? ", reaksi Anda: " + store.REACTIONS[mine] : ""));
+    btn.querySelector(".so-n").textContent = n || "";
+    box.querySelectorAll(".so-pick button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.r === mine)));
     const talk = box.querySelector(".so-talk");
     if (!talk) return;
     const c = store.comments(id).length;
@@ -46,40 +51,93 @@ window.NEXSocial = (() => {
   addEventListener("storage", () => fillAll());
   addEventListener("pageshow", (e) => { if (e.persisted) fillAll(); });
 
-  const make = (id, cls) => {
-    const box = el("div", cls);
-    box.dataset.post = id;
-    const clap = el("button", "so-btn so-clap");
-    clap.type = "button";
-    const hand = el("span", "so-hand", "👏");
-    hand.setAttribute("aria-hidden", "true");
-    clap.append(hand, el("span", "so-n"));
-    clap.addEventListener("click", () => {
-      try {
-        store.toggleClap(id);
-      } catch (e) {
-        alert("Penyimpanan browser penuh. Applause tidak tersimpan.");
-        return;
-      }
-      clap.classList.toggle("pop", store.clapped(id));
-    });
-    hand.addEventListener("animationend", () => clap.classList.remove("pop"));
-    box.append(clap);
-    return box;
+  // The six to choose from, in a bubble above the button
+  let opened = null; // the row whose bubble is open
+  const shut = (focus) => {
+    if (!opened) return;
+    const btn = opened.querySelector(".so-react");
+    opened.querySelector(".so-pick").hidden = true;
+    btn.setAttribute("aria-expanded", "false");
+    opened = null;
+    if (focus) btn.focus();
   };
+  const unfold = (box) => {
+    shut();
+    opened = box;
+    const pick = box.querySelector(".so-pick");
+    pick.hidden = false;
+    box.querySelector(".so-react").setAttribute("aria-expanded", "true");
+    // Kept inside the screen (or the large view), and below the button when
+    // there is no room above it
+    pick.style.left = "0px";
+    pick.classList.remove("below");
+    const frame = box.closest(".bm-view-box");
+    const f = frame ? frame.getBoundingClientRect() : { left: 0, right: document.documentElement.clientWidth, top: 64 };
+    // (from its own size: while it opens it is drawn a little smaller)
+    const at = box.getBoundingClientRect();
+    const over = at.left + pick.offsetWidth - (f.right - 10);
+    if (over > 0) pick.style.left = -Math.min(over, at.left - f.left - 10) + "px";
+    pick.classList.toggle("below", at.top - pick.offsetHeight - 6 < f.top + 4);
+  };
+  document.addEventListener("click", (e) => { if (opened && !opened.contains(e.target)) shut(); });
+
   const bar = (id, o = {}) => {
-    const box = make(id, "so");
-    const talk = el("button", "so-btn so-talk");
-    talk.type = "button";
-    talk.innerHTML = BUBBLE;
-    talk.append(el("span", "so-n"));
-    if (o.onComment) talk.addEventListener("click", o.onComment);
-    box.append(talk);
-    fill(box);
-    return box;
-  };
-  const clap = (id) => {
-    const box = make(id, "so so--words");
+    const box = el("div", "so");
+    box.dataset.post = id;
+    const btn = el("button", "so-btn so-react");
+    btn.type = "button";
+    btn.setAttribute("aria-expanded", "false");
+    const hand = el("span", "so-hand");
+    hand.setAttribute("aria-hidden", "true");
+    btn.append(hand, el("span", "so-n"));
+    btn.addEventListener("click", () => (opened === box ? shut() : unfold(box)));
+    hand.addEventListener("animationend", () => btn.classList.remove("pop"));
+
+    const pick = el("div", "so-pick");
+    pick.hidden = true;
+    pick.setAttribute("role", "group");
+    pick.setAttribute("aria-label", "Pilih reaksi");
+    pick.append(...Object.entries(store.REACTIONS).map(([r, name]) => {
+      const b = el("button", "", r);
+      b.type = "button";
+      b.dataset.r = r;
+      b.title = name;
+      b.setAttribute("aria-label", name);
+      b.addEventListener("click", () => {
+        try {
+          store.react(id, r);
+        } catch (e) {
+          alert("Penyimpanan browser penuh. Reaksi tidak tersimpan.");
+          return;
+        }
+        shut(true);
+        btn.classList.toggle("pop", !!store.myReaction(id));
+      });
+      return b;
+    }));
+    // Esc closes the bubble (not the large view); ← → go through the six
+    // (not to another post)
+    box.addEventListener("keydown", (e) => {
+      if (opened !== box) return;
+      const all = [...pick.children];
+      const at = all.indexOf(document.activeElement);
+      const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (e.key === "Escape") shut(true);
+      else if (step) all[at < 0 ? (step > 0 ? 0 : all.length - 1) : (at + step + all.length) % all.length].focus();
+      else return;
+      e.preventDefault();
+      e.stopPropagation();
+    });
+    box.append(btn, pick);
+
+    if (o.onComment) {
+      const talk = el("button", "so-btn so-talk");
+      talk.type = "button";
+      talk.innerHTML = BUBBLE;
+      talk.append(el("span", "so-n"));
+      talk.addEventListener("click", o.onComment);
+      box.append(talk);
+    }
     fill(box);
     return box;
   };
@@ -187,5 +245,5 @@ window.NEXSocial = (() => {
     };
   };
 
-  return { bar, clap, comments };
+  return { bar, comments };
 })();

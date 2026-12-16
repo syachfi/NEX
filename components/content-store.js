@@ -17,11 +17,13 @@
  *   NEXContent.addComment(postId, name, text)   → the new comment
  *   NEXContent.removeComment(postId, commentId)
  *
- * Applause (👏) on a post, one per person (localStorage "nex-claps-v1"):
- *   NEXContent.claps(postId)                    → how many
- *   NEXContent.clapped(postId)                  → did the signed-in account give one
- *   NEXContent.toggleClap(postId)               → give it, or take it back
- * After a change of comments or applause the window gets "nex-social"
+ * Reactions on a post, one per person (localStorage "nex-claps-v1"):
+ *   NEXContent.REACTIONS                        → { "❤️": "Suka", … }, the ones to choose from
+ *   NEXContent.reactions(postId)                → [["❤️", 3], …], most given first
+ *   NEXContent.myReaction(postId)               → the signed-in account's, or ""
+ *   NEXContent.react(postId, emoji)             → give it (instead of the one
+ *                                                 before); the same again takes it back
+ * After a change of comments or reactions the window gets "nex-social"
  * (detail: the post's id).
  *
  *   NEXContent.account                          → who is signed in: { name, unit }
@@ -136,20 +138,34 @@
   const account = Object.freeze({ name: "Muhammad Ja'far Ashshiddiqi", unit: "THB" });
   const userName = () => account.name;
 
-  // ---------- Applause: { postId: [names] } ----------
+  // ---------- Reactions: { postId: { name: emoji } } ----------
+  // (At first there was only 👏, kept as { postId: [names] })
   const LKEY = "nex-claps-v1";
+  const REACTIONS = Object.freeze({ "❤️": "Suka", "😁": "Senang", "👏": "Applause", "😱": "Kaget", "😢": "Sedih", "👀": "Menyimak" });
   const loadClaps = () => {
     try { return JSON.parse(localStorage.getItem(LKEY)) || {}; } catch (e) { return {}; }
   };
   const saveClaps = (l) => localStorage.setItem(LKEY, JSON.stringify(l));
-  const claps = (postId) => (loadClaps()[postId] || []).length;
-  const clapped = (postId) => (loadClaps()[postId] || []).includes(userName());
+  const given = (l, postId) => {
+    const g = l[postId] || {};
+    return Array.isArray(g) ? Object.fromEntries(g.map((name) => [name, "👏"])) : g;
+  };
+  const reactions = (postId) => {
+    const all = Object.values(given(loadClaps(), postId));
+    return Object.keys(REACTIONS)
+      .map((r) => [r, all.filter((x) => x === r).length])
+      .filter((x) => x[1])
+      .sort((a, b) => b[1] - a[1]);
+  };
+  const myReaction = (postId) => given(loadClaps(), postId)[userName()] || "";
   // Throws if the browser's storage is full.
-  const toggleClap = (postId) => {
+  const react = (postId, emoji) => {
     const l = loadClaps();
-    const names = l[postId] || [];
-    l[postId] = names.includes(userName()) ? names.filter((n) => n !== userName()) : [...names, userName()];
-    if (!l[postId].length) delete l[postId];
+    const g = given(l, postId);
+    if (g[userName()] === emoji) delete g[userName()];
+    else g[userName()] = emoji;
+    if (Object.keys(g).length) l[postId] = g;
+    else delete l[postId];
     saveClaps(l);
     changed(postId);
   };
@@ -276,5 +292,5 @@
     return y && m && d ? `${d} ${MONTHS[m - 1]} ${y}` : "";
   };
 
-  window.NEXContent = { list, seed, add, update, remove, comments, addComment, removeComment, claps, clapped, toggleClap, account, userName, readImage, formatDate, readVideo, putVideo, getVideo, deleteVideo, formatDuration };
+  window.NEXContent = { list, seed, add, update, remove, comments, addComment, removeComment, REACTIONS, reactions, myReaction, react, account, userName, readImage, formatDate, readVideo, putVideo, getVideo, deleteVideo, formatDuration };
 })();

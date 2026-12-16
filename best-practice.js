@@ -73,7 +73,7 @@
       e.preventDefault();
       open(p);
     });
-    // "⋯" on it, 👏 and 💬 under it (💬 opens the post, with its comments)
+    // "⋯" on it, reactions and 💬 under it (💬 opens the post, with its comments)
     const c = { a, box: manage.wrap(a, p), ready };
     c.box.append(NEXSocial.bar(p.id, { onComment: () => open(p) }));
     cards.set(p.id, c);

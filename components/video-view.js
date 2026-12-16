@@ -129,7 +129,7 @@
       prev.disabled = k <= 0;
       next.disabled = k < 0 || k >= o.length - 1;
       talk.show(p.id);
-      clapSlot.replaceChildren(NEXSocial.clap(p.id));
+      reactSlot.replaceChildren(NEXSocial.bar(p.id));
       setUrl(p.id);
       if (!view.open) view.showModal();
       talk.size();
@@ -156,9 +156,9 @@
       if (e.key === "ArrowRight") step(1);
     });
 
-    // ---------- Applause and comments (components/social.js) ----------
+    // ---------- Reactions and comments (components/social.js) ----------
     const talk = NEXSocial.comments(view);
-    const clapSlot = view.querySelector(".bm-view-text").appendChild(el("div"));
+    const reactSlot = view.querySelector(".bm-view-text").appendChild(el("div"));
 
     return {
       open(p, o = {}) {
