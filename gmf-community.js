@@ -15,7 +15,7 @@
     const list = q ? all.filter((p) => [p.title, p.description].filter(Boolean).join(" ").toLowerCase().includes(q)) : all;
     // A group without a match is left out
     box.replaceChildren(...C.GROUPS.flatMap((g) => {
-      const own = list.filter((p) => C.group(p) === g.key);
+      const own = list.filter((p) => g.of.includes(C.category(p)));
       if (!own.length) return [];
       const sec = document.createElement("section");
       sec.className = "cl-group";

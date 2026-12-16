@@ -7,11 +7,14 @@
  * "community" (NEXContent.seed). After that they are edited, removed or
  * added on Manage Content ▸ GMF Community. A community has: title (its
  * name), image (its logo; empty until one is uploaded) and description
- * (a short note, may be empty) and group (a key of GROUPS).
+ * (a short note, may be empty) and group (its category, a key
+ * of CATEGORIES).
  *
  *   NEXCommunities.all()        → newest first; the starting list in slide order
- *   NEXCommunities.GROUPS       → [{ key, title }], in the order of See All
- *   NEXCommunities.group(p)     → the key of its group
+ *   NEXCommunities.GROUPS       → [{ title, of: [categories] }], in the order
+ *                                 of See All
+ *   NEXCommunities.category(p)  → "sport", "hobby" or "art"
+ *   NEXCommunities.CATEGORIES   → their names (the label on the cards)
  *   NEXCommunities.face(p)      → a slide's content (logo, name, note)
  *   NEXCommunities.card(p)      → a row card of the See All list
  *                                 (gmf-community.html)
@@ -27,22 +30,27 @@
     "GMF AeroAsia Futsal Club", "Black Eagle Shooting Club", "GMF E-Sport Community",
     "GMF Cycling Community", "GMF Archery Team", "GMF Ping Pong Community",
     "GMF Taekwondo", "GMF Volleyball", "GMF Catur", "GMF Billiard Club", "GMF Padel Club",
-    // Art & Hobby (from ART_HOBBY_FROM on): hobby first, then art
+    // Art & Hobby : hobby (from HOBBY_FROM), then art (from ART_FROM)
     "Tamiya Mini 4WD GMF", "Board'N Pass Aero Guild", "English Community of GMF",
     "Under Sky Brewer Community", "GMF Motor Club", "Harmonise Music Community",
     "GMF Comedy Club", "GMF Fotografi", "GMF Choir",
   ];
-  const ART_HOBBY_FROM = 17;
+  const HOBBY_FROM = 17;
+  const ART_FROM = 22;
+  const CATEGORIES = { sport: "Sport", hobby: "Hobby", art: "Art" };
   const GROUPS = [
-    { key: "sport", title: "GMF Community - Sport" },
-    { key: "art-hobby", title: "GMF Community - Art & Hobby" },
+    { title: "GMF Community - Sport", of: ["sport"] },
+    { title: "GMF Community - Art & Hobby", of: ["hobby", "art"] },
   ];
-  // Chosen on Manage Content. The starting list was put in without one:
-  // its group follows from its place in NAMES (the number in its id).
-  const group = (p) => {
-    if (GROUPS.some((g) => g.key === p.group)) return p.group;
+  // Chosen on Manage Content. The starting list was put in without one: it
+  // follows from the place in NAMES (the number in the id). "art-hobby" was
+  // briefly one choice: also read from the id, else Hobby.
+  const category = (p) => {
+    if (CATEGORIES[p.group]) return p.group;
     const m = /^community-v1-(\d+)$/.exec(p.id);
-    return m && Number(m[1]) >= ART_HOBBY_FROM ? "art-hobby" : "sport";
+    const i = m ? Number(m[1]) : -1;
+    if (i >= ART_FROM) return "art";
+    return i >= HOBBY_FROM || p.group === "art-hobby" ? "hobby" : "sport";
   };
   const today = () => {
     const d = new Date();
@@ -105,16 +113,17 @@
     return box;
   };
 
-  // A row card of the See All list: logo left, name and note right
+  // A row card of the See All list: logo left, name and note right, its
+  // category on a label in the top right corner
   const card = (p) => {
     const c = el("article", "cl-card");
     const frame = el("div", "cl-frame");
     frame.append(logo(p));
     const body = el("div", "cl-body");
     body.append(el("h3", "cl-name", p.title), el("p", "cl-note", p.description || NOTE_PLACEHOLDER));
-    c.append(frame, body);
+    c.append(frame, body, el("span", "cl-tag", CATEGORIES[category(p)]));
     return c;
   };
 
-  window.NEXCommunities = { all, GROUPS, group, face, card };
+  window.NEXCommunities = { all, GROUPS, CATEGORIES, category, face, card };
 })();

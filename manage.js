@@ -48,8 +48,8 @@
   // whether it takes a video (Inspirational Stories) instead of a picture.
   const KINDS = {
     article:       { fields: ["title", "body"],    main: "title", sub: "body",    thumb: "article", missing: "Isi judul dan isi artikelnya.", byAccount: true },
-    // GMF Community (NEX Community): logo (may be empty), name, group, note
-    community:     { fields: ["title", "group", "description"], optional: ["description"], main: "title", sub: "community", thumb: "logo", missing: "Isi nama dan pilih kelompok komunitasnya.", imageOptional: true },
+    // GMF Community (NEX Community): logo (may be empty), name, category, note
+    community:     { fields: ["title", "group", "description"], optional: ["description"], main: "title", sub: "community", thumb: "logo", missing: "Isi nama dan pilih kategori komunitasnya.", imageOptional: true },
     // Recent Activities (NEX Community): the same as Article
     activity:      { fields: ["title", "body"],    main: "title", sub: "body",    thumb: "article", missing: "Isi judul dan isinya.", byAccount: true },
     bestPractice:  { fields: ["caption", "description"], optional: ["description"], main: "caption", sub: "byline", thumb: "bp", missing: "Isi caption-nya.", byAccount: true },
@@ -290,7 +290,7 @@
         // Older Retirement posts showed the account instead of a typed
         // "Diunggah oleh": that is filled in, so Edit can save them
         const old = k === "uploader" ? [p.name, p.unit].filter(Boolean).join(" · ") : "";
-        form.elements[k].value = k === "group" ? NEXCommunities.group(p) : (k === "body" ? p.body || p.summary : p[k]) || old || "";
+        form.elements[k].value = k === "group" ? NEXCommunities.category(p) : (k === "body" ? p.body || p.summary : p[k]) || old || "";
       });
       image = p.image || null;
       duration = p.duration || 0;
@@ -386,8 +386,8 @@
           // "byline": name · unit (older videos kept a typed "author");
           // older articles kept a "summary"
           const byline = p.uploader ? "Diunggah oleh " + p.uploader : [p.name, p.unit].filter(Boolean).join(" · ") || p.author || "Tanpa nama";
-          // "community": its group, then the note
-          const inGroup = () => [NEXCommunities.group(p) === "sport" ? "Sport" : "Art & Hobby", p.description].filter(Boolean).join(" · ");
+          // "community": its category, then the note
+          const inGroup = () => [NEXCommunities.CATEGORIES[NEXCommunities.category(p)], p.description].filter(Boolean).join(" · ");
           sub.textContent = (conf.sub === "community" ? inGroup() : conf.sub === "byline" ? byline : p[conf.sub] || p.summary || "").replace(/\s+/g, " "); // older articles kept a "summary"
           body.appendChild(sub);
         }
