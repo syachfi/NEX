@@ -294,13 +294,11 @@
   padding: 28px 40px 18px;
   border-radius: 24px;
   color: #fff;
-  /* The NEX logo's colours: a smooth sweep from bright blue to green on the
-     meetups, soft spots over dark blue on the events; dark enough
+  /* The NEX logo's colours: the welcome card's gradient on the meetups, soft spots over dark blue on the events; dark enough
      everywhere for the white text */
   background:
-    radial-gradient(60% 150% at 0% 0%, rgba(0, 108, 190, .95), transparent 80%),
-    radial-gradient(50% 130% at 100% 100%, rgba(58, 150, 40, .75), transparent 80%),
-    linear-gradient(100deg, #005a94, #00688c 50%, #00766f);
+    radial-gradient(50% 90% at 100% 0%, rgba(132, 189, 0, .4), transparent 70%),
+    linear-gradient(110deg, #003d64, #006298 60%, #0b7f86);
 }
 .cv-schedule > div + div {
   background:
