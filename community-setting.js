@@ -79,9 +79,9 @@
   f.title.addEventListener("input", drawPictures); // the initials follow the name
 
   // ---------- Members ----------
-  // Members are employees (components/employees.js): nopeg, name, unit and
-  // e-mail belong to the person and can't be typed here. Only the photo and
-  // the role in this community can be changed. The leader's row shows the
+  // Members are employees (components/employees.js): nopeg, name, unit,
+  // e-mail and photo belong to the person and can't be changed here, only
+  // the role in this community. The leader's row shows the
   // e-mail that stands on the welcome card.
   const span = (cls, text) => {
     const e = document.createElement("span");
@@ -104,14 +104,11 @@
       const li = document.createElement("li");
       li.className = "cs-member";
       li.innerHTML =
-        '<label class="cs-photo" title="Ganti foto"><input type="file" accept="image/*" /><span class="cv-avatar"></span></label>' +
+        '<span class="cs-photo"><span class="cv-avatar" aria-hidden="true"></span></span>' +
         '<div class="cs-who"></div><select class="cs-role"></select>' +
         '<button class="cs-remove" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button>';
-      const photo = li.querySelector("input");
       const role = li.querySelector(".cs-role");
       page.avatar(li.querySelector(".cv-avatar"), m.photo);
-      photo.setAttribute("aria-label", "Foto " + m.name);
-      photo.addEventListener("change", () => read(photo, 160, (src) => { m.photo = src; page.avatar(li.querySelector(".cv-avatar"), src); }));
       li.querySelector(".cs-who").append(span("cs-who-name", m.name), span("cs-who-about", about(m)), span("cs-mail", m.email));
       role.append(...Object.entries(C.ROLES).map(([k, text]) => new Option(text, k)));
       role.setAttribute("aria-label", "Role " + m.name);
@@ -149,7 +146,7 @@
   };
   const add = (p) => {
     // New ones on top, where they are seen
-    members.unshift({ id: p.id, name: p.name, unit: p.unit, email: p.email, photo: "", role: members.length ? "member" : "leader" });
+    members.unshift({ id: p.id, name: p.name, unit: p.unit, email: p.email, photo: p.photo || "", role: members.length ? "member" : "leader" });
     drawMembers();
     query.value = "";
     look(p.name + " ditambahkan. Cari lagi untuk menambah yang lain.");
@@ -166,7 +163,9 @@
       const has = members.some((m) => m.id === p.id);
       b.type = "button";
       b.disabled = has;
-      b.append(span("cs-who-name", p.name), span("cs-who-about", about(p)), span("cs-found-do", has ? "Sudah member" : "Tambah"));
+      const face = page.avatar(span("cv-avatar", ""), p.photo);
+      face.setAttribute("aria-hidden", "true");
+      b.append(face, span("cs-who-name", p.name), span("cs-who-about", about(p)), span("cs-found-do", has ? "Sudah member" : "Tambah"));
       b.addEventListener("click", () => add(p));
       li.append(b);
       return li;

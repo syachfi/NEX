@@ -7,7 +7,9 @@
  * search() and get() change (they already answer as a server would, with a
  * Promise), the rest keeps working.
  *
- * An employee is one entity: { id (nopeg), name, email, unit }.
+ * An employee is one entity: { id (nopeg), name, email, unit, photo }.
+ * photo: a picture's address; the real library has them, the sample people
+ * don't ("": a grey silhouette).
  *
  *   await NEXEmployees.search("andi", 6)  → those whose nopeg starts with it
  *                                           or whose name has it, at most 6
@@ -25,8 +27,8 @@ window.NEXEmployees = (() => {
     ["Rizky Contoh", "THB"], ["Sari Contoh", "TER"], ["Taufik Contoh", "TLC"], ["Wulan Contoh", "TCE"],
   ];
   const PEOPLE = [
-    ...NAMES.map(([name, unit], i) => ({ id: String(900101 + i), name, unit, email: name.toLowerCase().replace(/\s+/g, ".") + "@gmf-aeroasia.co.id" })),
-    ...window.NEXCommunities.DUMMIES.map(({ id, name, unit, email }) => ({ id, name, unit, email })),
+    ...NAMES.map(([name, unit], i) => ({ id: String(900101 + i), name, unit, email: name.toLowerCase().replace(/\s+/g, ".") + "@gmf-aeroasia.co.id", photo: "" })),
+    ...window.NEXCommunities.DUMMIES.map(({ id, name, unit, email, photo }) => ({ id, name, unit, email, photo })),
   ];
   const search = async (text, most = 6) => {
     const q = String(text || "").trim().toLowerCase().replace(/\s+/g, " ");
