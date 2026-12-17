@@ -268,11 +268,12 @@ html.scroll-page body {
 .bm-replies { list-style: none; margin: 0; padding: 0; }
 .bm-replies .bm-comment { gap: 8px; margin-top: 12px; }
 .bm-replies .bm-avatar { width: 24px; height: 24px; font-size: 9.5px; }
-/* The reply it answers: one line, cut with … */
-.bm-quote { display: block; width: fit-content; max-width: 100%; margin: 2px 0 4px; padding: 4px 10px 4px 9px; border: 0; border-left: 3px solid #84bd00; border-radius: 4px 8px 8px 4px; background: #f0f4f7; font: 400 12px/1.5 var(--font); color: #52626e; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
-.bm-quote strong { font-weight: 700; color: var(--nex-blue); }
+/* The reply it answers: one line, cut with …; quiet, so the writer's own
+   name stands out */
+.bm-quote { display: block; width: fit-content; max-width: 100%; margin: 2px 0 4px; padding: 4px 10px 4px 9px; border: 0; border-left: 2px solid #c3d89a; border-radius: 3px 8px 8px 3px; background: #f6f8fa; font: 400 12px/1.5 var(--font); color: #62717c; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+.bm-quote strong { margin-right: 3px; font-weight: 600; color: #587080; }
 .bm-quote.gone { font-style: italic; cursor: default; }
-.bm-quote:not(.gone):hover, .bm-quote:focus-visible { outline: none; background: #e2ebf1; }
+.bm-quote:not(.gone):hover, .bm-quote:focus-visible { outline: none; background: #eaf0f4; }
 .bm-reply-form .bm-quote { flex: 0 1 100%; width: 100%; margin: 7px 0 0; }
 /* Shown for a moment after a click on its quote */
 .bm-comment.found { border-radius: 8px; animation: bm-found 1.8s ease; }
