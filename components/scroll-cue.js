@@ -1,11 +1,11 @@
 /* Scroll cue: three wide arrows at the bottom of the first screen (.lp-hero)
  * that show there is more below. Once the visitor has scrolled down they fade
  * away and stay away for the rest of the visit, also when coming back from
- * another page (sessionStorage "nex-scrolled", per tab). A new visit or a
+ * another page (sessionStorage, per tab and per page). A new visit or a
  * refresh shows them again. A click goes to the first section.
- * Styles: "Scroll cue" in learning.css. */
+ * On NEX Learning and NEX Community. Styles: "Scroll cue" in learning.css. */
 (() => {
-  const KEY = "nex-scrolled";
+  const KEY = "nex-scrolled:" + location.pathname; // each page its own
   const hero = document.querySelector(".lp-hero");
   let seen = false;
   try {
