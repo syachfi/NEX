@@ -1,13 +1,18 @@
 /* Scroll cue: three wide arrows at the bottom of the first screen (.lp-hero)
- * that show there is more below. Only on the first visit: once the visitor
- * has scrolled down it fades away and does not come back in this browser
- * (localStorage "nex-scrolled"). A click goes to the first section.
+ * that show there is more below. Once the visitor has scrolled down they fade
+ * away and stay away for the rest of the visit, also when coming back from
+ * another page (sessionStorage "nex-scrolled", per tab). A new visit or a
+ * refresh shows them again. A click goes to the first section.
  * Styles: "Scroll cue" in learning.css. */
 (() => {
   const KEY = "nex-scrolled";
   const hero = document.querySelector(".lp-hero");
   let seen = false;
-  try { seen = !!localStorage.getItem(KEY); } catch (e) { /* no storage: show it */ }
+  try {
+    const nav = performance.getEntriesByType("navigation")[0];
+    if (nav && nav.type === "reload") sessionStorage.removeItem(KEY);
+    seen = !!sessionStorage.getItem(KEY);
+  } catch (e) { /* no storage: show it */ }
   if (!hero || seen) return;
 
   const cue = document.createElement("button");
@@ -22,7 +27,7 @@
   const onScroll = () => {
     if (window.scrollY < 40) return;
     window.removeEventListener("scroll", onScroll);
-    try { localStorage.setItem(KEY, "1"); } catch (e) { /* gone for this visit */ }
+    try { sessionStorage.setItem(KEY, "1"); } catch (e) { /* gone for this visit */ }
     cue.classList.add("gone");
     setTimeout(() => cue.remove(), 500);
   };
