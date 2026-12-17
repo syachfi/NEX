@@ -19,7 +19,7 @@
   cue.type = "button";
   cue.className = "scroll-cue";
   cue.setAttribute("aria-label", "Scroll ke bawah");
-  cue.innerHTML = '<svg viewBox="0 0 320 96" aria-hidden="true">' +
+  cue.innerHTML = '<svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true">' +
     '<path d="M6 10 160 42l154-32" /><path d="M6 30 160 62l154-32" /><path d="M6 50 160 82l154-32" /></svg>';
   cue.addEventListener("click", () => hero.nextElementSibling.scrollIntoView());
   hero.append(cue);
