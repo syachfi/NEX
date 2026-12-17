@@ -12,6 +12,8 @@
  *
  *   const c = NEXSocial.comments(root)    → the comments in root (markup
  *        .bm-comments + .bm-comment-form, see best-practice.html)
+ *        Under each: "Balas". Replies stand under their comment, one level;
+ *        more than three are folded ("Lihat 5 balasan").
  *   c.show(postId)                        → that post's comments
  *   c.size()                              → fit the text box (after root opened)
  */
@@ -181,42 +183,148 @@ window.NEXSocial = (() => {
     let id = null; // the post whose comments show
 
     // The box grows with the text, up to 5 lines
-    const size = () => {
-      text.style.height = "auto";
+    const fit = (box, btn) => {
+      box.style.height = "auto";
       // (0 while the view is still closed: then the box keeps its own height)
-      text.style.height = text.scrollHeight ? Math.min(text.scrollHeight, 120) + "px" : "";
-      send.disabled = !text.value.trim();
+      box.style.height = box.scrollHeight ? Math.min(box.scrollHeight, 120) + "px" : "";
+      btn.disabled = !box.value.trim();
     };
-    const item = (c) => {
+    const size = () => fit(text, send);
+    // Enter sends, Shift+Enter is a new line
+    const keys = (box, submit) => box.addEventListener("keydown", (e) => {
+      e.stopPropagation(); // ← → move the cursor, not to another post
+      if (e.key === "Enter" && !e.shiftKey && !e.isComposing) {
+        e.preventDefault();
+        submit();
+      }
+    });
+    const put = (t, more) => {
+      try {
+        return store.addComment(id, store.userName(), t, more);
+      } catch (err) {
+        alert("Penyimpanan browser penuh. Komentar tidak tersimpan.");
+        return null;
+      }
+    };
+
+    // ----- Replies -----
+    const FOLD = 3;           // more than this many are folded at first
+    let unfolded = new Set(); // comments whose replies all show
+    let answer = null;        // the open reply box: { at, parent, to, name, draft }
+    const answerBox = () => {
+      const box = el("form", "bm-reply-form");
+      const t = el("textarea", "bm-comment-input");
+      const label = "Balas " + answer.name;
+      t.rows = 1;
+      t.maxLength = 1000;
+      t.value = answer.draft;
+      t.placeholder = label + "…";
+      t.setAttribute("aria-label", label);
+      const cancel = el("button", "bm-reply-cancel", "Batal");
+      cancel.type = "button";
+      const ok = el("button", "bm-comment-send", "Kirim");
+      ok.type = "submit";
+      const close = () => {
+        const at = answer.at;
+        answer = null;
+        draw();
+        const back = list.querySelector('[data-comment="' + at + '"] .bm-comment-reply');
+        if (back) back.focus();
+      };
+      cancel.addEventListener("click", close);
+      t.addEventListener("input", () => { answer.draft = t.value; fit(t, ok); });
+      t.addEventListener("keydown", (e) => {
+        if (e.key !== "Escape") return;
+        e.preventDefault(); // closes the reply, not the post
+        e.stopImmediatePropagation();
+        close();
+      });
+      keys(t, () => box.requestSubmit());
+      box.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const said = t.value.trim();
+        if (!said) return;
+        const made = put(said, { parent: answer.parent, to: answer.to });
+        if (!made) return;
+        unfolded.add(answer.parent);
+        answer = null;
+        draw();
+        const li = list.querySelector('[data-comment="' + made.id + '"]');
+        li.querySelector(".bm-comment-reply").focus({ preventScroll: true });
+        li.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      });
+      box.append(t, cancel, ok);
+      box.ready = () => { fit(t, ok); t.focus({ preventScroll: true }); box.scrollIntoView({ block: "nearest" }); };
+      return box;
+    };
+    // The replies under a comment, its "Lihat … balasan" and the reply box
+    const thread = (c, replies) => {
+      const parts = [];
+      const many = replies.length > FOLD;
+      const open = !many || unfolded.has(c.id);
+      if (many) {
+        const b = el("button", "bm-replies-more", open ? "Sembunyikan balasan" : "Lihat " + replies.length + " balasan");
+        b.type = "button";
+        b.setAttribute("aria-expanded", String(open));
+        b.addEventListener("click", () => {
+          if (open) unfolded.delete(c.id);
+          else unfolded.add(c.id);
+          draw();
+          list.querySelector('[data-comment="' + c.id + '"] .bm-replies-more').focus({ preventScroll: true });
+        });
+        parts.push(b);
+      }
+      if (open && replies.length) {
+        const ul = el("ul", "bm-replies");
+        ul.append(...replies.map((r) => item(r, [])));
+        parts.push(ul);
+      }
+      if (answer && answer.parent === c.id) parts.push(answerBox());
+      return parts;
+    };
+    const item = (c, replies) => {
       const li = el("li", "bm-comment");
+      li.dataset.comment = c.id;
       const av = el("span", "bm-avatar", initials(c.name));
       av.setAttribute("aria-hidden", "true");
       av.style.background = colour(c.name);
       const body = el("div", "bm-comment-body");
       const p = el("p", "bm-comment-text");
-      p.append(el("strong", "bm-comment-name-txt", c.name), document.createTextNode(" " + c.text));
+      p.append(el("strong", "bm-comment-name-txt", c.name), " ");
+      if (c.to) p.append(el("span", "bm-comment-to", "@" + c.to), " ");
+      p.append(c.text);
       const meta = el("p", "bm-comment-meta");
       const when = el("time", "", ago(c.at));
       when.dateTime = new Date(c.at).toISOString();
-      meta.append(when);
+      const reply = el("button", "bm-comment-reply", "Balas");
+      reply.type = "button";
+      reply.setAttribute("aria-label", "Balas " + c.name);
+      reply.addEventListener("click", () => {
+        if (!answer || answer.at !== c.id) answer = { at: c.id, parent: c.parent || c.id, to: c.parent ? c.name : "", name: c.name, draft: "" };
+        draw();
+        list.querySelector(".bm-reply-form").ready();
+      });
+      meta.append(when, reply);
       // Only your own comments can be removed
       if (c.name === store.userName()) {
         const del = el("button", "bm-comment-del", "Hapus");
         del.type = "button";
         del.addEventListener("click", () => {
-          if (!confirm("Hapus komentar ini?")) return;
+          if (!confirm(replies.length ? "Hapus komentar ini beserta " + replies.length + " balasan?" : c.parent ? "Hapus balasan ini?" : "Hapus komentar ini?")) return;
+          if (answer && (answer.at === c.id || answer.parent === c.id)) answer = null;
           store.removeComment(id, c.id);
           draw();
         });
         meta.append(del);
       }
       body.append(p, meta);
+      if (!c.parent) body.append(...thread(c, replies));
       li.append(av, body);
       return li;
     };
     const draw = (toEnd) => {
       const all = store.comments(id);
-      list.replaceChildren(...all.map(item));
+      list.replaceChildren(...all.filter((c) => !c.parent).map((c) => item(c, all.filter((r) => r.parent === c.id))));
       $(".bm-comments-count").textContent = all.length ? "(" + all.length + ")" : "";
       $(".bm-comment-empty").hidden = all.length > 0;
       if (toEnd) {
@@ -225,23 +333,11 @@ window.NEXSocial = (() => {
       }
     };
     text.addEventListener("input", size);
-    text.addEventListener("keydown", (e) => {
-      e.stopPropagation(); // ← → move the cursor, not to another post
-      if (e.key === "Enter" && !e.shiftKey && !e.isComposing) {
-        e.preventDefault();
-        form.requestSubmit();
-      }
-    });
+    keys(text, () => form.requestSubmit());
     form.addEventListener("submit", (e) => {
       e.preventDefault();
       const t = text.value.trim();
-      if (!id || !t) return;
-      try {
-        store.addComment(id, store.userName(), t);
-      } catch (err) {
-        alert("Penyimpanan browser penuh. Komentar tidak tersimpan.");
-        return;
-      }
+      if (!id || !t || !put(t)) return;
       text.value = "";
       size();
       draw(true);
@@ -250,6 +346,8 @@ window.NEXSocial = (() => {
     return {
       show(postId) {
         id = postId;
+        answer = null;
+        unfolded = new Set();
         text.value = "";
         size();
         draw();

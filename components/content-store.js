@@ -14,8 +14,10 @@
  * Comments on a post (Best Practice, opened large), oldest first, kept in
  * this browser too (localStorage "nex-comments-v1"):
  *   NEXContent.comments(postId)                 → [{ id, name, text, at }]
- *   NEXContent.addComment(postId, name, text)   → the new comment
- *   NEXContent.removeComment(postId, commentId)
+ *     a reply has also parent (the comment it stands under; one level only)
+ *     and, when it answers another reply, to (that person's name)
+ *   NEXContent.addComment(postId, name, text, { parent, to })  → the new one
+ *   NEXContent.removeComment(postId, commentId) (its replies too)
  *
  * Reactions on a post, one per person (localStorage "nex-claps-v1"):
  *   NEXContent.REACTIONS                        → { "❤️": "Suka", … }, the ones to choose from
@@ -117,9 +119,11 @@
   const saveComments = (c) => localStorage.setItem(CKEY, JSON.stringify(c));
   const comments = (postId) => (loadComments()[postId] || []).slice();
   // Throws if the browser's storage is full.
-  const addComment = (postId, name, text) => {
+  const addComment = (postId, name, text, { parent, to } = {}) => {
     const c = loadComments();
     const item = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name, text, at: Date.now() };
+    if (parent) item.parent = parent;
+    if (to) item.to = to;
     (c[postId] = c[postId] || []).push(item);
     saveComments(c);
     changed(postId);
@@ -127,7 +131,7 @@
   };
   const removeComment = (postId, commentId) => {
     const c = loadComments();
-    c[postId] = (c[postId] || []).filter((x) => x.id !== commentId);
+    c[postId] = (c[postId] || []).filter((x) => x.id !== commentId && x.parent !== commentId);
     if (!c[postId].length) delete c[postId];
     saveComments(c);
     changed(postId);

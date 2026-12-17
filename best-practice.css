@@ -244,21 +244,38 @@ html.scroll-page body {
 .bm-comment-text { font-size: 13px; line-height: 1.5; color: #1f2d38; overflow-wrap: anywhere; white-space: pre-line; }
 .bm-comment-name-txt { color: var(--nex-blue); font-weight: 700; }
 .bm-comment-meta { display: flex; gap: 14px; margin-top: 3px; font-size: 11.5px; color: rgba(31, 45, 56, .55); }
-.bm-comment-del {
+.bm-comment-del,
+.bm-comment-reply {
   padding: 0;
   border: 0;
   background: none;
   font: 600 11.5px var(--font);
   color: inherit;
   cursor: pointer;
-  opacity: 0;
   transition: opacity .15s ease, color .15s ease;
 }
-.bm-comment:hover .bm-comment-del,
+.bm-comment-del { opacity: 0; }
+.bm-comment-body > .bm-comment-meta:hover > .bm-comment-del,
+.bm-comment-text:hover + .bm-comment-meta > .bm-comment-del,
 .bm-comment-del:focus-visible { opacity: 1; }
 .bm-comment-del:hover,
 .bm-comment-del:focus-visible { color: #c0392b; outline: none; }
 @media (hover: none) { .bm-comment-del { opacity: 1; } }
+.bm-comment-reply:hover,
+.bm-comment-reply:focus-visible { color: var(--nex-blue); outline: none; text-decoration: underline; text-underline-offset: 3px; }
+/* Replies: one level, under their comment */
+.bm-comment-to { font-weight: 600; color: #0079b8; }
+.bm-replies { list-style: none; margin: 0; padding: 0; }
+.bm-replies .bm-comment { gap: 8px; margin-top: 12px; }
+.bm-replies .bm-avatar { width: 24px; height: 24px; font-size: 9.5px; }
+.bm-replies-more { display: flex; align-items: center; gap: 10px; margin-top: 10px; padding: 0; border: 0; background: none; font: 600 12px/1.5 var(--font); color: var(--nex-blue); cursor: pointer; }
+.bm-replies-more::before { content: ""; width: 22px; height: 1px; background: currentColor; opacity: .45; }
+.bm-replies-more:hover, .bm-replies-more:focus-visible { outline: none; text-decoration: underline; text-underline-offset: 3px; }
+.bm-reply-form { display: flex; align-items: flex-end; gap: 4px; margin-top: 10px; padding: 1px 8px 1px 12px; border: 1px solid rgba(0, 98, 152, .25); border-radius: 12px; background: #fff; }
+.bm-reply-form:focus-within { border-color: var(--nex-blue); }
+.bm-reply-form .bm-comment-send { font-size: 13px; }
+.bm-reply-cancel { flex: none; height: 36px; padding: 0 6px; border: 0; background: none; font: 600 13px var(--font); color: rgba(31, 45, 56, .6); cursor: pointer; }
+.bm-reply-cancel:hover, .bm-reply-cancel:focus-visible { outline: none; text-decoration: underline; text-underline-offset: 3px; }
 .bm-comment-empty { margin-top: 8px; font-size: 13px; color: rgba(31, 45, 56, .55); }
 .bm-comment-empty[hidden] { display: none; }
 
