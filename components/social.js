@@ -219,7 +219,7 @@ window.NEXSocial = (() => {
       const b = el("button", "bm-quote");
       b.type = "button";
       b.setAttribute("aria-label", "Membalas " + c.name + ": " + c.text);
-      b.append(el("strong", "", c.name), " " + c.text.replace(/\s+/g, " "));
+      b.append(el("strong", "", c.name.split(/\s+/).slice(0, 2).join(" ")), " " + c.text.replace(/\s+/g, " "));
       b.addEventListener("click", () => {
         const li = list.querySelector('[data-comment="' + re + '"]');
         li.scrollIntoView({ block: "center", behavior: "smooth" });
@@ -309,7 +309,10 @@ window.NEXSocial = (() => {
       av.style.background = colour(c.name);
       const body = el("div", "bm-comment-body");
       const p = el("p", "bm-comment-text");
-      p.append(el("strong", "bm-comment-name-txt", c.name), " ");
+      const head = el("p", "bm-comment-head"); // "Name • 5 menit lalu"
+      const by = el("strong", "bm-comment-name-txt", c.name);
+      by.title = c.name;
+      head.append(by, " ");
       if (c.to) p.append(el("span", "bm-comment-to", "@" + c.to), " "); // before there were quotes
       p.append(c.text);
       const meta = el("p", "bm-comment-meta");
@@ -323,7 +326,8 @@ window.NEXSocial = (() => {
         draw();
         list.querySelector(".bm-reply-form").ready();
       });
-      meta.append(when, reply);
+      head.append(when);
+      meta.append(reply);
       // Only your own comments can be removed
       if (c.name === store.userName()) {
         const del = el("button", "bm-comment-del", "Hapus");
@@ -336,6 +340,7 @@ window.NEXSocial = (() => {
         });
         meta.append(del);
       }
+      body.append(head);
       if (c.re) body.append(quote(c.re));
       body.append(p, meta);
       if (!c.parent) body.append(...thread(c, replies));

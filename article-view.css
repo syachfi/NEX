@@ -129,7 +129,7 @@ html.scroll-page body {
 .av-talk .bm-comments-title { padding: 20px 0 2px; font-size: 16px; }
 .av-talk .bm-comments-scroll { padding: 0 0 18px; overflow: visible; }
 .av-talk .bm-comment-form { position: static; padding: 10px 14px; border: 1px solid var(--line); border-radius: 16px; }
-.av-talk .bm-comment-text, .av-talk .bm-comment-input { font-size: 14px; }
+.av-talk .bm-comment-text, .av-talk .bm-comment-head, .av-talk .bm-comment-input { font-size: 14px; }
 
 /* Newer / older article, then "Lihat semua article" */
 .av-more {
