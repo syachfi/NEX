@@ -74,7 +74,7 @@ html.scroll-page { scroll-behavior: smooth; }
   position: absolute;
   left: 50%;
   bottom: clamp(10px, 4vh, 40px);
-  width: min(clamp(150px, 34vh, 340px), 38vw);
+  width: min(clamp(150px, 34vh, 340px), 47vw);
   margin: 0;
   padding: 0;
   border: 0;
@@ -91,6 +91,7 @@ html.scroll-page { scroll-behavior: smooth; }
   display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: 320 / 64; /* flatter than drawn; the lines keep their thickness */
   /* The ends fade out */
   --fade: linear-gradient(to right, transparent, #000 38%, #000 62%, transparent);
   -webkit-mask-image: var(--fade);
@@ -99,17 +100,18 @@ html.scroll-page { scroll-behavior: smooth; }
 .scroll-cue path {
   fill: none;
   stroke: var(--nex-blue);
-  stroke-width: 6;
+  vector-effect: non-scaling-stroke;
+  stroke-width: 3.5px;
   stroke-linecap: round;
   stroke-linejoin: round;
   animation: cue-1 2.2s ease-in-out infinite;
 }
 .scroll-cue path:nth-child(2) { animation-name: cue-2; }
 .scroll-cue path:nth-child(3) { animation-name: cue-3; stroke: #84bd00; }
-/* Phones: flatter, with thinner lines so the three stay apart */
+/* Phones: thinner lines, so the three stay apart */
 @media (max-width: 600px) {
-  .scroll-cue svg { aspect-ratio: 320 / 66; }
-  .scroll-cue path { vector-effect: non-scaling-stroke; stroke-width: 2px; }
+  .scroll-cue svg { aspect-ratio: 320 / 56; }
+  .scroll-cue path { stroke-width: 2px; }
 }
 @keyframes cue-in { from { opacity: 0; } }
 @keyframes cue-1 { 20% { transform: translateY(3px); } 40% { transform: translateY(-3px); } 55% { transform: translateY(7px); } 70% { transform: translateY(-4px); } 82% { transform: translateY(4px); } }
