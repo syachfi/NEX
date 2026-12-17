@@ -268,10 +268,19 @@ html.scroll-page body {
 .bm-replies { list-style: none; margin: 0; padding: 0; }
 .bm-replies .bm-comment { gap: 8px; margin-top: 12px; }
 .bm-replies .bm-avatar { width: 24px; height: 24px; font-size: 9.5px; }
+/* The reply it answers: one line, cut with … */
+.bm-quote { display: block; width: fit-content; max-width: 100%; margin: 2px 0 4px; padding: 4px 10px 4px 9px; border: 0; border-left: 3px solid #84bd00; border-radius: 4px 8px 8px 4px; background: #f0f4f7; font: 400 12px/1.5 var(--font); color: #52626e; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+.bm-quote strong { font-weight: 700; color: var(--nex-blue); }
+.bm-quote.gone { font-style: italic; cursor: default; }
+.bm-quote:not(.gone):hover, .bm-quote:focus-visible { outline: none; background: #e2ebf1; }
+.bm-reply-form .bm-quote { flex: 0 1 100%; width: 100%; margin: 7px 0 0; }
+/* Shown for a moment after a click on its quote */
+.bm-comment.found { border-radius: 8px; animation: bm-found 1.8s ease; }
+@keyframes bm-found { 0%, 60% { background: #eaf4d3; box-shadow: 0 0 0 6px #eaf4d3; } }
 .bm-replies-more { display: flex; align-items: center; gap: 10px; margin-top: 10px; padding: 0; border: 0; background: none; font: 600 12px/1.5 var(--font); color: var(--nex-blue); cursor: pointer; }
 .bm-replies-more::before { content: ""; width: 22px; height: 1px; background: currentColor; opacity: .45; }
 .bm-replies-more:hover, .bm-replies-more:focus-visible { outline: none; text-decoration: underline; text-underline-offset: 3px; }
-.bm-reply-form { display: flex; align-items: flex-end; gap: 4px; margin-top: 10px; padding: 1px 8px 1px 12px; border: 1px solid rgba(0, 98, 152, .25); border-radius: 12px; background: #fff; }
+.bm-reply-form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 4px; margin-top: 10px; padding: 1px 8px 1px 12px; border: 1px solid rgba(0, 98, 152, .25); border-radius: 12px; background: #fff; }
 .bm-reply-form:focus-within { border-color: var(--nex-blue); }
 .bm-reply-form .bm-comment-send { font-size: 13px; }
 .bm-reply-cancel { flex: none; height: 36px; padding: 0 6px; border: 0; background: none; font: 600 13px var(--font); color: rgba(31, 45, 56, .6); cursor: pointer; }

@@ -15,8 +15,8 @@
  * this browser too (localStorage "nex-comments-v1"):
  *   NEXContent.comments(postId)                 → [{ id, name, text, at }]
  *     a reply has also parent (the comment it stands under; one level only)
- *     and, when it answers another reply, to (that person's name)
- *   NEXContent.addComment(postId, name, text, { parent, to })  → the new one
+ *     and, when it answers another reply, re (that reply's id)
+ *   NEXContent.addComment(postId, name, text, { parent, re })  → the new one
  *   NEXContent.removeComment(postId, commentId) (its replies too)
  *
  * Reactions on a post, one per person (localStorage "nex-claps-v1"):
@@ -119,11 +119,11 @@
   const saveComments = (c) => localStorage.setItem(CKEY, JSON.stringify(c));
   const comments = (postId) => (loadComments()[postId] || []).slice();
   // Throws if the browser's storage is full.
-  const addComment = (postId, name, text, { parent, to } = {}) => {
+  const addComment = (postId, name, text, { parent, re } = {}) => {
     const c = loadComments();
     const item = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name, text, at: Date.now() };
     if (parent) item.parent = parent;
-    if (to) item.to = to;
+    if (re) item.re = re;
     (c[postId] = c[postId] || []).push(item);
     saveComments(c);
     changed(postId);

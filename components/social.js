@@ -13,7 +13,8 @@
  *   const c = NEXSocial.comments(root)    → the comments in root (markup
  *        .bm-comments + .bm-comment-form, see best-practice.html)
  *        Under each: "Balas". Replies stand under their comment, one level;
- *        more than three are folded ("Lihat 5 balasan").
+ *        more than three are folded ("Lihat 5 balasan"). One that answers
+ *        another reply quotes it, as on WhatsApp.
  *   c.show(postId)                        → that post's comments
  *   c.size()                              → fit the text box (after root opened)
  */
@@ -210,7 +211,24 @@ window.NEXSocial = (() => {
     // ----- Replies -----
     const FOLD = 3;           // more than this many are folded at first
     let unfolded = new Set(); // comments whose replies all show
-    let answer = null;        // the open reply box: { at, parent, to, name, draft }
+    let answer = null;        // the open reply box: { at, parent, re, name, draft }
+    // The reply being answered, on one line; a click goes to it
+    const quote = (re) => {
+      const c = store.comments(id).find((x) => x.id === re);
+      if (!c) return el("p", "bm-quote gone", "Balasan sudah dihapus");
+      const b = el("button", "bm-quote");
+      b.type = "button";
+      b.setAttribute("aria-label", "Membalas " + c.name + ": " + c.text);
+      b.append(el("strong", "", c.name), " " + c.text.replace(/\s+/g, " "));
+      b.addEventListener("click", () => {
+        const li = list.querySelector('[data-comment="' + re + '"]');
+        li.scrollIntoView({ block: "center", behavior: "smooth" });
+        li.classList.remove("found");
+        void li.offsetWidth; // again when clicked twice
+        li.classList.add("found");
+      });
+      return b;
+    };
     const answerBox = () => {
       const box = el("form", "bm-reply-form");
       const t = el("textarea", "bm-comment-input");
@@ -244,7 +262,7 @@ window.NEXSocial = (() => {
         e.preventDefault();
         const said = t.value.trim();
         if (!said) return;
-        const made = put(said, { parent: answer.parent, to: answer.to });
+        const made = put(said, { parent: answer.parent, re: answer.re });
         if (!made) return;
         unfolded.add(answer.parent);
         answer = null;
@@ -253,6 +271,7 @@ window.NEXSocial = (() => {
         li.querySelector(".bm-comment-reply").focus({ preventScroll: true });
         li.scrollIntoView({ block: "nearest", behavior: "smooth" });
       });
+      if (answer.re) box.append(quote(answer.re));
       box.append(t, cancel, ok);
       box.ready = () => { fit(t, ok); t.focus({ preventScroll: true }); box.scrollIntoView({ block: "nearest" }); };
       return box;
@@ -291,7 +310,7 @@ window.NEXSocial = (() => {
       const body = el("div", "bm-comment-body");
       const p = el("p", "bm-comment-text");
       p.append(el("strong", "bm-comment-name-txt", c.name), " ");
-      if (c.to) p.append(el("span", "bm-comment-to", "@" + c.to), " ");
+      if (c.to) p.append(el("span", "bm-comment-to", "@" + c.to), " "); // before there were quotes
       p.append(c.text);
       const meta = el("p", "bm-comment-meta");
       const when = el("time", "", ago(c.at));
@@ -300,7 +319,7 @@ window.NEXSocial = (() => {
       reply.type = "button";
       reply.setAttribute("aria-label", "Balas " + c.name);
       reply.addEventListener("click", () => {
-        if (!answer || answer.at !== c.id) answer = { at: c.id, parent: c.parent || c.id, to: c.parent ? c.name : "", name: c.name, draft: "" };
+        if (!answer || answer.at !== c.id) answer = { at: c.id, parent: c.parent || c.id, re: c.parent ? c.id : "", name: c.name, draft: "" };
         draw();
         list.querySelector(".bm-reply-form").ready();
       });
@@ -317,6 +336,7 @@ window.NEXSocial = (() => {
         });
         meta.append(del);
       }
+      if (c.re) body.append(quote(c.re));
       body.append(p, meta);
       if (!c.parent) body.append(...thread(c, replies));
       li.append(av, body);
