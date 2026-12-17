@@ -74,18 +74,18 @@ html.scroll-page { scroll-behavior: smooth; }
   position: absolute;
   left: 50%;
   bottom: clamp(10px, 4vh, 40px);
-  width: clamp(84px, 16vh, 150px);
+  width: min(clamp(150px, 34vh, 340px), 66vw);
   margin: 0;
   padding: 0;
   border: 0;
   background: none;
   translate: -50% 0;
-  opacity: .5;
+  opacity: .3;
   cursor: pointer;
   transition: opacity .4s ease;
   animation: cue-in .8s ease .6s backwards;
 }
-.scroll-cue:hover, .scroll-cue:focus-visible { opacity: .85; }
+.scroll-cue:hover, .scroll-cue:focus-visible { opacity: .7; }
 .scroll-cue.gone { opacity: 0; pointer-events: none; }
 .scroll-cue svg { display: block; width: 100%; height: auto; overflow: visible; }
 .scroll-cue path {
