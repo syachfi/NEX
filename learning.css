@@ -74,7 +74,7 @@ html.scroll-page { scroll-behavior: smooth; }
   position: absolute;
   left: 50%;
   bottom: clamp(10px, 4vh, 40px);
-  width: min(clamp(150px, 34vh, 340px), 66vw);
+  width: min(clamp(150px, 34vh, 340px), 38vw);
   margin: 0;
   padding: 0;
   border: 0;
