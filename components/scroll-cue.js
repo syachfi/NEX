@@ -1,0 +1,31 @@
+/* Scroll cue: three wide arrows at the bottom of the first screen (.lp-hero)
+ * that show there is more below. Only on the first visit: once the visitor
+ * has scrolled down it fades away and does not come back in this browser
+ * (localStorage "nex-scrolled"). A click goes to the first section.
+ * Styles: "Scroll cue" in learning.css. */
+(() => {
+  const KEY = "nex-scrolled";
+  const hero = document.querySelector(".lp-hero");
+  let seen = false;
+  try { seen = !!localStorage.getItem(KEY); } catch (e) { /* no storage: show it */ }
+  if (!hero || seen) return;
+
+  const cue = document.createElement("button");
+  cue.type = "button";
+  cue.className = "scroll-cue";
+  cue.setAttribute("aria-label", "Scroll ke bawah");
+  cue.innerHTML = '<svg viewBox="0 0 160 96" aria-hidden="true">' +
+    '<path d="M6 12 80 40l74-28" /><path d="M6 32 80 60l74-28" /><path d="M6 52 80 80l74-28" /></svg>';
+  cue.addEventListener("click", () => hero.nextElementSibling.scrollIntoView());
+  hero.append(cue);
+
+  const onScroll = () => {
+    if (window.scrollY < 40) return;
+    window.removeEventListener("scroll", onScroll);
+    try { localStorage.setItem(KEY, "1"); } catch (e) { /* gone for this visit */ }
+    cue.classList.add("gone");
+    setTimeout(() => cue.remove(), 500);
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll(); // opened further down already
+})();

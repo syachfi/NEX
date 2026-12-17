@@ -66,6 +66,44 @@ html.scroll-page { scroll-behavior: smooth; }
   line-height: 1.333;
 }
 
+/* ---------- Scroll cue (components/scroll-cue.js) ----------
+   Three wide arrows at the bottom of the first screen, the green one in
+   front, closing and opening like a spring. */
+.lp-hero { position: relative; }
+.scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(10px, 4vh, 40px);
+  width: clamp(84px, 16vh, 150px);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  translate: -50% 0;
+  opacity: .5;
+  cursor: pointer;
+  transition: opacity .4s ease;
+  animation: cue-in .8s ease .6s backwards;
+}
+.scroll-cue:hover, .scroll-cue:focus-visible { opacity: .85; }
+.scroll-cue.gone { opacity: 0; pointer-events: none; }
+.scroll-cue svg { display: block; width: 100%; height: auto; overflow: visible; }
+.scroll-cue path {
+  fill: none;
+  stroke: var(--nex-blue);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: cue-1 2.2s ease-in-out infinite;
+}
+.scroll-cue path:nth-child(2) { animation-name: cue-2; }
+.scroll-cue path:nth-child(3) { animation-name: cue-3; stroke: #84bd00; }
+@keyframes cue-in { from { opacity: 0; } }
+@keyframes cue-1 { 20% { transform: translateY(3px); } 40% { transform: translateY(-3px); } 55% { transform: translateY(7px); } 70% { transform: translateY(-4px); } 82% { transform: translateY(4px); } }
+@keyframes cue-2 { 20% { transform: translateY(1px); } 40% { transform: translateY(3px); } 55% { transform: translateY(2px); } 70% { transform: translateY(0); } 82% { transform: translateY(2px); } }
+@keyframes cue-3 { 20% { transform: translateY(-1px); } 40% { transform: translateY(10px); } 55% { transform: translateY(-3px); } 70% { transform: translateY(5px); } 82% { transform: translateY(-1px); } }
+@media (prefers-reduced-motion: reduce) { .scroll-cue, .scroll-cue path { animation: none; } }
+
 /* ---------- Sections (Article, …) ---------- */
 /* Each section fills one screen below the header. Sizes are Figma px × --s,
    where --s is the largest scale at which the 840-tall Figma band fits
