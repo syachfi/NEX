@@ -87,7 +87,15 @@ html.scroll-page { scroll-behavior: smooth; }
 }
 .scroll-cue:hover, .scroll-cue:focus-visible { opacity: .7; }
 .scroll-cue.gone { opacity: 0; pointer-events: none; }
-.scroll-cue svg { display: block; width: 100%; height: auto; overflow: visible; }
+.scroll-cue svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* The ends fade out */
+  --fade: linear-gradient(to right, transparent, #000 38%, #000 62%, transparent);
+  -webkit-mask-image: var(--fade);
+  mask-image: var(--fade);
+}
 .scroll-cue path {
   fill: none;
   stroke: var(--nex-blue);
