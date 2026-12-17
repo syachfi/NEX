@@ -71,7 +71,7 @@
     // last day has passed)
     const fill = (sel, list, none) => $(sel).replaceChildren(...(list.length ? list.map((x) => {
       const li = el("li", "cv-slot");
-      li.append(when(x), el("p", "cv-slot-title", x.title), el("p", "cv-slot-place", x.place));
+      li.append(el("p", "cv-slot-title", x.title), el("p", "cv-slot-place", x.place), when(x));
       if (x.note) li.append(el("p", "cv-slot-note", x.note));
       return li;
     }) : [el("li", "cv-slot-none", none)]));

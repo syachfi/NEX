@@ -315,8 +315,8 @@
 .cv-section .see-all { height: 38px; margin-top: 28px; padding: 0 18px 0 22px; gap: 8px; border-radius: 19px; font-size: 14px; line-height: 20px; }
 .cv-section .see-all img { width: 15px; height: 15px; }
 /* ---------- Schedule: two panels in the welcome card's colours, meetups above
-   events. A row: when (small), the name, the place at the right, and an
-   event's note under it ---------- */
+   events. A row: the name with the place at the right, when (small), and
+   an event's note ---------- */
 .cv-schedule {
   display: grid;
   gap: 24px;
