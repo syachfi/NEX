@@ -238,8 +238,12 @@ html.scroll-page body {
 .bm-comments-scroll { flex: 1 1 auto; min-height: 0; padding: 0 24px 16px; overflow-y: auto; }
 .bm-comments-count { font-weight: 500; opacity: .6; }
 .bm-comment-list { list-style: none; margin: 0; padding: 0; }
-.bm-comment { display: flex; gap: 10px; margin-top: 16px; }
+.bm-comment { padding: 14px 0; }
+.bm-comment-list > .bm-comment + .bm-comment { border-top: 1px solid rgba(0, 98, 152, .1); }
+.bm-comment-main { position: relative; display: flex; gap: 10px; }
 .bm-comment .bm-avatar { width: 28px; height: 28px; font-size: 10.5px; }
+.bm-comment .bm-avatar.photo { background: #eef2f5; overflow: hidden; box-shadow: 0 0 0 1px #c9d7e0; }
+.bm-comment .bm-avatar img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 18%; }
 .bm-comment-body { min-width: 0; flex: 1; }
 .bm-comment-text { font-size: 13px; line-height: 1.5; color: #1f2d38; overflow-wrap: anywhere; white-space: pre-line; }
 /* The name and the time on top, then the quote (in a reply), the text, "Balas" */
@@ -260,19 +264,31 @@ html.scroll-page body {
   cursor: pointer;
   transition: opacity .15s ease, color .15s ease;
 }
+.bm-comment-reply { display: inline-flex; align-items: center; gap: 5px; }
+.bm-comment-reply svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .bm-comment-del { opacity: 0; }
-.bm-comment-body > .bm-comment-meta:hover > .bm-comment-del,
-.bm-comment-text:hover + .bm-comment-meta > .bm-comment-del,
+.bm-comment-main:hover .bm-comment-del,
 .bm-comment-del:focus-visible { opacity: 1; }
 .bm-comment-del:hover,
 .bm-comment-del:focus-visible { color: #c0392b; outline: none; }
 @media (hover: none) { .bm-comment-del { opacity: 1; } }
 .bm-comment-reply:hover,
 .bm-comment-reply:focus-visible { color: var(--nex-blue); outline: none; text-decoration: underline; text-underline-offset: 3px; }
-/* Replies: one level, under their comment */
+/* Replies: each under what it answers, joined to it by a line that comes
+   from that one's avatar. --x: from there to the replies' left edge */
 .bm-comment-to { font-weight: 600; color: #0079b8; }
 .bm-replies { list-style: none; margin: 0; padding: 0; }
-.bm-replies .bm-comment { gap: 8px; margin-top: 14px; }
+.bm-replies { --x: 24px; padding-left: 38px; }
+.bm-replies .bm-replies { --x: 20px; padding-left: 32px; }
+.bm-replies .bm-comment { position: relative; padding: 14px 0 0; }
+.bm-replies .bm-comment-main { gap: 8px; }
+.bm-comment.has-replies > .bm-comment-main::after,
+.bm-replies > .bm-comment::before,
+.bm-replies > .bm-comment:not(:last-child)::after { content: ""; position: absolute; border-left: 2px solid #d3dfe7; }
+.bm-comment.has-replies > .bm-comment-main::after { left: 13px; top: 33px; bottom: 0; }
+.bm-replies .bm-comment.has-replies > .bm-comment-main::after { left: 11px; top: 29px; }
+.bm-replies > .bm-comment::before { left: calc(-1px - var(--x)); top: 0; width: calc(var(--x) - 4px); height: 26px; border-bottom: 2px solid #d3dfe7; border-bottom-left-radius: 11px; }
+.bm-replies > .bm-comment:not(:last-child)::after { left: calc(-1px - var(--x)); top: 0; bottom: 0; }
 .bm-replies .bm-avatar { width: 24px; height: 24px; font-size: 9.5px; }
 /* The reply it answers: one line, cut with …; quiet, so the writer's own
    name stands out */
@@ -282,7 +298,7 @@ html.scroll-page body {
 .bm-quote:not(.gone):hover, .bm-quote:focus-visible { outline: none; background: #eaf0f4; }
 .bm-reply-form .bm-quote { flex: 0 1 100%; width: 100%; margin: 7px 0 0; }
 /* Shown for a moment after a click on its quote */
-.bm-comment.found { border-radius: 8px; animation: bm-found 1.8s ease; }
+.bm-comment-main.found { border-radius: 8px; animation: bm-found 1.8s ease; }
 @keyframes bm-found { 0%, 60% { background: #eaf4d3; box-shadow: 0 0 0 6px #eaf4d3; } }
 .bm-replies-more { display: flex; align-items: center; gap: 10px; margin-top: 10px; padding: 0; border: 0; background: none; font: 600 12px/1.5 var(--font); color: var(--nex-blue); cursor: pointer; }
 .bm-replies-more::before { content: ""; width: 22px; height: 1px; background: currentColor; opacity: .45; }

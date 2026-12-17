@@ -12,9 +12,10 @@
  *
  *   const c = NEXSocial.comments(root)    → the comments in root (markup
  *        .bm-comments + .bm-comment-form, see best-practice.html)
- *        Under each: "Balas". Replies stand under their comment, one level;
- *        more than three are folded ("Lihat 5 balasan"). One that answers
- *        another reply quotes it, as on WhatsApp.
+ *        Under each: "Balas". A reply stands right under what it answers,
+ *        joined to it by a line, three levels deep (two in narrow lists);
+ *        deeper ones stay on the last level and quote what they answer.
+ *        More than three replies to a comment are folded.
  *   c.show(postId)                        → that post's comments
  *   c.size()                              → fit the text box (after root opened)
  */
@@ -222,10 +223,11 @@ window.NEXSocial = (() => {
       b.append(el("strong", "", c.name.split(/\s+/).slice(0, 2).join(" ")), " " + c.text.replace(/\s+/g, " "));
       b.addEventListener("click", () => {
         const li = list.querySelector('[data-comment="' + re + '"]');
-        li.scrollIntoView({ block: "center", behavior: "smooth" });
-        li.classList.remove("found");
-        void li.offsetWidth; // again when clicked twice
-        li.classList.add("found");
+        const its = li.querySelector(".bm-comment-main"); // without its replies
+        its.scrollIntoView({ block: "center", behavior: "smooth" });
+        its.classList.remove("found");
+        void its.offsetWidth; // again when clicked twice
+        its.classList.add("found");
       });
       return b;
     };
@@ -269,44 +271,54 @@ window.NEXSocial = (() => {
         draw();
         const li = list.querySelector('[data-comment="' + made.id + '"]');
         li.querySelector(".bm-comment-reply").focus({ preventScroll: true });
-        li.scrollIntoView({ block: "nearest", behavior: "smooth" });
+        li.querySelector(".bm-comment-main").scrollIntoView({ block: "nearest", behavior: "smooth" });
       });
       if (answer.re) box.append(quote(answer.re));
       box.append(t, cancel, ok);
       box.ready = () => { fit(t, ok); t.focus({ preventScroll: true }); box.scrollIntoView({ block: "nearest" }); };
       return box;
     };
-    // The replies under a comment, its "Lihat … balasan" and the reply box
-    const thread = (c, replies) => {
-      const parts = [];
-      const many = replies.length > FOLD;
-      const open = !many || unfolded.has(c.id);
-      if (many) {
-        const b = el("button", "bm-replies-more", open ? "Sembunyikan balasan" : "Lihat " + replies.length + " balasan");
-        b.type = "button";
-        b.setAttribute("aria-expanded", String(open));
-        b.addEventListener("click", () => {
-          if (open) unfolded.delete(c.id);
-          else unfolded.add(c.id);
-          draw();
-          list.querySelector('[data-comment="' + c.id + '"] .bm-replies-more').focus({ preventScroll: true });
-        });
-        parts.push(b);
-      }
-      if (open && replies.length) {
-        const ul = el("ul", "bm-replies");
-        ul.append(...replies.map((r) => item(r, [])));
-        parts.push(ul);
-      }
-      if (answer && answer.parent === c.id) parts.push(answerBox());
-      return parts;
+    // "Lihat … balasan" of a comment
+    const folder = (c, replies) => {
+      const open = unfolded.has(c.id);
+      const b = el("button", "bm-replies-more", open ? "Sembunyikan balasan" : "Lihat " + replies.length + " balasan");
+      b.type = "button";
+      b.setAttribute("aria-expanded", String(open));
+      b.addEventListener("click", () => {
+        if (open) unfolded.delete(c.id);
+        else unfolded.add(c.id);
+        draw();
+        list.querySelector('[data-comment="' + c.id + '"] .bm-replies-more').focus({ preventScroll: true });
+      });
+      return b;
     };
-    const item = (c, replies) => {
+    // The account's own photo; initials for the others, until there are photos
+    const face = (name) => {
+      const av = el("span", "bm-avatar");
+      av.setAttribute("aria-hidden", "true");
+      if (name === store.userName()) {
+        const img = el("img");
+        img.src = form.querySelector(".bm-comment-me").src;
+        img.alt = "";
+        av.classList.add("photo");
+        av.append(img);
+      } else {
+        av.textContent = initials(name);
+        av.style.background = colour(name);
+      }
+      return av;
+    };
+    // c with what answers it. all: every comment of the post; level: 0 for a
+    // comment; deepest: the last level that is moved in; under: the one it
+    // stands under (when it answers another: a quote)
+    const item = (c, all, level, deepest, under) => {
+      // All of a comment's replies, at every level
+      const replies = c.parent ? [] : all.filter((r) => r.parent === c.id);
+      const many = replies.length > FOLD;
+      const shown = !many || unfolded.has(c.id);
       const li = el("li", "bm-comment");
       li.dataset.comment = c.id;
-      const av = el("span", "bm-avatar", initials(c.name));
-      av.setAttribute("aria-hidden", "true");
-      av.style.background = colour(c.name);
+      const main = el("div", "bm-comment-main");
       const body = el("div", "bm-comment-body");
       const p = el("p", "bm-comment-text");
       const head = el("p", "bm-comment-head"); // "Name • 5 menit lalu"
@@ -318,7 +330,8 @@ window.NEXSocial = (() => {
       const meta = el("p", "bm-comment-meta");
       const when = el("time", "", ago(c.at));
       when.dateTime = new Date(c.at).toISOString();
-      const reply = el("button", "bm-comment-reply", "Balas");
+      const reply = el("button", "bm-comment-reply");
+      reply.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6 4 11l5 5M4.5 11H14a6 6 0 0 1 6 6v1.5" /></svg>Balas';
       reply.type = "button";
       reply.setAttribute("aria-label", "Balas " + c.name);
       reply.addEventListener("click", () => {
@@ -341,15 +354,30 @@ window.NEXSocial = (() => {
         meta.append(del);
       }
       body.append(head);
-      if (c.re) body.append(quote(c.re));
+      if (c.re && c.re !== under) body.append(quote(c.re));
       body.append(p, meta);
-      if (!c.parent) body.append(...thread(c, replies));
-      li.append(av, body);
+      if (answer && answer.at === c.id) body.append(answerBox());
+      if (many) body.append(folder(c, replies));
+      main.append(face(c.name), body);
+      li.append(main);
+      // What answers this one. (A reply whose answered one was deleted
+      // stands under the comment.)
+      const under1 = (x) => all.filter((r) => r.parent && (all.some((y) => y.id === r.re) ? r.re : r.parent) === x.id);
+      const next = shown ? under1(c) : [];
+      if (next.length && level < deepest) {
+        // On the last level everything below follows in the same list
+        const flat = (x) => [x, ...under1(x).flatMap(flat)];
+        const ul = el("ul", "bm-replies");
+        ul.append(...(level + 1 === deepest ? next.flatMap(flat) : next).map((r) => item(r, all, level + 1, deepest, c.id)));
+        li.classList.add("has-replies");
+        li.append(ul);
+      }
       return li;
     };
     const draw = (toEnd) => {
       const all = store.comments(id);
-      list.replaceChildren(...all.filter((c) => !c.parent).map((c) => item(c, all.filter((r) => r.parent === c.id))));
+      const deepest = list.clientWidth >= 480 ? 3 : 2;
+      list.replaceChildren(...all.filter((c) => !c.parent).map((c) => item(c, all, 0, deepest)));
       $(".bm-comments-count").textContent = all.length ? "(" + all.length + ")" : "";
       $(".bm-comment-empty").hidden = all.length > 0;
       if (toEnd) {
