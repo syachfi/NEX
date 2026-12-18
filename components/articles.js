@@ -34,12 +34,24 @@
     "unit": "THB",
     "body": "<p>Kantor yang bersih bukan sekadar tugas tim kebersihan, melainkan cerminan dari budaya kerja yang saling peduli. Ketika setiap orang meluangkan waktu sejenak untuk merapikan area kerjanya, suasana kantor terasa lebih segar, produktif, dan menyenangkan untuk ditempati sepanjang hari.</p><h3>Tiga Kebiasaan Sederhana di Tempat Kerja</h3><ul><li><p><strong>Jaga Meja Tetap Ringkas (Desk Hygiene):</strong> Luangkan 2 menit sebelum pulang untuk menyusun dokumen, merapikan kabel, dan membuang sampah kecil ke tempatnya.</p></li><li><p><strong>Bertanggung Jawab di Pantry:</strong> Segera cuci cangkir atau wadah makan setelah digunakan. Jangan biarkan peralatan kotor menumpuk di wastafel.</p></li><li><p><strong>Rapikan Ruang Rapat Usai Dipakai:</strong> Kembalikan kursi ke tempat semula dan pastikan tidak ada gelas atau kertas tertinggal untuk pengguna berikutnya.</p></li></ul>"
   };
-  if (store) {
-    const flag = "nex-seed-article-sample1";
-    if (store.list("article").some((p) => p.title === SAMPLE.title)) {
-      try { localStorage.setItem(flag, "1"); } catch (e) { /* ignore */ }
-    } else store.seed("article", "sample1", [SAMPLE]);
-  }
+  // The same for Recent Activities on NEX Community
+  const SAMPLE_ACTIVITY = {
+    "date": "2026-12-18",
+    "title": "Lebih dari Sekadar Tempat Kerja: Ketika Kantor Menjadi Rumah Komunitas",
+    "image": "assets/activity-kantor-rumah-komunitas.jpg",
+    "name": "Muhammad Ja'far Ashshiddiqi",
+    "unit": "THB",
+    "community": "",
+    "body": "<p>Di balik setiap proyek yang selesai dan target yang tercapai, ada denyut kehidupan yang lebih mendalam di kantor: <strong>komunitas</strong>.</p><p>Kantor bukan lagi sekadar jajaran meja dan komputer, melainkan ruang tempat bertemunya berbagai cerita, latar belakang, dan hobi. Di sudut-sudut santai inilah kolaborasi sejati dimulai—dari sekadar berbagi rekomendasi kopi, berdiskusi santai di papan komunitas (<em>Community Hub</em>), hingga saling mendukung tanpa sekat divisi.</p>"
+  };
+  const sample = (kind, item) => {
+    if (!store) return;
+    if (store.list(kind).some((p) => p.title === item.title)) {
+      try { localStorage.setItem("nex-seed-" + kind + "-sample1", "1"); } catch (e) { /* ignore */ }
+    } else store.seed(kind, "sample1", [item]);
+  };
+  sample("article", SAMPLE);
+  sample("activity", SAMPLE_ACTIVITY);
   const samples = [];
 
   const make = (kind, view) => {
