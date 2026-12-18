@@ -85,7 +85,7 @@ html.scroll-page { scroll-behavior: smooth; }
   transition: opacity .4s ease;
   animation: cue-in .8s ease .6s backwards;
 }
-.scroll-cue:hover, .scroll-cue:focus-visible { opacity: .7; }
+.scroll-cue:hover, .scroll-cue:focus-visible { opacity: .5; }
 .scroll-cue.gone { opacity: 0; pointer-events: none; }
 .scroll-cue svg {
   display: block;
