@@ -85,12 +85,14 @@
     async function play(p) {
       const ticket = ++loading;
       say("Memuat video…");
-      const blob = await store.getVideo(p.videoKey || p.id).catch(() => null);
+      // An example video is a file of the site (videoSrc); an upload is
+      // kept in this browser
+      const blob = p.videoSrc ? null : await store.getVideo(p.videoKey || p.id).catch(() => null);
       if (ticket !== loading) return; // moved on while loading
-      if (!blob) return say("Video tidak ditemukan di browser ini.");
-      url = URL.createObjectURL(blob);
+      if (!blob && !p.videoSrc) return say("Video tidak ditemukan di browser ini.");
+      url = blob ? URL.createObjectURL(blob) : "";
       const v = el("video", "iv-video");
-      v.src = url;
+      v.src = url || p.videoSrc;
       v.controls = true;
       v.autoplay = true;
       v.playsInline = true;

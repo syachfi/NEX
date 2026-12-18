@@ -380,7 +380,7 @@
             store.deleteVideo(key).catch(() => {});
             throw e;
           }
-          store.update(kind, id, { ...changes, duration, videoKey: key });
+          store.update(kind, id, { ...changes, duration, videoKey: key, videoSrc: undefined });
           store.deleteVideo(oldKey).catch(() => {});
         } else {
           progress("Menyimpan…", 0, 1);

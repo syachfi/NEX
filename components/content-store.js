@@ -296,5 +296,52 @@
     return y && m && d ? `${d} ${MONTHS[m - 1]} ${y}` : "";
   };
 
+  // Example Inspirational Stories, so the page is not empty on a first visit:
+  // put in once per browser as ordinary posts (edited or removed like any
+  // other). Their videos and covers are files of the site (videoSrc), not in
+  // this browser's storage. A browser that already has a video with the same
+  // title keeps its own and gets no copy.
+  const SAMPLE_INSPIRATIONAL = [
+    {
+      "date": "2026-12-18",
+      "title": "Di Sela Jam Kosong: Saat Meja Kafetaria Menjadi Jembatan Silaturahmi dan Bonding Tim",
+      "name": "Muhammad Ja'far Ashshiddiqi",
+      "unit": "THB",
+      "image": "assets/videos/inspirational-kafetaria.jpg",
+      "video": true,
+      "videoSrc": "assets/videos/inspirational-kafetaria.mp4",
+      "duration": 5,
+      "description": "<p>Dalam dinamika dunia kerja, \"jam kosong\"—baik karena proyek yang baru selesai, menunggu persetujuan klien, atau jeda di antara jadwal rapat—sering kali dianggap sebagai waktu senggang yang biasa saja. Namun bagi tim yang kompak, jeda waktu ini adalah kesempatan emas untuk sejenak keluar dari kubikel, berjalan ke kafetaria, dan duduk bersama tanpa beban pekerjaan.</p><p>Di balik obrolan santai dan tawa di meja makan, ada ikatan erat (<em>bonding</em>) dan jalinan silaturahmi yang terbangun dengan cara yang paling alami.</p><h3>Mengapa Hangout di Kafetaria Saat Jam Kosong Itu Penting?</h3><p>Ketika laptop ditutup dan cangkir kopi mulai terisi, suasana formal kantor langsung mencair. Kegiatan berkumpul di kafetaria saat waktu senggang membawa dampak besar bagi kekompakan tim:</p><ul><li><p><strong>Mencairkan Sekat Hierarki:</strong> Saat duduk melingkar di meja kafetaria, tidak ada lagi batasan jabatan atau divisi. Semua orang adalah rekan yang sedang menikmati waktu bersama, berbagi cerita tentang hobi, keluarga, hingga rekomendasi kuliner.</p></li><li><p><strong>Membangun Kepercayaan (<em>Psychological Safety</em>):</strong> Obrolan kasual membuat anggota tim saling mengenal kepribadian satu sama lain di luar urusan pekerjaan. Ketika tim saling memahami sebagai manusia, kolaborasi saat bekerja pun akan jauh lebih lancar dan minim miskomunikasi.</p></li><li><p><strong>Menyegarkan Pikiran (<em>Recharge</em> Bersama):</strong> Daripada hanya berdiam diri di meja kerja sambil menatap layar, berinteraksi dan tertawa bersama rekan kerja terbukti menurunkan tingkat stres secara signifikan.</p></li><li><p><strong>Menyambut Anggota Baru secara Alami:</strong> Bagi karyawan baru, diajak <em>hangout</em> ke kafetaria saat jam kosong adalah cara paling hangat untuk merasa diterima tanpa tekanan formalitas orientasi.</p></li></ul>"
+    },
+    {
+      "date": "2026-12-18",
+      "title": "Belajar Saling Melindungi: Ketika Simulasi Keselamatan Kantor Dibawa ke Luar Ruangan",
+      "name": "Muhammad Ja'far Ashshiddiqi",
+      "unit": "THB",
+      "image": "assets/videos/inspirational-simulasi-keselamatan.jpg",
+      "video": true,
+      "videoSrc": "assets/videos/inspirational-simulasi-keselamatan.mp4",
+      "duration": 5,
+      "description": "<p>Ada satu momen di mana seluruh hirarki kantor melebur menjadi satu barisan yang setara: saat alarm evakuasi berbunyi dan semua orang berjalan menuju titik kumpul di halaman luar. Di luar ruang kerja, di bawah sinar matahari pagi, latihan keselamatan (<em>safety drill</em>) bukan lagi sekadar instruksi di layar komputer, melainkan pengalaman nyata tentang pentingnya kesiapan bersama.</p><p>Keselamatan bukan hanya soal teori, tapi tentang apa yang kita lakukan bersama saat situasi tak terduga datang.</p><h3>Ketika Halaman Kantor Menjadi Ruang Belajar Bersama</h3><p>Membawa edukasi keselamatan ke luar ruangan memberikan perspektif baru bagi seluruh tim:</p><ul><li><p><strong>Menghidupkan Titik Kumpul (Assembly Point):</strong> Banyak karyawan yang hanya tahu rambu \"Titik Kumpul\" sebagai hiasan halaman. Melalui latihan evakuasi berkala, setiap orang tahu persis ke mana harus melangkah tanpa panik jika terjadi gempa atau keadaan darurat lainnya.</p></li><li><p><strong>Praktik Langsung Alat Pemadam (APAR):</strong> Memegang dan mengoperasikan tabung pemadam api secara langsung di area terbuka memberikan rasa percaya diri. Tim tidak lagi ragu bagaimana mencabut pin, mengarahkan corong, dan menyapu sumber api kecil.</p></li><li><p><strong>Simulasi P3K dan Tanggap Darurat:</strong> Di area terbuka, tim belajar menangani situasi darurat—mulai dari menangani luka ringan, memahami isi kotak pertolongan pertama, hingga mengoordinasikan bantuan medis darurat secara teratur.</p></li><li><p><strong>Solidaritas Tanpa Sekat:</strong> Di lapangan, manajer, staf, hingga tim keamanan berbaur bersama. Semua orang belajar memantau kelengkapan rekan di barisan dan memastikan tidak ada satu pun yang tertinggal di dalam gedung.</p></li></ul>"
+    },
+    {
+      "date": "2026-12-18",
+      "title": "Ruang Rapi, Ide Mengalir: Bagaimana Lingkungan Kerja Modern Membentuk Budaya Tim",
+      "name": "Muhammad Ja'far Ashshiddiqi",
+      "unit": "THB",
+      "image": "assets/videos/inspirational-ruang-rapi.jpg",
+      "video": true,
+      "videoSrc": "assets/videos/inspirational-ruang-rapi.mp4",
+      "duration": 5,
+      "description": "<p>Di banyak kantor, masalah terbesar sering kali bukan kurangnya jam kerja atau minimnya rapat, melainkan ruang yang terlalu bising secara visual dan mental. Meja yang penuh tumpukan lama, sudut diskusi yang kaku, serta area bersama yang terabaikan membuat energi tim habis sebelum sempat menyentuh inti persoalan.</p><p>Sebaliknya, ruang kerja modern yang terang dan tertata memberi sinyal yang berbeda: ide boleh mengalir, diskusi boleh terbuka, dan setiap orang punya tanggung jawab yang sama atas kenyamanan bersama.</p><h3>Dari Papan Visi ke Meja Diskusi</h3><p>Kolaborasi yang sehat jarang lahir dari instruksi satu arah. Ia tumbuh di ruang yang memudahkan orang untuk berhenti sejenak, menempelkan catatan, menguji asumsi, lalu menyepakati langkah berikutnya.</p><ul><li><p><strong>Visualisasi yang jelas:</strong> Menaruh peta ide atau <em>vision map</em> di area terbuka membantu semua divisi melihat gambaran besar tanpa harus menunggu rekap mingguan.</p></li><li><p><strong>Ritme diskusi yang cair:</strong> Kombinasi meja kerja utama, <em>lounge</em> santai, dan sudut kopi membuat percakapan teknis maupun ringan bisa terjadi secara alami.</p></li><li><p><strong>Kepemilikan bersama:</strong> Saat ruang terasa milik semua orang, kebiasaan merapikan meja, mengembalikan kursi, dan menjaga kebersihan tidak lagi terasa seperti beban.</p></li></ul><h3>Kebersihan Kecil yang Menjaga Momentum</h3><p>Budaya kerja sering kali terlihat paling jujur di detail yang paling sepele. Cangkir yang langsung dibilas, kabel yang tertata, dan permukaan meja yang bersih menjaga standar tim tetap tinggi—bahkan saat tenggat waktu sedang ketat.</p>"
+    }
+  ];
+  (() => {
+    const have = new Set(list("inspirational").map((p) => p.title));
+    const add = SAMPLE_INSPIRATIONAL.filter((p) => !have.has(p.title));
+    if (add.length) seed("inspirational", "sample1", add);
+    else try { localStorage.setItem("nex-seed-inspirational-sample1", "1"); } catch (e) { /* ignore */ }
+  })();
+
   window.NEXContent = { list, seed, add, update, remove, comments, addComment, removeComment, REACTIONS, reactions, myReaction, react, account, userName, readImage, formatDate, readVideo, putVideo, getVideo, deleteVideo, formatDuration };
 })();
