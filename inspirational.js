@@ -107,7 +107,7 @@
     const text = el("div", "iv-feature-text");
     text.append(el("p", "iv-feature-label", "Terbaru"), el("h2", "iv-feature-title", p.title), meta(p, "iv-meta"));
     // The start of the description, 3 lines then …
-    const d = (p.description || "").replace(/\s+/g, " ").trim();
+    const d = (window.NEXRich ? NEXRich.toText(p.description) : p.description || "").replace(/\s+/g, " ").trim();
     if (d) text.appendChild(el("p", "iv-feature-desc", d));
     a.append(cover(p, "iv-thumb--large"), text);
     return withBar(a, p);
@@ -119,7 +119,7 @@
   let featured = null;
   function show() {
     const q = search.value.trim().toLowerCase();
-    list = q ? all.filter((p) => ([p.title, p.uploader, p.name, p.unit, p.author, p.description].filter(Boolean).join(" ")).toLowerCase().includes(q)) : all.slice();
+    list = q ? all.filter((p) => ([p.title, p.uploader, p.name, p.unit, p.author, (window.NEXRich ? NEXRich.toText(p.description) : p.description)].filter(Boolean).join(" ")).toLowerCase().includes(q)) : all.slice();
     if (sort.value === "old") list.reverse();
     // The newest at the top, large, only when the list starts from it
     featured = FEATURE && !q && sort.value === "new" && list.length ? list[0] : null;

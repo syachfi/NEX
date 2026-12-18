@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="inspirational.css" />
   <link rel="stylesheet" href="manage.css" />
   <link rel="stylesheet" href="components/social.css" />
+  <link rel="stylesheet" href="components/rich-text.css" />
 </head>
 <body>
   <!-- Retirement Stories: "See All" of the Retirement Stories section on
@@ -102,7 +103,7 @@
         </label>
         <label class="mc-field">
           <span>Deskripsi <em class="mc-optional">(boleh dikosongkan)</em></span>
-          <textarea name="description" rows="6" placeholder="Cerita singkat tentang beliau dan video ini. Untuk paragraf baru, beri satu baris kosong."></textarea>
+          <textarea data-rich name="description" rows="6" placeholder="Cerita singkat tentang beliau dan video ini."></textarea>
         </label>
         <div class="mc-actions">
           <p class="mc-msg" aria-live="polite"></p>
@@ -159,6 +160,7 @@
 
   <script src="components/header.js"></script>
   <script src="components/content-store.js"></script>
+  <script src="components/rich-text.js"></script>
   <script src="components/social.js"></script>
   <script src="components/video-view.js"></script>
   <script src="manage.js"></script>

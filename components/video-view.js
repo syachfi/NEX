@@ -116,7 +116,13 @@
       view.querySelector(".bm-view-caption").textContent = p.title || "";
       view.querySelector(".iv-view-length").textContent = p.duration > 0 ? "Durasi " + store.formatDuration(p.duration) : "";
       const desc = view.querySelector(".bm-view-desc");
-      desc.replaceChildren(...paragraphs(p).map((lines) => {
+      // Formatted text (components/rich-text.js), or plain paragraphs in
+      // older posts
+      if (window.NEXRich) {
+        desc.classList.add("rt-content");
+        desc.innerHTML = NEXRich.toHtml(p.description);
+        desc.querySelectorAll("a").forEach((a) => { a.target = "_blank"; a.rel = "noopener"; });
+      } else desc.replaceChildren(...paragraphs(p).map((lines) => {
         const para = el("p");
         lines.forEach((l, i) => {
           if (i) para.appendChild(el("br"));
@@ -125,7 +131,7 @@
         return para;
       }));
       desc.scrollTop = 0;
-      desc.hidden = !desc.childElementCount; // no description: only the title
+      desc.hidden = !desc.textContent.trim() && !desc.querySelector("img, hr"); // no description: only the title
       const o = order();
       const k = o.indexOf(p);
       prev.disabled = k <= 0;

@@ -146,7 +146,7 @@ window.NEXRich = (() => {
   const STATES = ["bold", "italic", "underline", "strikeThrough", "insertUnorderedList", "insertOrderedList", "justifyCenter", "justifyRight", "justifyFull"];
 
   const editor = (ta) => {
-    const field = ta.closest(".mc-field");
+    const field = ta.closest(".mc-field, .cs-field");
     // A label would pass every click inside it to the first button
     let box = field;
     if (field && field.tagName === "LABEL") {

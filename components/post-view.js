@@ -72,7 +72,13 @@
       fillWho(view.querySelector(".bm-who"), p, longDate(p.date));
       view.querySelector(".bm-view-caption").textContent = p.caption || "";
       const desc = view.querySelector(".bm-view-desc");
-      desc.replaceChildren(...BP.paragraphs(p).map((lines) => {
+      // Formatted text (components/rich-text.js), or plain paragraphs in
+      // older posts
+      if (window.NEXRich) {
+        desc.classList.add("rt-content");
+        desc.innerHTML = NEXRich.toHtml(p.description);
+        desc.querySelectorAll("a").forEach((a) => { a.target = "_blank"; a.rel = "noopener"; });
+      } else desc.replaceChildren(...BP.paragraphs(p).map((lines) => {
         const para = el("p");
         lines.forEach((l, i) => {
           if (i) para.appendChild(el("br"));
@@ -81,7 +87,7 @@
         return para;
       }));
       desc.scrollTop = 0;
-      desc.hidden = !desc.childElementCount; // no description: only the caption
+      desc.hidden = !desc.textContent.trim() && !desc.querySelector("img, hr"); // no description: only the caption
       talk.show(p.id);
       reactSlot.replaceChildren(NEXSocial.bar(p.id));
       prev.disabled = k === 0;

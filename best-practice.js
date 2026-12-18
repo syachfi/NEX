@@ -26,7 +26,7 @@
   let list = []; // the posts on the wall: all, or those that match, in order
   const pick = () => {
     const q = search.value.trim().toLowerCase();
-    list = q ? all.filter((p) => [p.caption, p.description, p.name, p.unit].filter(Boolean).join(" ").toLowerCase().includes(q)) : all.slice();
+    list = q ? all.filter((p) => [p.caption, (window.NEXRich ? NEXRich.toText(p.description) : p.description), p.name, p.unit].filter(Boolean).join(" ").toLowerCase().includes(q)) : all.slice();
     if (sort.value === "old") list.reverse();
     document.querySelector(".bm-count").textContent = q ? `${list.length} dari ${all.length} post` : `${all.length} post`;
     empty.hidden = list.length > 0;

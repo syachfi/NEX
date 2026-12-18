@@ -66,7 +66,13 @@
     }
     // About: its own long text, not the short note of the cards. An empty
     // line starts a new paragraph.
-    $(".cv-about-text").replaceChildren(...(p.about || d.about).split(/\n\s*\n/).map((t) => el("p", "", t.trim())));
+    // Formatted (components/rich-text.js) or, in older ones, plain text.
+    const about = $(".cv-about-text");
+    if (window.NEXRich) {
+      about.classList.add("rt-content");
+      about.innerHTML = NEXRich.toHtml(p.about || d.about);
+      about.querySelectorAll("a").forEach((a) => { a.target = "_blank"; a.rel = "noopener"; });
+    } else about.replaceChildren(...(p.about || d.about).split(/\n\s*\n/).map((t) => el("p", "", t.trim())));
     // Schedule: meetups from Monday to Sunday, events by date (left out once their
     // last day has passed)
     const fill = (sel, list, none) => $(sel).replaceChildren(...(list.length ? list.map((x) => {

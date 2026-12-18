@@ -32,6 +32,16 @@
 .rt-content [style*="right"] img { margin-left: auto; }
 .rt-content hr { height: 0; margin-block: 2em; border: 0; border-top: 1px solid rgba(0, 98, 152, .2); }
 
+/* Smaller, in the description beside a post or video, and the community's About */
+.bm-view-desc.rt-content h2 { font-size: 1.25em; }
+.bm-view-desc.rt-content h3 { font-size: 1.1em; }
+.bm-view-desc.rt-content > * + * { margin-top: .8em; }
+.cv-about-text.rt-content { font-size: 15px; line-height: 1.75; color: #2b3a45; }
+@media (max-width: 600px) { .cv-about-text.rt-content { font-size: 14.5px; line-height: 1.7; } }
+.cv-about-text.rt-content h2 { font-size: 1.3em; }
+.cv-about-text.rt-content p { margin-top: 0; white-space: normal; }
+.cv-about-text.rt-content > * + * { margin-top: 1em; }
+
 /* ---------- The editor ---------- */
 .rt {
   border: 1px solid var(--line, rgba(0, 98, 152, .2));
