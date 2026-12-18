@@ -432,7 +432,7 @@
           const byline = p.uploader ? "Diunggah oleh " + p.uploader : [p.name, p.unit].filter(Boolean).join(" · ") || p.author || "Tanpa nama";
           // "community": its category, then the note
           const inGroup = () => [NEXCommunities.CATEGORIES[NEXCommunities.category(p)], p.description].filter(Boolean).join(" · ");
-          sub.textContent = (conf.sub === "community" ? inGroup() : conf.sub === "byline" ? byline : p[conf.sub] || p.summary || "").replace(/\s+/g, " "); // older articles kept a "summary"
+          sub.textContent = (conf.sub === "community" ? inGroup() : conf.sub === "byline" ? byline : conf.sub === "body" && window.NEXRich ? NEXRich.toText(p.body || p.summary) : p[conf.sub] || p.summary || "").replace(/\s+/g, " "); // older articles kept a "summary"
           body.appendChild(sub);
         }
         const del = document.createElement("button");

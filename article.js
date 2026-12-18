@@ -95,7 +95,7 @@
 
   function show(to, scroll) {
     const q = search.value.trim().toLowerCase();
-    let list = q ? all.filter((p) => [p.title, p.body, p.name, p.unit].filter(Boolean).join(" ").toLowerCase().includes(q)) : all.slice();
+    let list = q ? all.filter((p) => [p.title, A.excerpt(p), p.name, p.unit].filter(Boolean).join(" ").toLowerCase().includes(q)) : all.slice();
     if (sort.value === "old") list.reverse();
     const last = Math.max(1, Math.ceil(list.length / PER_PAGE));
     page = Math.min(Math.max(1, to), last);

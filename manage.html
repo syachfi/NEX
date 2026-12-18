@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="components/header.css" />
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="manage.css" />
+  <link rel="stylesheet" href="components/rich-text.css" />
 </head>
 <body>
   <!-- Temporary page (no Figma design yet), opened from avatar ▸ Manage Content.
@@ -53,7 +54,7 @@
         </label>
         <label class="mc-field">
           <span>Isi artikel</span>
-          <textarea name="body" rows="12" placeholder="Tulis isi lengkap artikel. Untuk paragraf baru, beri satu baris kosong." required></textarea>
+          <textarea name="body" rows="12" placeholder="Tulis isi lengkap artikel…" data-rich></textarea>
         </label>
         <div class="mc-actions">
           <p class="mc-msg" aria-live="polite"></p>
@@ -210,7 +211,7 @@
         </label>
         <label class="mc-field">
           <span>Isi</span>
-          <textarea name="body" rows="12" placeholder="Ceritakan aktivitasnya. Untuk paragraf baru, beri satu baris kosong." required></textarea>
+          <textarea name="body" rows="12" placeholder="Ceritakan aktivitasnya…" data-rich></textarea>
         </label>
         <div class="mc-actions">
           <p class="mc-msg" aria-live="polite"></p>
@@ -275,6 +276,7 @@
 
   <script src="components/header.js"></script>
   <script src="components/content-store.js"></script>
+  <script src="components/rich-text.js"></script>
   <script src="components/communities.js"></script>
   <script src="manage.js"></script>
 </body>

@@ -3,8 +3,9 @@
  * list (article.html) and the article itself (article-view.html).
  *
  * An article has: id, date (YYYY-MM-DD), title, image (may be empty) and
- * body, the full text the writer wrote (no length limit). Paragraphs are
- * separated by an empty line. The cards show the start of the body, cut at
+ * body, the full text the writer wrote (no length limit): formatted HTML
+ * (components/rich-text.js), or in older posts plain text where paragraphs
+ * are separated by an empty line. The cards show the start of the body, cut at
  * 3 lines with "…" (and the title at 2 lines) by CSS.
  *
  *   NEXArticles.all()        → the uploads (Manage Content), newest first
@@ -35,7 +36,8 @@
     };
     const get = (id) => all().find((a) => a.id === id);
     const href = (id) => view + "?id=" + encodeURIComponent(id);
-    const excerpt = (a) => (a.body || "").replace(/\s+/g, " ").trim();
+    // The words only (the body may be formatted: components/rich-text.js)
+    const excerpt = (a) => (window.NEXRich ? NEXRich.toText(a.body) : (a.body || "").replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim();
     const paragraphs = (a) =>
       (a.body || "")
         .replace(/\r\n?/g, "\n")

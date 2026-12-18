@@ -47,9 +47,13 @@
     cover.appendChild(img);
   }
 
-  // Paragraphs where the writer left an empty line; a single line break
-  // stays a line break inside the paragraph.
-  $(".av-body").replaceChildren(...A.paragraphs(a).map((lines) => {
+  // The text as written: formatted (components/rich-text.js, cleaned again
+  // here), or in older posts paragraphs where the writer left an empty line
+  const body = $(".av-body");
+  if (window.NEXRich) {
+    body.innerHTML = NEXRich.toHtml(a.body);
+    body.querySelectorAll("a").forEach((l) => { l.target = "_blank"; l.rel = "noopener"; });
+  } else body.replaceChildren(...A.paragraphs(a).map((lines) => {
     const p = document.createElement("p");
     lines.forEach((l, i) => {
       if (i) p.appendChild(document.createElement("br"));
