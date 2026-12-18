@@ -113,7 +113,10 @@
       const d = box.querySelector(".bm-date");
       d.textContent = store.formatDate(p.date);
       d.dateTime = p.date;
-      view.querySelector(".bm-view-caption").textContent = p.title || "";
+      // At most 2 lines (CSS); the whole title shows on hover
+      const head = view.querySelector(".bm-view-caption");
+      head.textContent = p.title || "";
+      head.title = p.title || "";
       view.querySelector(".iv-view-length").textContent = p.duration > 0 ? "Durasi " + store.formatDuration(p.duration) : "";
       const desc = view.querySelector(".bm-view-desc");
       // Formatted text (components/rich-text.js), or plain paragraphs in

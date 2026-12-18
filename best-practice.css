@@ -212,6 +212,14 @@ html.scroll-page body {
   line-height: 1.35;
   overflow-wrap: anywhere;
 }
+/* A video's title: 2 lines, then …; the whole title on hover */
+.iv-view .bm-view-caption {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
 .bm-view-desc {
   --lh: calc(13px * 1.65);
   margin-top: 10px;
