@@ -296,7 +296,7 @@
     return y && m && d ? `${d} ${MONTHS[m - 1]} ${y}` : "";
   };
 
-  // Example Inspirational Stories, so the page is not empty on a first visit:
+  // Example Inspirational Stories (and Retirement Stories below), so the page is not empty on a first visit:
   // put in once per browser as ordinary posts (edited or removed like any
   // other). Their videos and covers are files of the site (videoSrc), not in
   // this browser's storage. A browser that already has a video with the same
@@ -336,12 +336,37 @@
       "description": "<p>Di banyak kantor, masalah terbesar sering kali bukan kurangnya jam kerja atau minimnya rapat, melainkan ruang yang terlalu bising secara visual dan mental. Meja yang penuh tumpukan lama, sudut diskusi yang kaku, serta area bersama yang terabaikan membuat energi tim habis sebelum sempat menyentuh inti persoalan.</p><p>Sebaliknya, ruang kerja modern yang terang dan tertata memberi sinyal yang berbeda: ide boleh mengalir, diskusi boleh terbuka, dan setiap orang punya tanggung jawab yang sama atas kenyamanan bersama.</p><h3>Dari Papan Visi ke Meja Diskusi</h3><p>Kolaborasi yang sehat jarang lahir dari instruksi satu arah. Ia tumbuh di ruang yang memudahkan orang untuk berhenti sejenak, menempelkan catatan, menguji asumsi, lalu menyepakati langkah berikutnya.</p><ul><li><p><strong>Visualisasi yang jelas:</strong> Menaruh peta ide atau <em>vision map</em> di area terbuka membantu semua divisi melihat gambaran besar tanpa harus menunggu rekap mingguan.</p></li><li><p><strong>Ritme diskusi yang cair:</strong> Kombinasi meja kerja utama, <em>lounge</em> santai, dan sudut kopi membuat percakapan teknis maupun ringan bisa terjadi secara alami.</p></li><li><p><strong>Kepemilikan bersama:</strong> Saat ruang terasa milik semua orang, kebiasaan merapikan meja, mengembalikan kursi, dan menjaga kebersihan tidak lagi terasa seperti beban.</p></li></ul><h3>Kebersihan Kecil yang Menjaga Momentum</h3><p>Budaya kerja sering kali terlihat paling jujur di detail yang paling sepele. Cangkir yang langsung dibilas, kabel yang tertata, dan permukaan meja yang bersih menjaga standar tim tetap tinggi—bahkan saat tenggat waktu sedang ketat.</p>"
     }
   ];
-  (() => {
-    const have = new Set(list("inspirational").map((p) => p.title));
-    const add = SAMPLE_INSPIRATIONAL.filter((p) => !have.has(p.title));
-    if (add.length) seed("inspirational", "sample1", add);
-    else try { localStorage.setItem("nex-seed-inspirational-sample1", "1"); } catch (e) { /* ignore */ }
-  })();
+  // The same for Retirement Stories
+  const SAMPLE_RETIREMENT = [
+    {
+      "date": "2026-12-18",
+      "title": "Terima Kasih atas Setiap Cerita",
+      "uploader": "THB",
+      "image": "assets/videos/retirement-terima-kasih.jpg",
+      "video": true,
+      "videoSrc": "assets/videos/retirement-terima-kasih.mp4",
+      "duration": 5,
+      "description": "<p>Bertahun-tahun ruang kerja ini menjadi lebih hidup karena ketelitian, senyum, dan cara Ibu merawat detail kecil yang sering luput dari perhatian. Dari bimbingan sabar di tengah tenggat hingga kehangatan saat tim saling menguatkan, jejak Ibu akan terus terasa di setiap langkah kami.</p><p>Selamat memasuki masa purna tugas, Ibu. Semoga hari-hari berikutnya dipenuhi kesehatan, waktu yang lega, dan kebahagiaan yang selalu terjaga.</p>"
+    },
+    {
+      "date": "2026-12-18",
+      "title": "Babak Baru Setelah Bertahun-Tahun Menjaga Rumah Bersama: Kisah Pensiun di Kantor",
+      "uploader": "THB",
+      "image": "assets/videos/retirement-babak-baru.jpg",
+      "video": true,
+      "videoSrc": "assets/videos/retirement-babak-baru.mp4",
+      "duration": 5,
+      "description": "<p>Pensiun di lingkungan kerja sering kali terasa seperti menutup satu buku tebal yang penuh catatan kaki berharga. Di ruang kerja yang terang dan tertata, perpisahan seorang senior bukan sekadar seremoni singkat, melainkan momen jeda untuk mengakui jejak yang sudah ia tinggalkan—dari cara ia menenangkan rapat yang tegang, membimbing junior, hingga menjaga standar kerapian ruang bersama.&nbsp;&nbsp;</p>"
+    }
+  ];
+  const sample = (kind, items) => {
+    const have = new Set(list(kind).map((p) => p.title));
+    const add = items.filter((p) => !have.has(p.title));
+    if (add.length) seed(kind, "sample1", add);
+    else try { localStorage.setItem("nex-seed-" + kind + "-sample1", "1"); } catch (e) { /* ignore */ }
+  };
+  sample("inspirational", SAMPLE_INSPIRATIONAL);
+  sample("retirement", SAMPLE_RETIREMENT);
 
   window.NEXContent = { list, seed, add, update, remove, comments, addComment, removeComment, REACTIONS, reactions, myReaction, react, account, userName, readImage, formatDate, readVideo, putVideo, getVideo, deleteVideo, formatDuration };
 })();
