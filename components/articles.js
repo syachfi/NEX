@@ -22,7 +22,24 @@
  */
 (function () {
   const store = window.NEXContent;
-  // No sample articles: every article is uploaded on Manage Content.
+  // One example article, so NEX Learning is not empty on a first visit. It is
+  // put in once per browser as an ordinary post (edited or removed like any
+  // other; a removed one does not come back). A browser that already has an
+  // article with the same title keeps its own and gets no copy.
+  const SAMPLE = {
+    "date": "2026-12-18",
+    "title": "Kebersihan Kantor: Budaya Kerja yang Dimulai dari Hal Kecil",
+    "image": "assets/article-kebersihan-kantor.jpg",
+    "name": "Muhammad Ja'far Ashshiddiqi",
+    "unit": "THB",
+    "body": "<p>Kantor yang bersih bukan sekadar tugas tim kebersihan, melainkan cerminan dari budaya kerja yang saling peduli. Ketika setiap orang meluangkan waktu sejenak untuk merapikan area kerjanya, suasana kantor terasa lebih segar, produktif, dan menyenangkan untuk ditempati sepanjang hari.</p><h3>Tiga Kebiasaan Sederhana di Tempat Kerja</h3><ul><li><p><strong>Jaga Meja Tetap Ringkas (Desk Hygiene):</strong> Luangkan 2 menit sebelum pulang untuk menyusun dokumen, merapikan kabel, dan membuang sampah kecil ke tempatnya.</p></li><li><p><strong>Bertanggung Jawab di Pantry:</strong> Segera cuci cangkir atau wadah makan setelah digunakan. Jangan biarkan peralatan kotor menumpuk di wastafel.</p></li><li><p><strong>Rapikan Ruang Rapat Usai Dipakai:</strong> Kembalikan kursi ke tempat semula dan pastikan tidak ada gelas atau kertas tertinggal untuk pengguna berikutnya.</p></li></ul>"
+  };
+  if (store) {
+    const flag = "nex-seed-article-sample1";
+    if (store.list("article").some((p) => p.title === SAMPLE.title)) {
+      try { localStorage.setItem(flag, "1"); } catch (e) { /* ignore */ }
+    } else store.seed("article", "sample1", [SAMPLE]);
+  }
   const samples = [];
 
   const make = (kind, view) => {
