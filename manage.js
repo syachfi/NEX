@@ -13,6 +13,19 @@
     if (cls) e.className = cls;
     return e;
   };
+  // Temporary: every post of this browser (nex-content-v1, pictures
+  // included) as nex-posts.json, to be made into example posts
+  const exportBtn = document.querySelector(".mc-export");
+  if (exportBtn) exportBtn.addEventListener("click", () => {
+    const blob = new Blob([localStorage.getItem("nex-content-v1") || "{}"], { type: "application/json" });
+    const a = el("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "nex-posts.json";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
   const tabs = [...document.querySelectorAll(".mc-tab")];
   const panels = [...document.querySelectorAll(".mc-panel")];
 
