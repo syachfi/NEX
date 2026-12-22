@@ -17,7 +17,82 @@
  */
 (function () {
   const store = window.NEXContent;
-  // No sample posts: every post is uploaded on Manage Content.
+  // Example posts, so the page is not empty on a first visit: put in once
+  // per browser as ordinary posts (edited or removed like any other; a
+  // removed one does not come back), newest first. A browser that already
+  // has a post with the same caption keeps its own and gets no copy.
+  const SAMPLES = [
+    {
+      "date": "2026-12-22",
+      "image": "assets/best-practice-1.webp",
+      "name": "Muhammad Ja'far Ashshiddiqi",
+      "unit": "THB",
+      "caption": "INTEGRITAS",
+      "description": ""
+    },
+    {
+      "date": "2026-12-22",
+      "image": "assets/best-practice-2.webp",
+      "name": "Muhammad Ja'far Ashshiddiqi",
+      "unit": "THB",
+      "caption": "Kerja Hijau",
+      "description": ""
+    },
+    {
+      "date": "2026-12-22",
+      "image": "assets/best-practice-3.webp",
+      "name": "Muhammad Ja'far Ashshiddiqi",
+      "unit": "THB",
+      "caption": "Kerja Cerdas, Hidup Seimbang",
+      "description": ""
+    },
+    {
+      "date": "2026-12-22",
+      "image": "assets/best-practice-4.webp",
+      "name": "Muhammad Ja'far Ashshiddiqi",
+      "unit": "THB",
+      "caption": "Upgrade Skill, Kuasai Masa Depan",
+      "description": ""
+    },
+    {
+      "date": "2026-12-22",
+      "image": "assets/best-practice-5.webp",
+      "name": "Muhammad Ja'far Ashshiddiqi",
+      "unit": "THB",
+      "caption": "Tubuh Sehat, Kerja Bersemangat",
+      "description": ""
+    },
+    {
+      "date": "2026-12-22",
+      "image": "assets/best-practice-6.webp",
+      "name": "Muhammad Ja'far Ashshiddiqi",
+      "unit": "THB",
+      "caption": "Wujudkan Mimpi",
+      "description": ""
+    },
+    {
+      "date": "2026-12-22",
+      "image": "assets/best-practice-7.webp",
+      "name": "Muhammad Ja'far Ashshiddiqi",
+      "unit": "THB",
+      "caption": "BERSAMA KITA HEBAT!",
+      "description": ""
+    },
+    {
+      "date": "2026-12-22",
+      "image": "assets/best-practice-8.webp",
+      "name": "Muhammad Ja'far Ashshiddiqi",
+      "unit": "THB",
+      "caption": "Utamakan Keselamatan",
+      "description": ""
+    }
+  ];
+  if (store) {
+    const have = new Set(store.list("bestPractice").map((p) => p.caption));
+    const add = SAMPLES.filter((p) => !have.has(p.caption));
+    if (add.length) store.seed("bestPractice", "sample1", add);
+    else try { localStorage.setItem("nex-seed-bestPractice-sample1", "1"); } catch (e) { /* ignore */ }
+  }
   const samples = [];
 
   // Uploads first on the same date (already newest first)

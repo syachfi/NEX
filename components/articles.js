@@ -44,14 +44,26 @@
     "community": "",
     "body": "<p>Di balik setiap proyek yang selesai dan target yang tercapai, ada denyut kehidupan yang lebih mendalam di kantor: <strong>komunitas</strong>.</p><p>Kantor bukan lagi sekadar jajaran meja dan komputer, melainkan ruang tempat bertemunya berbagai cerita, latar belakang, dan hobi. Di sudut-sudut santai inilah kolaborasi sejati dimulai—dari sekadar berbagi rekomendasi kopi, berdiskusi santai di papan komunitas (<em>Community Hub</em>), hingga saling mendukung tanpa sekat divisi.</p>"
   };
-  const sample = (kind, item) => {
+  // A second one, of GMF Runners (community-v1-0): added later, so it has
+  // its own tag (browsers that had the first one get this one too)
+  const SAMPLE_ACTIVITY_2 = {
+    "date": "2026-12-22",
+    "title": "Berlari Bersama: Lebih Jauh, Lebih Seru di Luar Meja Kerja! 🏃‍♂️✨",
+    "image": "assets/activity-gmf-runners.webp",
+    "name": "Muhammad Ja'far Ashshiddiqi",
+    "unit": "THB",
+    "community": "community-v1-0",
+    "body": "<p>Di kantor kita mengejar <em>deadline</em>, di akhir pekan atau pagi hari kita mengejar matahari bersama!</p><p>Komunitas lari kantor (<em>GMFRunners</em>) bukan cuma soal berapa kilometer yang sudah ditempuh atau seberapa cepat langkah kaki kita. Ini tentang menghirup udara pagi yang segar, saling menyemangati saat tanjakan mulai terasa berat, dan tawa lepas di garis finis sambil menikmati air kelapa atau sarapan bareng.</p><p>Di lintasan lari, tidak ada sekat divisi atau jabatan—yang ada hanya satu langkah kaki yang selaras, obrolan santai tanpa beban kerja, dan tim yang selalu siap menunggu rekannya agar tak ada yang tertinggal sendirian.</p><p><br></p><p>&nbsp; “Berlari sendirian mungkin bisa membuatmu melangkah lebih cepat, tapi berlari bersama komunitas akan membuatmu melangkah jauh lebih bahagia.”&nbsp;&nbsp;</p>"
+  };
+  const sample = (kind, item, tag = "sample1") => {
     if (!store) return;
     if (store.list(kind).some((p) => p.title === item.title)) {
-      try { localStorage.setItem("nex-seed-" + kind + "-sample1", "1"); } catch (e) { /* ignore */ }
-    } else store.seed(kind, "sample1", [item]);
+      try { localStorage.setItem("nex-seed-" + kind + "-" + tag, "1"); } catch (e) { /* ignore */ }
+    } else store.seed(kind, tag, [item]);
   };
   sample("article", SAMPLE);
   sample("activity", SAMPLE_ACTIVITY);
+  sample("activity", SAMPLE_ACTIVITY_2, "sample2");
   const samples = [];
 
   const make = (kind, view) => {
