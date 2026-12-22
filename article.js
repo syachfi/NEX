@@ -67,8 +67,10 @@
     const date = el("time", "ap-date", fmt(p.date));
     date.dateTime = p.date;
     a.append(thumb, date, el("h2", "ap-card-title", p.title), el("p", "ap-desc", A.excerpt(p)));
-    // Who wrote it: "Name · UNIT" (older articles kept no name)
-    const by = [p.name, p.unit].filter(Boolean).join(" · ");
+    // Who wrote it: "Name · UNIT" (older articles kept no name). An
+    // activity of a community shows the community, not the person.
+    const group = KIND === "activity" && p.community && window.NEXCommunities && NEXCommunities.get(p.community);
+    const by = group ? group.title : [p.name, p.unit].filter(Boolean).join(" · ");
     if (by) a.append(el("p", "ap-by", by));
     // (reactions and comments: only on the article's own page)
     return manage.wrap(a, p);

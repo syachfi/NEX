@@ -26,10 +26,22 @@
 
   // Who posted it: initials in a colour (the same per name, as on Best
   // Practice), the name, then "UNIT • date". Articles saved before this
-  // kept no name: only the date shows.
-  const name = a.name || "";
+  // kept no name: only the date shows. An activity of a community is
+  // posted as the community: its logo (or initials) and its name, no unit.
+  const C = window.NEXCommunities;
+  const group = a.community && C && C.get(a.community);
+  const name = group ? group.title : a.name || "";
   const av = $(".av-avatar");
-  if (name) {
+  if (group) {
+    const mark = C.logo(group);
+    av.classList.add("is-group");
+    if (mark.tagName === "IMG") av.replaceChildren(mark);
+    else {
+      av.textContent = mark.textContent;
+      av.style.background = { blue: "#00609c", green: "#5b8a00", teal: "#1f8679" }[mark.className.split("--")[1]] || "#006298";
+    }
+    $(".av-name").textContent = name;
+  } else if (name) {
     const COLOURS = ["#006298", "#5f8f00", "#0089a8", "#4a5fc1", "#c0612b", "#7a4bb3"];
     av.textContent = name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
     av.style.background = COLOURS[[...name].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7) % COLOURS.length];
