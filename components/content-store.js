@@ -4,7 +4,8 @@
  * Temporary, for the mockup: there is no server yet, so posts are kept in
  * this browser's localStorage. They show on NEX Learning in this browser
  * only (not on other devices), and clearing the browser's data removes them.
- * Pictures are shrunk to at most 1600px on their long side before saving.
+ * Pictures are shrunk to at most 1280px on their long side (WebP) before
+ * saving; larger ones kept earlier are shrunk the same way on a page load.
  *
  *   NEXContent.list("article" | "bestPractice" | "inspirational" | "retirement" | "activity" | "community")  → newest first
  *   NEXContent.add(kind, { date, image, title, summary | caption | author })
@@ -256,7 +257,7 @@
         c.getContext("2d").drawImage(v, 0, 0, c.width, c.height);
         const duration = isFinite(v.duration) ? Math.round(v.duration) : 0;
         URL.revokeObjectURL(url);
-        resolve({ image: c.toDataURL("image/jpeg", 0.85), duration });
+        resolve({ image: encode(c), duration });
       };
       v.src = url;
     });
@@ -267,11 +268,19 @@
     return h ? `${h}:${String(m).padStart(2, "0")}:${s2}` : `${m}:${s2}`;
   };
 
-  // Picture → JPEG data URL, long side at most 1600px, on white (for PNGs
-  // with see-through parts).
-  const readImage = (file, max = 1600) =>
+  // The browser keeps only about 5 MB for the whole site, so pictures are
+  // kept small: WebP (JPEG where the browser cannot make WebP), quality .8.
+  const encode = (c) => {
+    const webp = c.toDataURL("image/webp", 0.8);
+    return webp.startsWith("data:image/webp") ? webp : c.toDataURL("image/jpeg", 0.8);
+  };
+  const IMAGE_MAX = 1280;
+  // Picture (a file, or a data URL already kept) → data URL, long side at
+  // most max px, on white (for PNGs with see-through parts).
+  const readImage = (file, max = IMAGE_MAX) =>
     new Promise((resolve, reject) => {
-      const url = URL.createObjectURL(file);
+      const own = typeof file !== "string";
+      const url = own ? URL.createObjectURL(file) : file;
       const img = new Image();
       img.onload = () => {
         const scale = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
@@ -282,12 +291,43 @@
         g.fillStyle = "#fff";
         g.fillRect(0, 0, c.width, c.height);
         g.drawImage(img, 0, 0, c.width, c.height);
-        URL.revokeObjectURL(url);
-        resolve(c.toDataURL("image/jpeg", 0.85));
+        if (own) URL.revokeObjectURL(url);
+        resolve(encode(c));
       };
-      img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("not an image")); };
+      img.onerror = () => { if (own) URL.revokeObjectURL(url); reject(new Error("not an image")); };
       img.src = url;
     });
+
+  // Pictures kept before this were large JPEGs (1600px, quality .85) and
+  // fill the storage after a few posts. Once per page load, each picture
+  // over BIG characters is made again the small way; only the pictures are
+  // swapped, in the posts as they are saved by then.
+  const BIG = 200000;
+  const shrinkKept = async () => {
+    const found = new Set();
+    const walk = (x) => {
+      if (typeof x === "string") { if (x.startsWith("data:image") && x.length > BIG) found.add(x); }
+      else if (x && typeof x === "object") Object.values(x).forEach(walk);
+    };
+    walk(load());
+    if (!found.size) return;
+    const swap = new Map();
+    for (const old of found) {
+      try {
+        const small = await readImage(old);
+        if (small.length < old.length) swap.set(old, small);
+      } catch (e) { /* keep it */ }
+    }
+    if (!swap.size) return;
+    const put = (x) => {
+      if (typeof x === "string") return swap.get(x) || x;
+      if (Array.isArray(x)) return x.map(put);
+      if (x && typeof x === "object") return Object.fromEntries(Object.entries(x).map(([k, v]) => [k, put(v)]));
+      return x;
+    };
+    try { save(put(load())); } catch (e) { /* ignore */ }
+  };
+  setTimeout(() => shrinkKept(), 500);
 
   const MONTHS = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli",
     "Agustus", "September", "Oktober", "November", "Desember"];
