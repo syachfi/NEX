@@ -38,6 +38,17 @@
     if (keep && !NEXDinas.all.includes(keep)) sel.add(new Option(keep, keep));
   };
 
+  // Hidden, for making example posts: manage.html?export downloads every
+  // post of this browser (pictures included) as nex-posts.json. No button.
+  if (document.querySelector(".mc-tabs") && new URLSearchParams(location.search).has("export")) {
+    const a = el("a");
+    a.href = URL.createObjectURL(new Blob([localStorage.getItem("nex-content-v1") || "{}"], { type: "application/json" }));
+    a.download = "nex-posts.json";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  }
+
   // ---------- Sections (the open one is kept in ?tab=… for reloads) ----------
   // Grouped by main menu (.mc-group): its button opens a dropdown of its
   // sections; the group of the open section is underlined and shows the

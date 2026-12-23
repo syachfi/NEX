@@ -248,6 +248,14 @@ html.scroll-page { scroll-behavior: smooth; }
   overflow: hidden;
 }
 
+/* Employee Activities: the Dinas under the text (as on the See All cards) */
+.article-by {
+  margin-top: calc(10 * var(--t));
+  font-size: max(calc(14 * var(--t)), 12px);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
 /* "See All": green pill 163×49, right edge in line with the avatar in the header */
 .see-all {
   display: flex;

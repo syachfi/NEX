@@ -99,6 +99,8 @@
         el("h3", "article-title", p.title),
         el("p", "article-desc", A.excerpt(p))
       );
+      // Employee Activities (NEX Community): the Dinas it is of, under the text
+      if (grid.dataset.kind === "employee" && p.dinas) card.append(el("p", "article-by", p.dinas));
       return card;
     }));
   });
