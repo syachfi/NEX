@@ -31,6 +31,7 @@
  *
  *   NEXContent.account                          → who is signed in: { name, unit }
  *   NEXContent.userName()                       → the name comments are signed with
+ *   NEXContent.isMine(kind, post)               → uploaded by the signed-in account?
  *   NEXContent.readImage(file)                   → Promise<data URL>
  *   NEXContent.formatDate("2026-12-04")          → "4 Desember 2026"
  *
@@ -64,10 +65,11 @@
 
   const list = (kind) => load()[kind].slice().sort(byNewest);
 
-  // Throws if the browser's storage is full.
+  // Throws if the browser's storage is full. owner: the account that
+  // uploaded it (Manage Content lists one's own posts).
   const add = (kind, item) => {
     const data = load();
-    const post = { ...item, id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), created: Date.now() };
+    const post = { ...item, owner: account.name, id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), created: Date.now() };
     data[kind].push(post);
     save(data);
     return post;
@@ -142,6 +144,14 @@
   // upload and comment is made as this person.
   const account = Object.freeze({ name: "Muhammad Ja'far Ashshiddiqi", unit: "THB" });
   const userName = () => account.name;
+  // Is it the signed-in account's post? By its owner, or (posts saved before
+  // owners were kept) by the name it shows. Posts with neither are the
+  // account's too (Retirement Stories keep a typed uploader), except the
+  // communities put in at the start.
+  const isMine = (kind, p) => {
+    const who = p.owner || p.name;
+    return who ? who === account.name : kind !== "community";
+  };
 
   // ---------- Reactions: { postId: { name: emoji } } ----------
   // (At first there was only 👏, kept as { postId: [names] })
@@ -408,5 +418,5 @@
   sample("inspirational", SAMPLE_INSPIRATIONAL);
   sample("retirement", SAMPLE_RETIREMENT);
 
-  window.NEXContent = { list, seed, add, update, remove, comments, addComment, removeComment, REACTIONS, reactions, myReaction, react, account, userName, readImage, formatDate, readVideo, putVideo, getVideo, deleteVideo, formatDuration };
+  window.NEXContent = { list, seed, add, update, remove, comments, addComment, removeComment, REACTIONS, reactions, myReaction, react, account, userName, isMine, readImage, formatDate, readVideo, putVideo, getVideo, deleteVideo, formatDuration };
 })();

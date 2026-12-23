@@ -1,7 +1,9 @@
-/* Manage Content (manage.html): Article / Best Practice / Inspirational
-   Stories tabs, the upload form of each, and the list of posts uploaded so
-   far, each with Edit (the post opens in the form; a new picture or video
-   is optional) and Hapus.
+/* Manage Content (manage.html, also "Manage Content" beside Add Content on
+   each See All page): one tab per section with the list of one's own posts
+   (NEXContent.isMine), each with Lihat (where everyone sees it), Edit (the
+   form opens in a window; a new picture or video is optional) and Hapus.
+   New posts are added with Add Content on the See All pages, so the upload
+   form is not shown on this page.
    Storage: components/content-store.js.
    Also runs the form alone, in a <dialog> on each See All page:
    no tabs and no list there; components/post-dialog.js opens it through
@@ -87,6 +89,29 @@
     retirement: { fields: ["title", "uploader", "description"], optional: ["description"], main: "title", sub: "byline", thumb: "is", missing: "Isi judul dan Diunggah oleh.", video: true },
   };
 
+  // Manage Content: where a post opens ("Lihat") and its section's See All
+  const VIEW = {
+    article: "article-view.html?id=", bestPractice: "best-practice.html?id=", inspirational: "inspirational.html?id=",
+    retirement: "retirement.html?id=", activity: "activity-view.html?id=", employee: "employee-view.html?id=", community: "community-view.html?id=",
+  };
+  const SEE_ALL = {
+    article: "article.html", bestPractice: "best-practice.html", inspirational: "inspirational.html",
+    retirement: "retirement.html", activity: "activity.html", employee: "employee.html", community: "gmf-community.html",
+  };
+  // A note at the bottom of the page after a change (Manage Content)
+  let toastBox = null, toastHide = null;
+  const toast = (text) => {
+    if (!toastBox) {
+      toastBox = el("p", "mc-toast");
+      toastBox.setAttribute("role", "status");
+      document.body.append(toastBox);
+    }
+    toastBox.textContent = text;
+    toastBox.classList.add("on");
+    clearTimeout(toastHide);
+    toastHide = setTimeout(() => toastBox.classList.remove("on"), 2600);
+  };
+
   // ---------- One panel per section ----------
   panels.forEach((panel) => {
     const kind = panel.dataset.kind; // a key of KINDS
@@ -105,6 +130,22 @@
     const list = panel.querySelector(".mc-list");
     const empty = panel.querySelector(".mc-empty");
     const count = panel.querySelector(".mc-count");
+    // On the Manage Content page: only the list of one's own posts (new
+    // ones are added with Add Content on each See All page); Edit opens the
+    // form in a window (a <dialog> kept in the panel)
+    const onPage = !inDialog && !!list;
+    let editBox = null;
+    if (onPage) {
+      panel.classList.add("mc-panel--list");
+      editBox = el("dialog", "mc-dialog");
+      editBox.innerHTML = '<button class="mc-dialog-close" type="button" aria-label="Tutup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button><div class="mc-dialog-body"></div>';
+      editBox.querySelector(".mc-dialog-body").append(form);
+      panel.append(editBox);
+      const head = panel.querySelector(".mc-uploads-head .mc-form-title");
+      if (head) head.firstChild.textContent = "Konten saya ";
+      const view = panel.querySelector(".mc-view");
+      if (view) { view.href = SEE_ALL[kind]; view.textContent = "Buka See All"; }
+    }
     let image = null;    // picture, or the video's still frame
     let video = null;    // video file (Inspirational Stories)
     let duration = 0;
@@ -117,7 +158,7 @@
     const cancel = el("button", "mc-cancel");
     cancel.type = "button";
     cancel.textContent = "Batal";
-    cancel.hidden = !inDialog;
+    cancel.hidden = !inDialog && !onPage;
     submit.before(cancel);
 
     // Progress while uploading: a bar and "45% · 120 MB dari 270 MB"
@@ -339,7 +380,11 @@
       form.classList.add("editing");
       say(conf.video ? "Pilih video baru hanya kalau mau mengganti videonya." : "Pilih gambar baru hanya kalau mau menggantinya.");
       render();
-      if (!inDialog) form.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (onPage) {
+        editBox.showModal();
+        editBox.querySelector(".mc-dialog-body").scrollTop = 0;
+        keep();
+      } else if (!inDialog) form.scrollIntoView({ behavior: "smooth", block: "start" });
       form.elements[conf.fields[0]].focus({ preventScroll: true });
     };
     const stopEdit = () => {
@@ -347,12 +392,33 @@
       reset();
       formTitle.textContent = newTitle;
       submit.textContent = submitText;
-      cancel.hidden = !inDialog;
+      cancel.hidden = !inDialog && !onPage;
       form.classList.remove("editing");
+      if (onPage && editBox.open) editBox.close();
       render();
     };
+    // Manage Content: closing the edit window (Batal, ×, Esc, a click beside
+    // it) asks first if something was changed
+    const closeEdit = () => {
+      if (form.classList.contains("busy")) return;
+      if (dirtyNow() && !confirm("Perubahan belum disimpan. Tutup saja?")) return;
+      stopEdit();
+      say("");
+    };
+    if (onPage) {
+      editBox.querySelector(".mc-dialog-close").addEventListener("click", closeEdit);
+      editBox.addEventListener("cancel", (e) => {
+        if (e.target !== editBox) return;
+        e.preventDefault();
+        closeEdit();
+      });
+      let outside = false;
+      editBox.addEventListener("pointerdown", (e) => { outside = e.target === editBox; });
+      editBox.addEventListener("click", (e) => { if (outside && e.target === editBox) closeEdit(); });
+    }
     cancel.addEventListener("click", () => {
       if (inDialog) return tell("nex-cancel");
+      if (onPage) return closeEdit();
       stopEdit();
       say("");
     });
@@ -360,6 +426,7 @@
     const state = () => JSON.stringify(conf.fields.map((k) => form.elements[k].value));
     let opened = { text: "", image: null };
     const keep = () => { opened = { text: state(), image }; };
+    const dirtyNow = () => state() !== opened.text || image !== opened.image || !!video;
     const ready = () => {
       if (kind === "activity") fillCommunities();
       if (kind === "employee") fillDinas(panel);
@@ -375,7 +442,7 @@
         form.elements[conf.fields[0]].focus();
       },
       edit: (p) => { ready(); startEdit(p); keep(); },
-      dirty: () => state() !== opened.text || image !== opened.image || !!video,
+      dirty: dirtyNow,
       busy: () => form.classList.contains("busy"),
     };
     const saveEdit = async (text) => {
@@ -403,9 +470,10 @@
           store.update(kind, id, changes);
         }
         progress("Selesai", 1, 1);
-        hideProgress(!inDialog);
+        hideProgress(!inDialog && !onPage);
         stopEdit();
         say("Perubahan disimpan. Sudah tampil di " + PAGE + ".");
+        if (onPage) toast("Perubahan disimpan.");
         tell("nex-saved", "edit");
       } catch (err) {
         hideProgress();
@@ -415,7 +483,7 @@
 
     const render = () => {
       if (!list) return; // the form alone, in a dialog
-      const posts = store.list(kind);
+      const posts = store.list(kind).filter((p) => store.isMine(kind, p));
       list.textContent = "";
       count.textContent = posts.length ? `(${posts.length})` : "";
       empty.hidden = posts.length > 0;
@@ -462,7 +530,13 @@
           if (editing && editing.id === p.id) stopEdit();
           render();
           say("");
+          if (onPage) toast("Sudah dihapus.");
         });
+        // "Lihat": the post where everyone sees it
+        const look = el("a", "mc-edit mc-look");
+        look.href = VIEW[kind] + encodeURIComponent(p.id);
+        look.textContent = "Lihat";
+        look.setAttribute("aria-label", "Lihat " + title.textContent);
         const edit = document.createElement(conf.setting ? "a" : "button");
         edit.className = "mc-edit";
         if (conf.setting) {
@@ -478,7 +552,7 @@
         }
         const actions = document.createElement("div");
         actions.className = "mc-item-actions";
-        actions.append(edit, del);
+        actions.append(look, edit, del);
         li.append(thumb, body, actions);
         list.appendChild(li);
       });

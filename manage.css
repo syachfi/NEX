@@ -459,6 +459,30 @@ a.mc-edit { text-decoration: none; }
 .ap-add svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; }
 .ap-add:hover { filter: brightness(1.06); }
 .ap-add:focus-visible { outline: 2px solid var(--nex-blue); outline-offset: 2px; }
+/* "Manage Content" before it (components/post-dialog.js puts both in
+   .ap-actions): the same pill, outlined */
+.ap-actions { grid-area: 2 / 2; align-self: center; display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+.ap-actions .ap-add { margin-top: 0; }
+.ap-manage {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 15px 0 12px;
+  border: 1.5px solid var(--nex-blue);
+  border-radius: 17px;
+  font: 600 13px var(--font);
+  color: var(--nex-blue);
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background .2s ease;
+}
+.ap-manage svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+.ap-manage:hover { background: rgba(0, 98, 152, .06); }
+.ap-manage:focus-visible { outline: 2px solid var(--nex-blue); outline-offset: 2px; }
+/* Manage Content page: the list alone, the whole width (the form opens in
+   a window on Edit) */
+.mc-panel--list { display: block; }
 /* A card with its "⋯" (outside the link) */
 .ap-item { position: relative; min-width: 0; }
 
@@ -535,6 +559,8 @@ a.mc-edit { text-decoration: none; }
   :is(.ap-head, .bm-head):has(.ap-add) > :is(.ap-title, .bm-title) { grid-column: 1 / -1; }
   :is(.ap-head, .bm-head):has(.ap-add) > :is(.ap-count, .bm-count) { grid-area: 3 / 1; align-self: center; }
   .ap-add { grid-area: 3 / 2; margin-top: 4px; }
+  .ap-actions { grid-area: auto; grid-column: 1 / -1; margin-top: 12px; }
+  .ap-actions .ap-add { margin-top: 0; }
   .mc-dialog { border-radius: 16px; }
   .mc-dialog-body { padding: 0 18px; }
   .mc-dialog .mc-form-title { font-size: 20px; padding-top: 18px; }

@@ -50,6 +50,20 @@ window.NEXPostDialog = (() => {
   api.edit = (post) => open(post);
   const addBtn = document.querySelector(".ap-add");
   if (addBtn) addBtn.addEventListener("click", api.add);
+  // Beside it, "Manage Content": one's own posts of this section, on the
+  // Manage Content page (its tab: manage.html?tab=…), to view, edit or delete
+  if (addBtn) {
+    const kind = panel.dataset.kind;
+    const tab = kind === "bestPractice" ? "best-practice" : kind;
+    const actions = document.createElement("div");
+    actions.className = "ap-actions";
+    const link = document.createElement("a");
+    link.className = "ap-manage";
+    link.href = "manage.html?tab=" + tab;
+    link.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" /></svg><span>Manage Content</span>';
+    addBtn.replaceWith(actions);
+    actions.append(link, addBtn);
+  }
   dialog.querySelector(".mc-dialog-close").addEventListener("click", close);
   panel.addEventListener("nex-cancel", close);
   panel.addEventListener("nex-saved", (e) => {
