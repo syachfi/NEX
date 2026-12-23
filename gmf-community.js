@@ -5,10 +5,10 @@
   const C = window.NEXCommunities;
   if (!C) return;
   let all = C.all();
-  // Add Content, and "⋯" on a card: Setting (its page, with the panel open)
-  // and Hapus (components/post-dialog.js)
+  // Add Content (components/post-dialog.js); a community is set up with
+  // Setting on its page, and deleted on Manage Content
   const manage = window.NEXPostDialog;
-  const card = (p) => manage.wrap(C.card(p), p, C.href(p.id) + "&setting");
+  const card = (p) => manage.wrap(C.card(p));
   const box = document.querySelector(".cl-groups");
   const count = document.querySelector(".ap-count");
   const empty = document.querySelector(".ap-empty");

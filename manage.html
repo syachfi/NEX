@@ -25,15 +25,34 @@
       <p class="mc-note">Konten yang Anda upload, per section: lihat, edit atau hapus. Konten baru ditambahkan lewat Add Content di halaman See All tiap section. (Sementara: tersimpan di browser ini saja.)</p>
     </header>
 
-    <div class="mc-tabs" role="tablist" aria-label="Bagian konten">
-      <button class="mc-tab" role="tab" type="button" id="tab-article" aria-controls="panel-article" data-tab="article">Article</button>
-      <button class="mc-tab" role="tab" type="button" id="tab-best-practice" aria-controls="panel-best-practice" data-tab="best-practice">Best Practice</button>
-      <button class="mc-tab" role="tab" type="button" id="tab-inspirational" aria-controls="panel-inspirational" data-tab="inspirational">Inspirational Stories</button>
-      <button class="mc-tab" role="tab" type="button" id="tab-retirement" aria-controls="panel-retirement" data-tab="retirement">Retirement Stories</button>
-      <button class="mc-tab" role="tab" type="button" id="tab-employee" aria-controls="panel-employee" data-tab="employee">Employee Activities</button>
-      <button class="mc-tab" role="tab" type="button" id="tab-activity" aria-controls="panel-activity" data-tab="activity">Recent Activities</button>
-      <button class="mc-tab" role="tab" type="button" id="tab-community" aria-controls="panel-community" data-tab="community">GMF Community</button>
-    </div>
+    <!-- The sections grouped by the main menu they are on: one button per
+         menu, its sections in a dropdown (more menus get a group as their
+         content is built). The section picked is kept in ?tab=… -->
+    <nav class="mc-tabs" aria-label="Bagian konten">
+      <div class="mc-group">
+        <button class="mc-group-btn" type="button" aria-expanded="false" aria-haspopup="true">
+          <span>NEX Learning</span>
+          <svg viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1.5 5 5 5-5" /></svg>
+        </button>
+        <div class="mc-group-menu" hidden>
+          <button class="mc-tab" type="button" id="tab-article" aria-controls="panel-article" data-tab="article">Article</button>
+          <button class="mc-tab" type="button" id="tab-best-practice" aria-controls="panel-best-practice" data-tab="best-practice">Best Practice</button>
+          <button class="mc-tab" type="button" id="tab-inspirational" aria-controls="panel-inspirational" data-tab="inspirational">Inspirational Stories</button>
+          <button class="mc-tab" type="button" id="tab-retirement" aria-controls="panel-retirement" data-tab="retirement">Retirement Stories</button>
+        </div>
+      </div>
+      <div class="mc-group">
+        <button class="mc-group-btn" type="button" aria-expanded="false" aria-haspopup="true">
+          <span>NEX Community</span>
+          <svg viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1.5 5 5 5-5" /></svg>
+        </button>
+        <div class="mc-group-menu" hidden>
+          <button class="mc-tab" type="button" id="tab-employee" aria-controls="panel-employee" data-tab="employee">Employee Activities</button>
+          <button class="mc-tab" type="button" id="tab-activity" aria-controls="panel-activity" data-tab="activity">Recent Activities</button>
+          <button class="mc-tab" type="button" id="tab-community" aria-controls="panel-community" data-tab="community">GMF Community</button>
+        </div>
+      </div>
+    </nav>
 
     <!-- Article: picture (420:262, filled), title and the full text
          (no length limit; the cards show its first 3 lines, then "…") -->

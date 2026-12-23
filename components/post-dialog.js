@@ -11,8 +11,8 @@
  *   NEXPostDialog.preset = {}  → fields filled in on adding, e.g. { community }
  *   NEXPostDialog.add()        → opens the empty form
  *   NEXPostDialog.edit(post)   → opens the form filled with a post
- *   NEXPostDialog.wrap(card, post, settingHref) → the card with a "⋯" button:
- *                                Edit (or a link "Setting") and Hapus
+ *   NEXPostDialog.wrap(card)   → the card in its wrapper (.ap-item); editing
+ *                                and deleting are on Manage Content
  *   NEXPostDialog.onChange = (what) => …   after "add", "edit" or "delete"
  */
 window.NEXPostDialog = (() => {
@@ -81,56 +81,15 @@ window.NEXPostDialog = (() => {
   dialog.addEventListener("pointerdown", (e) => { outside = e.target === dialog; });
   dialog.addEventListener("click", (e) => { if (outside && e.target === dialog) close(); });
 
-  // ---------- "⋯" on a card ----------
-  let opened = null; // the menu that is open
-  const shut = () => {
-    if (!opened) return;
-    opened.querySelector(".mc-more-list").hidden = true;
-    opened.querySelector(".mc-more-btn").setAttribute("aria-expanded", "false");
-    opened = null;
-  };
-  document.addEventListener("click", (e) => { if (opened && !opened.contains(e.target)) shut(); });
-  document.addEventListener("keydown", (e) => {
-    if (e.key !== "Escape" || !opened) return;
-    const btn = opened.querySelector(".mc-more-btn");
-    shut();
-    btn.focus();
-  });
-
-  const menu = (post, settingHref) => {
-    const name = post.title || post.caption || "post ini";
-    const box = document.createElement("div");
-    box.className = "mc-more";
-    box.innerHTML =
-      '<button class="mc-more-btn" type="button" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2" /><circle cx="12" cy="12" r="2" /><circle cx="19" cy="12" r="2" /></svg></button>' +
-      '<div class="mc-more-list" hidden>' + (settingHref ? '<a>Setting</a>' : '<button type="button">Edit</button>') + '<button class="mc-more-del" type="button">Hapus</button></div>';
-    const [btn, edit, del] = box.querySelectorAll("button, a");
-    btn.setAttribute("aria-label", (settingHref ? "Setting" : "Edit") + " atau hapus " + name);
-    btn.addEventListener("click", () => {
-      const was = opened === box;
-      shut();
-      if (was) return;
-      opened = box;
-      box.querySelector(".mc-more-list").hidden = false;
-      btn.setAttribute("aria-expanded", "true");
-    });
-    if (settingHref) edit.href = settingHref;
-    else edit.addEventListener("click", () => { shut(); open(post); });
-    del.addEventListener("click", () => {
-      shut();
-      if (!confirm("Hapus \"" + name + "\"?")) return;
-      window.NEXContent.remove(panel.dataset.kind, post.id);
-      toast("Sudah dihapus.");
-      api.onChange("delete");
-    });
-    return box;
-  };
-  api.wrap = (card, post, settingHref) => {
+  // A card as it was given, in the wrapper the pages lay out. (Cards had a
+  // "⋯" with Edit and Hapus: that is done on Manage Content now, user
+  // 2026-12-23.)
+  api.wrap = (card) => {
     const item = document.createElement("div");
     item.className = "ap-item";
     // Its turn in the fade-in, now of the whole card
     item.style.setProperty("--i", card.style.getPropertyValue("--i") || "0");
-    item.append(card, menu(post, settingHref)); // the "⋯" beside the link, not in it
+    item.append(card);
     return item;
   };
   return api;

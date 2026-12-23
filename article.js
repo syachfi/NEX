@@ -91,7 +91,7 @@
     const by = KIND === "employee" && p.dinas ? p.dinas : group ? group.title : [p.name, p.unit].filter(Boolean).join(" · ");
     if (by) a.append(el("p", "ap-by", by));
     // (reactions and comments: only on the article's own page)
-    return manage.wrap(a, p);
+    return manage.wrap(a);
   };
 
   // Page numbers: ‹ 1 2 3 … ›, with … when there are many pages

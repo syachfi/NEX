@@ -26,15 +26,22 @@ html.scroll-page body {
 .mc-title { font-size: 40px; font-weight: 700; line-height: 1.25; }
 .mc-note { margin-top: 6px; font-size: 14px; opacity: .7; }
 
-/* Sub menu: Article | Best Practice, the open one underlined in green */
+/* Sections grouped by main menu: "NEX Learning ▾" "NEX Community ▾", the
+   group of the open section underlined in green with that section's name;
+   each opens a dropdown of its sections */
 .mc-tabs {
   display: flex;
-  gap: 32px;
+  flex-wrap: wrap;
+  gap: 0 32px;
   margin-top: 28px;
   border-bottom: 1px solid var(--line);
 }
-.mc-tab {
+.mc-group { position: relative; }
+.mc-group-btn {
   position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
   padding: 12px 0;
   border: 0;
   background: none;
@@ -42,9 +49,12 @@ html.scroll-page body {
   color: var(--nex-blue);
   opacity: .6;
   cursor: pointer;
+  white-space: nowrap;
   transition: opacity .15s ease;
 }
-.mc-tab::after {
+.mc-group-btn svg { width: 11px; height: 8px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: rotate .2s ease; }
+.mc-group-btn[aria-expanded="true"] svg { rotate: 180deg; }
+.mc-group-btn::after {
   content: "";
   position: absolute;
   left: 0;
@@ -56,11 +66,44 @@ html.scroll-page body {
   transform: scaleX(0);
   transition: transform .2s ease;
 }
+.mc-group-btn:hover,
+.mc-group-btn:focus-visible,
+.mc-group.on .mc-group-btn { opacity: 1; outline: none; }
+.mc-group.on .mc-group-btn::after,
+.mc-group-btn:focus-visible::after { transform: scaleX(1); }
+/* The open section beside the menu's name: "NEX Learning › Best Practice" */
+.mc-group-now:empty { display: none; }
+.mc-group-now { font-weight: 500; opacity: .75; }
+.mc-group-now::before { content: "›"; margin-right: 8px; opacity: .6; }
+.mc-group-menu {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 6px);
+  left: -12px;
+  min-width: 220px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 10px 28px rgba(0, 40, 70, .14);
+}
+.mc-group-menu[hidden] { display: none; }
+.mc-tab {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  font: 500 15px/1.3 var(--font);
+  color: var(--nex-blue);
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
 .mc-tab:hover,
-.mc-tab:focus-visible,
-.mc-tab[aria-selected="true"] { opacity: 1; outline: none; }
-.mc-tab[aria-selected="true"]::after,
-.mc-tab:focus-visible::after { transform: scaleX(1); }
+.mc-tab:focus-visible { background: var(--soft); outline: none; }
+.mc-tab[aria-current="true"] { font-weight: 700; background: var(--soft); }
 
 /* Form on the left, uploaded posts on the right */
 .mc-panel {
@@ -373,8 +416,8 @@ html.scroll-page body {
   .mc-title { font-size: 30px; }
   /* All tabs in view: they wrap to a second row instead of scrolling
      sideways (the last tab was hidden off the screen) */
-  .mc-tabs { flex-wrap: wrap; gap: 0 24px; margin-top: 20px; }
-  .mc-tab { flex: none; white-space: nowrap; font-size: 15px; }
+  .mc-tabs { gap: 0 24px; margin-top: 20px; }
+  .mc-group-btn { font-size: 15px; }
   /* minmax(0, …): a long one-line summary in the list must not widen the
      column (it pushed the form far off the screen) */
   .mc-panel { grid-template-columns: minmax(0, 1fr); gap: 40px; margin-top: 24px; }

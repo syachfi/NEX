@@ -90,7 +90,7 @@
   };
   // "⋯" on it, reactions and 💬 under it (💬 opens the video, with its comments)
   const withBar = (a, p) => {
-    const item = manage.wrap(a, p);
+    const item = manage.wrap(a);
     item.append(NEXSocial.bar(p.id, { only: ONLY, onComment: () => open(p) }));
     return item;
   };

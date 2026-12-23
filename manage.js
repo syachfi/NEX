@@ -38,29 +38,50 @@
     if (keep && !NEXDinas.all.includes(keep)) sel.add(new Option(keep, keep));
   };
 
-  // ---------- Tabs (the open one is kept in ?tab=… for reloads) ----------
+  // ---------- Sections (the open one is kept in ?tab=… for reloads) ----------
+  // Grouped by main menu (.mc-group): its button opens a dropdown of its
+  // sections; the group of the open section is underlined and shows the
+  // section's name beside the menu's.
+  const groups = [...document.querySelectorAll(".mc-group")];
+  const shut = () => groups.forEach((g) => {
+    g.querySelector(".mc-group-menu").hidden = true;
+    g.querySelector(".mc-group-btn").setAttribute("aria-expanded", "false");
+  });
+  groups.forEach((g) => {
+    const btn = g.querySelector(".mc-group-btn");
+    const now = el("span", "mc-group-now");
+    btn.querySelector("svg").before(now);
+    btn.addEventListener("click", () => {
+      const open = g.querySelector(".mc-group-menu").hidden;
+      shut();
+      if (!open) return;
+      g.querySelector(".mc-group-menu").hidden = false;
+      btn.setAttribute("aria-expanded", "true");
+      (g.querySelector('.mc-tab[aria-current="true"]') || g.querySelector(".mc-tab")).focus();
+    });
+  });
+  document.addEventListener("click", (e) => { if (!e.target.closest(".mc-group")) shut(); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    const g = groups.find((x) => !x.querySelector(".mc-group-menu").hidden);
+    if (!g) return;
+    shut();
+    g.querySelector(".mc-group-btn").focus();
+  });
   const show = (name) => {
     if (name === "activity") fillCommunities();
-    tabs.forEach((t) => {
-      const on = t.dataset.tab === name;
-      t.setAttribute("aria-selected", String(on));
-      t.tabIndex = on ? 0 : -1;
+    tabs.forEach((t) => t.setAttribute("aria-current", String(t.dataset.tab === name)));
+    groups.forEach((g) => {
+      const tab = g.querySelector('.mc-tab[aria-current="true"]');
+      g.classList.toggle("on", !!tab);
+      g.querySelector(".mc-group-now").textContent = tab ? tab.textContent : "";
     });
     panels.forEach((p) => { p.hidden = p.id !== "panel-" + name; });
     const url = new URL(location.href);
     url.searchParams.set("tab", name);
     history.replaceState(null, "", url);
   };
-  tabs.forEach((t, i) => {
-    t.addEventListener("click", () => show(t.dataset.tab));
-    t.addEventListener("keydown", (e) => {
-      const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
-      if (!step) return;
-      const next = tabs[(i + step + tabs.length) % tabs.length];
-      next.focus();
-      show(next.dataset.tab);
-    });
-  });
+  tabs.forEach((t) => t.addEventListener("click", () => { shut(); show(t.dataset.tab); }));
   const start = new URLSearchParams(location.search).get("tab");
   if (tabs.length) show(tabs.some((t) => t.dataset.tab === start) ? start : tabs[0].dataset.tab);
 
