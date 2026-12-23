@@ -7,7 +7,7 @@
  * Pictures are shrunk to at most 1280px on their long side (WebP) before
  * saving; larger ones kept earlier are shrunk the same way on a page load.
  *
- *   NEXContent.list("article" | "bestPractice" | "inspirational" | "retirement" | "activity" | "community")  → newest first
+ *   NEXContent.list("article" | "bestPractice" | "inspirational" | "retirement" | "activity" | "community" | "employee")  → newest first
  *   NEXContent.add(kind, { date, image, title, summary | caption | author })
  *   NEXContent.update(kind, id, changes)        → the post after the change
  *   NEXContent.remove(kind, id)                 (also removes its comments)
@@ -45,7 +45,7 @@
  */
 (function () {
   const KEY = "nex-content-v1";
-  const KINDS = ["article", "bestPractice", "inspirational", "retirement", "activity", "community"];
+  const KINDS = ["article", "bestPractice", "inspirational", "retirement", "activity", "community", "employee"];
 
   const load = () => {
     try {
@@ -53,7 +53,7 @@
       KINDS.forEach((k) => { if (!Array.isArray(data[k])) data[k] = []; });
       return data;
     } catch (e) {
-      return { article: [], bestPractice: [], inspirational: [], retirement: [], activity: [], community: [] };
+      return { article: [], bestPractice: [], inspirational: [], retirement: [], activity: [], community: [], employee: [] };
     }
   };
   const save = (data) => localStorage.setItem(KEY, JSON.stringify(data));

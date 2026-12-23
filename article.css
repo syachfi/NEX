@@ -87,6 +87,8 @@ html.scroll-page body {
 .ap-sort select:focus { outline: none; border-color: var(--nex-blue); box-shadow: 0 0 0 3px rgba(0, 98, 152, .12); }
 .ap-sort { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; }
 .ap-sort span { opacity: .7; }
+/* Employee Activities: the Dinas filter beside the sort */
+.ap-filters { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 12px 24px; }
 .ap-sort select {
   -webkit-appearance: none;
   appearance: none;
@@ -239,6 +241,7 @@ html.scroll-page body {
   .ap-tools { flex-direction: column; align-items: stretch; margin-top: 24px; }
   .ap-search { width: 100%; }
   .ap-sort { justify-content: flex-end; }
+  .ap-filters { justify-content: space-between; }
   .ap-grid { grid-template-columns: 1fr; gap: 40px; margin-top: 28px; }
   .ap-pages { margin-top: 48px; gap: 4px; }
 }

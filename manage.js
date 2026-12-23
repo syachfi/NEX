@@ -26,6 +26,15 @@
     sel.value = was;
     if (sel.selectedIndex < 0) sel.value = "";
   };
+  // Employee Activities ▸ Dinas (components/dinas.js). An activity saved
+  // with a Dinas no longer in the list keeps it (added to its form only).
+  const fillDinas = (panel, keep) => {
+    const sel = panel.querySelector('[name="dinas"]');
+    if (!sel || !window.NEXDinas) return;
+    sel.length = 1;
+    NEXDinas.all.forEach((d) => sel.add(new Option(d, d)));
+    if (keep && !NEXDinas.all.includes(keep)) sel.add(new Option(keep, keep));
+  };
 
   // ---------- Tabs (the open one is kept in ?tab=… for reloads) ----------
   const show = (name) => {
@@ -68,6 +77,8 @@
     community:     { fields: ["title", "group"], setting: true, main: "title", sub: "community", thumb: "logo", missing: "Isi nama dan pilih kategori komunitasnya.", imageOptional: true },
     // Recent Activities (NEX Community): the same as Article
     activity:      { fields: ["title", "community", "body"], optional: ["community"],    main: "title", sub: "body",    thumb: "article", missing: "Isi judul dan isinya.", byAccount: true },
+    // Employee Activities (NEX Community): the same, each of one Dinas
+    employee:      { fields: ["title", "dinas", "body"], main: "title", sub: "body", thumb: "article", missing: "Isi judul, pilih Dinas, dan isinya.", byAccount: true },
     bestPractice:  { fields: ["caption", "description"], optional: ["description"], main: "caption", sub: "byline", thumb: "bp", missing: "Isi caption-nya.", byAccount: true },
     inspirational: { fields: ["title", "description"], optional: ["description"], main: "title", sub: "byline", thumb: "is", missing: "Isi judulnya.", video: true, byAccount: true },
     // Retirement Stories: videos like Inspirational. "Diunggah oleh" is typed
@@ -81,7 +92,8 @@
     const kind = panel.dataset.kind; // a key of KINDS
     const conf = KINDS[kind];
     // Where the posts show: NEX Community for Recent Activities, else NEX Learning
-    const PAGE = kind === "activity" || kind === "community" ? "NEX Community" : "NEX Learning";
+    const PAGE = kind === "activity" || kind === "community" || kind === "employee" ? "NEX Community" : "NEX Learning";
+    fillDinas(panel);
     const inDialog = !!panel.closest("dialog");
     const tell = (name, detail) => panel.dispatchEvent(new CustomEvent(name, { detail }));
     const form = panel.querySelector(".mc-form");
@@ -305,6 +317,7 @@
     const startEdit = (p) => {
       reset();
       editing = p;
+      if (kind === "employee") fillDinas(panel, p.dinas);
       conf.fields.forEach((k) => {
         // Older Retirement posts showed the account instead of a typed
         // "Diunggah oleh": that is filled in, so Edit can save them
@@ -347,7 +360,10 @@
     const state = () => JSON.stringify(conf.fields.map((k) => form.elements[k].value));
     let opened = { text: "", image: null };
     const keep = () => { opened = { text: state(), image }; };
-    const ready = () => { if (kind === "activity") fillCommunities(); };
+    const ready = () => {
+      if (kind === "activity") fillCommunities();
+      if (kind === "employee") fillDinas(panel);
+    };
     panel.NEXForm = {
       // preset: fields already filled in, e.g. { community: id }
       add: (preset) => {

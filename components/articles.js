@@ -91,5 +91,8 @@
 
   window.NEXArticles = make("article", "article-view.html");
   window.NEXActivities = make("activity", "activity-view.html");
-  window.NEXTextPosts = { article: window.NEXArticles, activity: window.NEXActivities };
+  // Employee Activities on NEX Community: the same, each of one Dinas
+  // (components/dinas.js), read on employee-view.html
+  window.NEXEmployeeActivities = make("employee", "employee-view.html");
+  window.NEXTextPosts = { article: window.NEXArticles, activity: window.NEXActivities, employee: window.NEXEmployeeActivities };
 })();

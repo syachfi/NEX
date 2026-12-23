@@ -20,7 +20,7 @@
        the same size as on NEX Learning. The tagline is placeholder text, as
        on NEX Learning, until the real one is given. Then the sections, built
        like NEX Learning's (learning.css, learning.js); each one is listed in
-       the header's dropdown. So far: Recent Activities, GMF Community. -->
+       the header's dropdown. So far: Employee Activities, GMF Community. -->
   <nex-header active="community" sticky></nex-header>
 
   <main data-node-id="2646:1550">
@@ -32,14 +32,16 @@
       <p class="lp-hero-tagline">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi...</p>
     </section>
 
-    <!-- Recent Activities: the same as the Article section on NEX Learning:
-         the newest three (picture, date, title 2 lines, text 3 lines),
-         each opening the activity in full; grey cards while none is
-         uploaded; See All opens the list (activity.html). -->
-    <section class="lp-section" id="recent-activities" data-nav-section="Recent Activities">
-      <h2 class="lp-section-title">Recent Activities</h2>
-      <div class="article-grid" data-kind="activity"></div>
-      <a class="see-all" href="activity.html">
+    <!-- Employee Activities: what each Dinas shares (gatherings and other
+         activities). The same as the Article section on NEX Learning: the
+         newest three (picture, date, title 2 lines, text 3 lines), each
+         opening the activity in full; grey cards while none is uploaded;
+         See All opens the list, filtered by Dinas there (employee.html).
+         (The communities' Recent Activities are on the GMF Community page.) -->
+    <section class="lp-section" id="employee-activities" data-nav-section="Employee Activities">
+      <h2 class="lp-section-title">Employee Activities</h2>
+      <div class="article-grid" data-kind="employee"></div>
+      <a class="see-all" href="employee.html">
         <span>See All</span>
         <img src="assets/icon-arrow-right.png" alt="" />
       </a>

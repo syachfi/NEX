@@ -30,7 +30,9 @@
   // posted as the community: its logo (or initials) and its name, no unit.
   const C = window.NEXCommunities;
   const group = a.community && C && C.get(a.community);
-  const name = group ? group.title : a.name || "";
+  // An Employee Activity is posted as its Dinas (initials in a colour)
+  const dinas = document.querySelector("main").dataset.kind === "employee" && a.dinas;
+  const name = dinas || (group ? group.title : a.name || "");
   const av = $(".av-avatar");
   if (group) {
     const mark = C.logo(group);
@@ -46,7 +48,7 @@
     av.textContent = name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
     av.style.background = COLOURS[[...name].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7) % COLOURS.length];
     $(".av-name").textContent = name;
-    $(".av-unit").textContent = a.unit || "";
+    $(".av-unit").textContent = dinas ? "" : a.unit || "";
   } else {
     $(".av-who").classList.add("no-name");
   }

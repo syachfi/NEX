@@ -158,6 +158,33 @@
   gap: clamp(14px, 1.6vw, 24px);
   margin-top: 20px;
 }
+/* GMF Community page: the newest Recent Activities above the list (cards
+   from the Recent Activities list, article.css), then "See All" as a green
+   pill at the right, as on NEX Learning */
+.cl-recent { margin-top: 48px; }
+.cl-recent[hidden] { display: none; }
+.cl-recent-grid { margin-top: 24px; }
+.cl-see-all {
+  display: flex;
+  width: fit-content;
+  height: 44px;
+  margin: 36px 0 0 auto;
+  padding: 0 24px 0 26px;
+  align-items: center;
+  gap: 10px;
+  border-radius: 22px;
+  background: #84bd00;
+  color: var(--nex-blue);
+  font-size: 17px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: filter .2s ease;
+}
+.cl-see-all img { display: block; width: 18px; height: 18px; }
+.cl-see-all:hover,
+.cl-see-all:focus-visible { filter: brightness(1.06); }
+.cl-list-title { margin-top: 72px; }
+.cl-recent[hidden] + .cl-list-title { margin-top: 48px; }
 .cl-group { margin-top: 40px; }
 .cl-group + .cl-group { margin-top: 64px; }
 .cl-group-title {
@@ -224,6 +251,12 @@
 .cl-name { font-size: 15px; font-weight: 600; line-height: 1.35; color: var(--nex-blue); text-decoration: underline 2px transparent; text-underline-offset: 4px; transition: text-decoration-color .25s ease; }
 .cl-note { margin-top: 4px; font-size: 13px; line-height: 1.5; color: #44525e; }
 @media (max-width: 1000px) { .cl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  .cl-recent { margin-top: 32px; }
+  .cl-see-all { height: 36px; margin-top: 24px; padding: 0 14px 0 18px; gap: 6px; border-radius: 18px; font-size: 14px; }
+  .cl-see-all img { width: 14px; height: 14px; }
+  .cl-list-title { margin-top: 48px; }
+}
 @media (max-width: 640px) {
   .cl-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 14px; }
   .cl-group { margin-top: 28px; }

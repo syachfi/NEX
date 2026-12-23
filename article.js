@@ -22,6 +22,23 @@
   // on a community's list the new activity is of that community
   const manage = window.NEXPostDialog;
   if (com) manage.preset = { community: com.id };
+
+  // Employee Activities (employee.html): the Dinas filter (kept in the
+  // address as ?dinas=…). It lists every Dinas (components/dinas.js) and any
+  // other one a saved activity still has. A new activity is of the Dinas
+  // picked.
+  const dinasSel = KIND === "employee" ? document.querySelector(".ap-dinas select") : null;
+  const fillDinas = () => {
+    if (!dinasSel) return;
+    const was = dinasSel.value || new URLSearchParams(location.search).get("dinas") || "";
+    const names = [...(window.NEXDinas ? NEXDinas.all : [])];
+    all.forEach((p) => { if (p.dinas && !names.includes(p.dinas)) names.push(p.dinas); });
+    dinasSel.length = 1;
+    names.forEach((d) => dinasSel.add(new Option(d, d)));
+    dinasSel.value = names.includes(was) ? was : "";
+    manage.preset = dinasSel.value ? { dinas: dinasSel.value } : null;
+  };
+  fillDinas();
   if (com) {
     const here = document.querySelector('.ap-crumbs [aria-current="page"]');
     const link = document.createElement("a");
@@ -69,8 +86,9 @@
     a.append(thumb, date, el("h2", "ap-card-title", p.title), el("p", "ap-desc", A.excerpt(p)));
     // Who wrote it: "Name · UNIT" (older articles kept no name). An
     // activity of a community shows the community, not the person.
+    // An Employee Activity shows its Dinas.
     const group = KIND === "activity" && p.community && window.NEXCommunities && NEXCommunities.get(p.community);
-    const by = group ? group.title : [p.name, p.unit].filter(Boolean).join(" · ");
+    const by = KIND === "employee" && p.dinas ? p.dinas : group ? group.title : [p.name, p.unit].filter(Boolean).join(" · ");
     if (by) a.append(el("p", "ap-by", by));
     // (reactions and comments: only on the article's own page)
     return manage.wrap(a, p);
@@ -97,13 +115,15 @@
 
   function show(to, scroll) {
     const q = search.value.trim().toLowerCase();
-    let list = q ? all.filter((p) => [p.title, A.excerpt(p), p.name, p.unit].filter(Boolean).join(" ").toLowerCase().includes(q)) : all.slice();
+    const dinas = dinasSel ? dinasSel.value : "";
+    let list = q ? all.filter((p) => [p.title, A.excerpt(p), p.name, p.unit, p.dinas].filter(Boolean).join(" ").toLowerCase().includes(q)) : all.slice();
+    if (dinas) list = list.filter((p) => p.dinas === dinas);
     if (sort.value === "old") list.reverse();
     const last = Math.max(1, Math.ceil(list.length / PER_PAGE));
     page = Math.min(Math.max(1, to), last);
 
     grid.replaceChildren(...list.slice((page - 1) * PER_PAGE, page * PER_PAGE).map(card));
-    count.textContent = q
+    count.textContent = q || dinas
       ? `${list.length} dari ${all.length} ${NOUN}`
       : `${all.length} ${NOUN}`;
     empty.hidden = list.length > 0;
@@ -126,6 +146,8 @@
     const url = new URL(location.href);
     if (page > 1) url.searchParams.set("page", page);
     else url.searchParams.delete("page");
+    if (dinas) url.searchParams.set("dinas", dinas);
+    else url.searchParams.delete("dinas");
     history.replaceState(null, "", url);
 
     // A new page starts at the top of the list (below the sticky header)
@@ -134,13 +156,20 @@
 
   search.addEventListener("input", () => show(1));
   sort.addEventListener("change", () => show(1));
+  if (dinasSel) dinasSel.addEventListener("change", () => {
+    manage.preset = dinasSel.value ? { dinas: dinasSel.value } : null;
+    show(1);
+  });
   emptyBtn.addEventListener("click", () => {
     search.value = "";
+    if (dinasSel) dinasSel.value = "";
+    manage.preset = com ? { community: com.id } : null;
     show(1);
     search.focus();
   });
   manage.onChange = (what) => {
     all = load();
+    fillDinas();
     if (what === "add") { // the new one is first on the first page
       search.value = "";
       sort.value = "new";

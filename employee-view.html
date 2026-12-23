@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-page">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+  <title>NEX – Employee Activities</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="components/header.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <!-- The comments look as on Best Practice -->
+  <link rel="stylesheet" href="best-practice.css" />
+  <link rel="stylesheet" href="components/social.css" />
+  <link rel="stylesheet" href="components/rich-text.css" />
+  <link rel="stylesheet" href="article-view.css" />
+</head>
+<body>
+  <!-- One employee activity in full: employee-view.html?id=<id>. Opened
+       from a card on NEX Community or on the Employee Activities list. Built
+       like the article page (article-view.html, same script and styles):
+       title, the Dinas it is of and the upload date, picture, the full text. -->
+  <nex-header active="community" sticky></nex-header>
+
+  <main class="av" data-kind="employee">
+    <nav class="av-crumbs" aria-label="Lokasi">
+      <a href="community.html">NEX Community</a>
+      <span aria-hidden="true">›</span>
+      <a href="employee.html">Employee Activities</a>
+      <span aria-hidden="true">›</span>
+      <span class="av-crumb-now" aria-current="page"></span>
+    </nav>
+
+    <article class="av-article" hidden>
+      <h1 class="av-title"></h1>
+      <!-- Who posted it (the account it was uploaded with), then the upload date -->
+      <div class="av-who">
+        <span class="av-avatar" aria-hidden="true"></span>
+        <span class="av-name"></span>
+        <span class="av-sub"><span class="av-unit"></span><time class="av-date"></time></span>
+      </div>
+      <div class="av-cover"></div>
+      <div class="av-body rt-content"></div>
+
+      <!-- Reactions, then the comments (components/social.js) -->
+      <div class="av-react"></div>
+      <section class="av-talk" id="komentar" aria-labelledby="av-comments-title">
+        <div class="bm-comments">
+          <h2 class="bm-comments-title" id="av-comments-title">Komentar <span class="bm-comments-count"></span></h2>
+          <div class="bm-comments-scroll">
+            <ul class="bm-comment-list"></ul>
+            <p class="bm-comment-empty">Belum ada komentar. Jadilah yang pertama.</p>
+          </div>
+        </div>
+        <form class="bm-comment-form" novalidate>
+          <div class="bm-comment-row">
+            <img class="bm-comment-me" src="assets/avatar.png" alt="" />
+            <textarea class="bm-comment-input" name="text" rows="1" maxlength="1000" placeholder="Tambahkan komentar…" aria-label="Tulis komentar"></textarea>
+            <button class="bm-comment-send" type="submit" disabled>Kirim</button>
+          </div>
+        </form>
+      </section>
+    </article>
+
+    <div class="av-missing" hidden>
+      <h1 class="av-title">Aktivitas tidak ditemukan</h1>
+      <p>Mungkin sudah dihapus, atau di-upload di browser lain.</p>
+      <a class="av-button" href="employee.html">Lihat semua aktivitas</a>
+    </div>
+
+    <nav class="av-more" aria-label="Aktivitas lain" hidden>
+      <a class="av-near av-newer" hidden><small>‹ Lebih baru</small><span></span></a>
+      <a class="av-near av-older" hidden><small>Lebih lama ›</small><span></span></a>
+    </nav>
+    <p class="av-all-wrap" hidden><a class="av-button" href="employee.html">Lihat semua aktivitas</a></p>
+  </main>
+
+  <script src="components/header.js"></script>
+  <script src="components/content-store.js"></script>
+  <script src="components/rich-text.js"></script>
+  <script src="components/social.js"></script>
+  <script src="components/articles.js"></script>
+  <script src="article-view.js"></script>
+</body>
+</html>

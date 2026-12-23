@@ -16,7 +16,8 @@
 </head>
 <body>
   <!-- GMF Community list: "See All" of the GMF Community section on NEX
-       Community. Every community (components/communities.js) in two
+       Community. First the newest three Recent Activities of the
+       communities (See All: activity.html), then every community (components/communities.js) in two
        groups, Sport and Art & Hobby, as row
        cards, 3 a row (2 on tablets, 1 on phones): logo, name, note.
        The search filters on name and note. Top of the page and search from
@@ -37,6 +38,22 @@
         <span>Add Content</span>
       </button>
     </header>
+
+    <!-- Recent Activities of the communities (moved here from the NEX
+         Community page): the newest three, as on the Recent Activities list
+         (activity.html), each opening the activity in full; See All opens
+         that list. Left out while there is none. -->
+    <section class="cl-recent" aria-labelledby="cl-recent-title" hidden>
+      <h2 class="cl-group-title" id="cl-recent-title">Recent Activities</h2>
+      <div class="ap-grid cl-recent-grid"></div>
+      <a class="cl-see-all" href="activity.html">
+        <span>See All</span>
+        <img src="assets/icon-arrow-right.png" alt="" />
+      </a>
+    </section>
+
+    <!-- Then every community -->
+    <h2 class="cl-group-title cl-list-title">Daftar Komunitas</h2>
 
     <div class="ap-tools">
       <label class="ap-search">
@@ -99,6 +116,8 @@
 
   <script src="components/header.js"></script>
   <script src="components/content-store.js"></script>
+  <script src="components/rich-text.js"></script>
+  <script src="components/articles.js"></script>
   <script src="components/communities.js"></script>
   <script src="manage.js"></script>
   <script src="components/post-dialog.js"></script>
