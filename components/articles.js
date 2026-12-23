@@ -64,6 +64,17 @@
   sample("article", SAMPLE);
   sample("activity", SAMPLE_ACTIVITY);
   sample("activity", SAMPLE_ACTIVITY_2, "sample2");
+  // Employee Activities (NEX Community): an example of Dinas TH
+  const SAMPLE_EMPLOYEE = {
+    "date": "2026-12-23",
+    "title": "Gathering",
+    "image": "assets/employee-gathering.webp",
+    "name": "Muhammad Ja'far Ashshiddiqi",
+    "unit": "THB",
+    "dinas": "TH",
+    "body": "<p>Sesekali, ruang terbaik untuk saling mengenal bukan ruang rapat, melainkan hamparan rumput hijau di bawah rindang pepohonan. Di gathering&nbsp;kali ini, ritmenya sengaja dipelankan—dari yang terbiasa rebahan santai di atas tikar, berayun di <em>hammock</em>, hingga bernyanyi ditemani petikan gitar.</p><p>Tanpa sekat divisi dan tanpa kejaran tenggat, obrolan ringan mengalir lebih jujur. Ada tawa yang terasa lebih lega, camilan yang saling dibagikan, dan energi baru yang pulang bersama kita ke kantor.</p><p><em>“Kadang kita perlu menepi dari rutinitas agar bisa kembali terhubung—baik dengan alam maupun dengan sesama.”</em></p>"
+  };
+  sample("employee", SAMPLE_EMPLOYEE);
   const samples = [];
 
   const make = (kind, view) => {
